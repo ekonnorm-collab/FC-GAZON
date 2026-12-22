@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ФК Газон — Состав, 4-3-3 и Хайлайты</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #121822;
+      --panel-2: #182130;
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #f3f6fa;
+      --muted: #98a4b5;
+      --accent: #22c55e;
+      --gold: #f5c542;
+      --gold-glow: rgba(245, 197, 66, 0.35);
+      --gk: #eab308;
+      --def: #38bdf8;
+      --mid: #22c55e;
+      --fwd: #f97316;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    button, input, select { font: inherit; color: inherit; }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 20px 16px 64px; }
+
+    header {
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+      padding: 16px 20px; border-radius: 18px;
+      background: linear-gradient(135deg, #131c29, #0e141d);
+      border: 1px solid var(--line); margin-bottom: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .crest {
+      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+      background: radial-gradient(circle at 30% 25%, #34d399, #15803d); font-weight: 800; color: #051109;
+    }
+    .brand h1 { margin: 0; font-size: 20px; letter-spacing: 0.3px; }
+    .brand p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .tabs { display: flex; gap: 6px; background: var(--panel); padding: 4px; border-radius: 12px; border: 1px solid var(--line); }
+    .tab {
+      border: 0; background: transparent; padding: 8px 14px; border-radius: 9px;
+      cursor: pointer; color: var(--muted); font-weight: 600; transition: 0.2s;
+    }
+    .tab.active { background: var(--accent); color: #051209; }
+
+    .btn {
+      border: 1px solid var(--line); background: var(--panel-2); padding: 8px 13px;
+      border-radius: 11px; cursor: pointer; font-weight: 600; transition: 0.2s;
+    }
+    .btn:hover { border-color: rgba(255,255,255,0.25); transform: translateY(-1px); }
+
+    .filters {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: 1px solid var(--line); background: var(--panel); padding: 6px 12px;
+      border-radius: 999px; cursor: pointer; font-size: 13px; color: var(--muted); transition: 0.2s;
+    }
+    .chip.active { border-color: var(--accent); color: var(--text); background: rgba(34,197,94,0.16); }
+    .search {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 11px;
+      padding: 8px 12px; min-width: 220px; outline: none;
+    }
+    .search:focus { border-color: var(--accent); }
+
+    .section { display: none; animation: fadeIn 0.28s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    .pitch {
+      position: relative; border-radius: 22px; padding: 24px 16px;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 36px, transparent 36px 72px),
+        linear-gradient(180deg, #134e2a 0%, #0e3a20 100%);
+      border: 2px solid rgba(255,255,255,0.18); overflow: hidden; margin-bottom: 24px;
+    }
+    .pitch-row {
+      display: grid; gap: 12px; justify-items: center; margin-bottom: 18px;
+    }
+    .pitch-row:last-child { margin-bottom: 0; }
+    .row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 780px; margin-inline: auto; }
+    .row-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 960px; margin-inline: auto; }
+    .row-1 { grid-template-columns: minmax(0, 220px); justify-content: center; }
+
+    .pitch-node {
+      width: 100%; max-width: 195px; background: rgba(11, 15, 20, 0.86);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 10px;
+      text-align: center; cursor: pointer; transition: 0.2s; backdrop-filter: blur(6px);
+    }
+    .pitch-node:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .pitch-node.top { border-color: var(--gold); box-shadow: 0 0 18px var(--gold-glow); }
+    .pitch-node .pos { font-size: 11px; font-weight: 800; color: var(--accent); }
+    .pitch-node .name { font-weight: 700; font-size: 14px; margin-top: 2px; }
+    .pitch-node .ovr { font-size: 12px; color: var(--gold); font-weight: 700; }
+
+    h2.block-title { margin: 22px 0 12px; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+      overflow: hidden; cursor: pointer; transition: 0.22s; display: flex; flex-direction: column;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.28); }
+    .card.top { border-color: var(--gold); box-shadow: 0 0 22px var(--gold-glow); }
+
+    .card-top {
+      position: relative; height: 170px; background: var(--panel-2); overflow: hidden;
+    }
+    .card-top img { width: 100%; height: 100
