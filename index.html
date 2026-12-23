@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ФК Газон | Состав 4-3-3</title>
+  <title>ФК Газон | Схема 4-3-3</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -91,7 +91,6 @@
       box-shadow: 0 0 14px rgba(234, 179, 8, 0.35);
     }
 
-    /* Скрытие скроллбара в навигации */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -135,7 +134,7 @@
       </a>
 
       <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
-        <button type="button" data-tab="tactics" onclick="switchTab('tactics')" class="tab-btn px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold text-gray-200 hover:text-white hover:bg-white/10 transition whitespace-nowrap">Состав (4-3-3)</button>
+        <button type="button" data-tab="pitch" onclick="switchTab('pitch')" class="tab-btn px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold text-gray-200 hover:text-white hover:bg-white/10 transition whitespace-nowrap">Состав (4-3-3)</button>
         <button type="button" data-tab="players" onclick="switchTab('players')" class="tab-btn px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold text-gray-200 hover:text-white hover:bg-white/10 transition whitespace-nowrap">Игроки (17)</button>
         <button type="button" data-tab="highlights" onclick="switchTab('highlights')" class="tab-btn px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold text-gray-200 hover:text-white hover:bg-white/10 transition whitespace-nowrap">Хайлайты</button>
       </nav>
@@ -161,7 +160,7 @@
       </p>
 
       <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-        <button type="button" onclick="switchTab('tactics')" class="px-5 py-2.5 sm:py-3 rounded-2xl bg-[#22c55e] hover:bg-green-400 text-gray-950 font-extrabold text-sm transition shadow-lg shadow-green-500/25">
+        <button type="button" onclick="switchTab('pitch')" class="px-5 py-2.5 sm:py-3 rounded-2xl bg-[#22c55e] hover:bg-green-400 text-gray-950 font-extrabold text-sm transition shadow-lg shadow-green-500/25">
           Состав (4-3-3)
         </button>
         <button type="button" onclick="switchTab('players')" class="px-5 py-2.5 sm:py-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-sm transition">
@@ -194,7 +193,7 @@
     <!-- ==========================================
          ВКЛАДКА 1: СОСТАВ (4-3-3)
     =========================================== -->
-    <div id="panel-tactics" class="tab-panel">
+    <div id="panel-pitch" class="tab-panel">
       <section class="py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
           <div>
@@ -228,7 +227,7 @@
             Скамейка запасных
             <span class="text-sm font-bold text-[#f5c542]">(6)</span>
           </h3>
-          <div id="tacticsBench" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
+          <div id="pitchBench" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
         </div>
       </section>
     </div>
@@ -242,7 +241,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center gap-3 flex-1">
             <div>
               <h3 class="text-sm font-bold text-white uppercase tracking-wider">Фильтры и поиск</h3>
-              <p class="text-xs text-gray-400">По линиям поля, рейтингу или имени</p>
+              <p class="text-xs text-gray-400">По линиям поля, статусу или имени</p>
             </div>
             <input
               id="searchInput"
@@ -284,18 +283,18 @@
             <p class="text-sm text-gray-400 mt-1">Добавляй клипы (YouTube / VK / Rutube / MP4). Сохраняются в <code class="text-[#22c55e]">localStorage</code></p>
           </div>
           <button type="button" onclick="resetHighlights()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-gray-300 transition">
-            Сбросить список
+            Очистить список
           </button>
         </div>
 
         <form onsubmit="addHighlight(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3 p-4 sm:p-5 rounded-3xl bg-white/[0.03] border border-white/10 mb-8">
           <div class="md:col-span-4">
             <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1">Название клипа</label>
-            <input id="hlTitle" type="text" required placeholder="Например: Проход Екона на 90-й" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#22c55e]" />
+            <input id="hlTitle" type="text" required placeholder="Например: Гол Екона на 90-й" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#22c55e]" />
           </div>
           <div class="md:col-span-4">
             <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1">Ссылка (YouTube / VK / Rutube / MP4)</label>
-            <input id="hlUrl" type="text" required placeholder="https://... или video/goal.mp4" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#22c55e]" />
+            <input id="hlUrl" type="text" required placeholder="https://... или goal.mp4" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#22c55e]" />
           </div>
           <div class="md:col-span-2">
             <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1">Игрок</label>
@@ -339,7 +338,7 @@
   </div>
 
   <!-- ==========================================
-       ДАННЫЕ И ЛОГИКА
+       ДАННЫЕ И ГЛОБАЛЬНАЯ ЛОГИКА
   =========================================== -->
   <script>
     const players = [
@@ -733,25 +732,22 @@
 
     const filters = [
       { id: 'all', label: 'Все' },
-      { id: 'top88', label: 'Топ 88+' },
-      { id: 'avg', label: '80–87' },
-      { id: 'gk', label: 'Вратари' },
-      { id: 'def', label: 'Защитники' },
+      { id: 'fwd', label: 'Нападающие' },
       { id: 'mid', label: 'Полузащитники' },
-      { id: 'fwd', label: 'Нападающие' }
+      { id: 'def', label: 'Защитники' },
+      { id: 'gk', label: 'Вратарь' },
+      { id: 'starting', label: 'Основа' },
+      { id: 'bench', label: 'Запас' }
     ];
 
     let activeFilter = 'all';
     let searchQuery = '';
     let useLocalPhotos = true; // По умолчанию грузим реальные фото из корня репозитория
-    let activeTab = 'tactics';
+    let activeTab = 'pitch';
 
     const HIGHLIGHTS_KEY = 'fc_gazon_highlights_v2';
-    // Когда загрузишь видео в корень репозитория (рядом с index.html),
-    // просто укажи их имена файлов здесь (например: 'ekon-goal.mp4') или добавь через форму на сайте!
+    // Пустой список — готов для добавления будущих видео (YouTube/VK/Rutube или .mp4 из корня)
     const defaultHighlights = [];
-      { id: 'hl-3', title: 'Проход и пас Азамата', url: 'video/azamat-dribble.mp4', playerId: 'azamat' }
-    ];
 
     function getInitials(name) {
       return name.trim().slice(0, 2).toUpperCase();
@@ -776,11 +772,11 @@
     function loadHighlights() {
       try {
         const raw = localStorage.getItem(HIGHLIGHTS_KEY);
-        if (!raw) return [...defaultHighlights];
+        if (!raw) return [];
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : [...defaultHighlights];
+        return Array.isArray(parsed) ? parsed : [];
       } catch (e) {
-        return [...defaultHighlights];
+        return [];
       }
     }
 
@@ -817,7 +813,7 @@
           : 'px-5 py-2.5 sm:py-3 rounded-2xl bg-[#eab308]/15 hover:bg-[#eab308]/25 border border-[#eab308]/45 text-[#f5c542] font-bold text-sm transition';
       }
       renderPitch();
-      renderTacticsBench();
+      renderPitchBench();
       renderGrids();
     }
 
@@ -919,9 +915,9 @@
       }).join('');
     }
 
-    function renderTacticsBench() {
+    function renderPitchBench() {
       const bench = players.filter(p => p.squad === 'bench');
-      const container = document.getElementById('tacticsBench');
+      const container = document.getElementById('pitchBench');
       if (!container) return;
 
       container.innerHTML = bench.map(p => {
@@ -1011,8 +1007,8 @@
 
     function matchesFilter(p) {
       if (activeFilter === 'all') return true;
-      if (activeFilter === 'top88') return p.ovr >= 88;
-      if (activeFilter === 'avg') return p.ovr >= 80 && p.ovr < 88;
+      if (activeFilter === 'starting') return p.squad === 'starting';
+      if (activeFilter === 'bench') return p.squad === 'bench';
       return p.line === activeFilter;
     }
 
@@ -1225,11 +1221,11 @@
     window.addEventListener('DOMContentLoaded', () => {
       renderClubStats();
       renderPitch();
-      renderTacticsBench();
+      renderPitchBench();
       renderFilters();
       renderGrids();
       renderHighlights();
-      switchTab('tactics');
+      switchTab('pitch');
     });
   </script>
 </body>
