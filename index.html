@@ -401,7 +401,8 @@
         squad: 'starting',
         quote: 'Азика не пройти — дриблинг, пас и мощь',
         photo: '1000059229.jpg',
-        objectPosition: 'center top',
+        objectPosition: 'center 4%',
+        modalPosition: 'center 0%',
         pitch: { x: 38, y: 73 },
         stats: [
           { label: 'СКО', value: 90 },
@@ -537,7 +538,8 @@
         squad: 'starting',
         quote: 'Пушка с фланга и тяжёлый корпус',
         photo: '1000059237.jpg',
-        objectPosition: 'center 12%',
+        objectPosition: 'center 2%',
+        modalPosition: 'center 0%',
         pitch: { x: 20, y: 24 },
         stats: [
           { label: 'СКО', value: 89 },
@@ -559,7 +561,8 @@
         squad: 'starting',
         quote: 'Самый быстрый на поле — улетает в отрыв за секунду',
         photo: '1000059252.jpg',
-        objectPosition: 'center 10%',
+        objectPosition: 'center 2%',
+        modalPosition: 'center 0%',
         pitch: { x: 50, y: 18 },
         stats: [
           { label: 'СКО', value: 97 },
@@ -839,16 +842,16 @@
         </svg>
       `;
     }
-
-    function renderPlayerMedia(player, compact = false, extraClass = '') {
+    function renderPlayerMedia(player, compact = false, extraClass = '', positionOverride = null) {
       if (!useLocalPhotos) {
         return `<div class="w-full h-full ${extraClass}">${renderSvgAvatar(player, compact)}</div>`;
       }
+      const pos = positionOverride || player.objectPosition || 'center 5%';
       return `
         <img
           src="${player.photo}"
           alt="${player.name}"
-          style="object-fit: cover; object-position: ${player.objectPosition || 'center top'};"
+          style="object-fit: cover; object-position: ${pos};"
           class="w-full h-full ${extraClass}"
           onerror="handleImgError(this, '${player.id}', ${compact})"
         />
@@ -1137,28 +1140,32 @@
 
       const top = isTopRating(p.ovr);
       const playerClips = highlights.filter(h => h.playerId === p.id);
+      const modalPos = p.modalPosition || 'center 0%';
       const modalContent = document.getElementById('modalContent');
       modalContent.innerHTML = `
-        <div class="relative h-64 bg-gray-950 overflow-hidden">
-          ${renderPlayerMedia(p, false)}
-          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f1412] via-[#0f1412]/25 to-transparent"></div>
-          <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3">
-            <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider border mb-1.5 ${top ? 'bg-[#22c55e]/20 border-[#22c55e]/50 text-[#22c55e]' : 'bg-[#eab308]/20 border-[#eab308]/50 text-[#f5c542]'}">
-                #${p.number} • ${p.lineLabel} • ${p.pos}
-              </span>
-              <h3 class="text-3xl font-black text-white leading-none">${p.name}</h3>
-              <p class="text-xs italic text-gray-200 mt-1.5">«${p.quote}»</p>
-            </div>
-            <div class="text-right shrink-0">
-              <div class="text-[10px] font-bold uppercase tracking-widest text-gray-400">OVR</div>
-              <div class="text-4xl font-black leading-none ${top ? 'text-[#22c55e]' : 'text-[#f5c542]'}">${p.ovr}</div>
-            </div>
+        <div class="relative h-72 bg-gray-950 overflow-hidden">
+          ${renderPlayerMedia(p, false, 'scale-105 -translate-y-2', modalPos)}
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0f1412] via-[#0f1412]/70 to-transparent"></div>
+          <div class="absolute top-3 left-4 z-10 flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase tracking-wider border backdrop-blur-sm ${top ? 'bg-[#22c55e]/20 border-[#22c55e]/60 text-[#22c55e]' : 'bg-[#eab308]/20 border-[#eab308]/60 text-[#f5c542]'}">
+              #${p.number} • ${p.lineLabel} • ${p.pos}
+            </span>
           </div>
         </div>
 
-        <div class="p-5 sm:p-6">
-          <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-4">
+        <div class="p-5 sm:p-6 pt-3">
+          <div class="flex items-end justify-between gap-3 pb-4 border-b border-white/10">
+            <div>
+              <h3 class="text-3xl font-black text-white leading-none">${p.name}</h3>
+              <p class="text-xs italic text-gray-300 mt-1.5">«${p.quote}»</p>
+            </div>
+            <div class="text-right shrink-0 px-3 py-1.5 rounded-2xl bg-white/[0.04] border ${top ? 'border-[#22c55e]/40' : 'border-[#eab308]/40'}">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-gray-400">OVR</div>
+              <div class="text-3xl font-black leading-none ${top ? 'text-[#22c55e]' : 'text-[#f5c542]'}">${p.ovr}</div>
+            </div>
+          </div>
+
+          <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mt-4 mb-3">
             ${p.isGK ? 'Вратарские характеристики' : 'Игровые характеристики'}
           </div>
           <div class="space-y-3">
