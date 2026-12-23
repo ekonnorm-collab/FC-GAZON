@@ -223,6 +223,7 @@
 
   <script>
     const STORAGE_KEY = 'fc_gazon_highlights_v1';
+    const defaultHighlights = [];
     let useLocalPhotos = true;
     let currentTab = 'pitch';
     let currentFilter = 'all';
@@ -265,11 +266,11 @@
         squad: 'starting',
         quote: 'Капитан и главная звезда — решает исход матча',
         photo: '1000059503.jpg',
-        objectPosition: '50% 0%',
-        modalPosition: '50% 0%',
+        objectPosition: 'center 2%',
+        modalPosition: 'center 0%',
         pitch: { x: 50, y: 17 },
         stats: [
-          { label: 'СКО', value: 92 },
+          { label: 'СКО', value: 88 },
           { label: 'УДА', value: 94 },
           { label: 'ПАС', value: 88 },
           { label: 'ДРИ', value: 93 },
@@ -310,7 +311,7 @@
         ovr: 84,
         squad: 'starting',
         quote: 'Мотор центра поля и точный первый пас',
-        photo: '1000059063.jpg',
+        photo: '1000058233.jpg',
         objectPosition: '50% 12%',
         modalPosition: '50% 8%',
         pitch: { x: 24, y: 47 },
@@ -403,7 +404,7 @@
         squad: 'starting',
         quote: 'Азика не пройти — дриблинг, пас и мощь',
         photo: '1000059509.jpg',
-        objectPosition: '50% 4%',
+        objectPosition: 'center 4%',
         modalPosition: '50% 0%',
         pitch: { x: 38, y: 73 },
         stats: [
@@ -426,7 +427,7 @@
         squad: 'starting',
         quote: 'Спокойный чистильщик в центре обороны',
         photo: '1000059506.jpg',
-        objectPosition: '50% 10%',
+        objectPosition: 'center 10%',
         modalPosition: '50% 6%',
         pitch: { x: 62, y: 73 },
         stats: [
@@ -448,7 +449,7 @@
         ovr: 84,
         squad: 'starting',
         quote: 'Надёжный фланг без провалов до финального свистка',
-        photo: '1000058233.jpg',
+        photo: '1000059063.jpg',
         objectPosition: '50% 15%',
         modalPosition: '50% 10%',
         pitch: { x: 84, y: 70 },
@@ -472,7 +473,7 @@
         squad: 'starting',
         quote: 'Стена в воротах и молниеносная реакция',
         photo: '1000059505.jpg',
-        objectPosition: '50% 10%',
+        objectPosition: 'center 10%',
         modalPosition: '50% 6%',
         pitch: { x: 50, y: 90 },
         stats: [
@@ -496,7 +497,7 @@
         ovr: 85,
         squad: 'bench',
         quote: 'Универсальный боец — закроет любую зону',
-        photo: '1000059221.jpg',
+        photo: '1000059223.jpg',
         objectPosition: 'center 15%',
         modalPosition: 'center 15%',
         stats: [
@@ -518,7 +519,7 @@
         ovr: 88,
         squad: 'bench',
         quote: 'Джокер в концовке — один момент, один гол',
-        photo: '1000059226.jpg',
+        photo: '1000059221.jpg',
         objectPosition: '50% 12%',
         modalPosition: '50% 8%',
         stats: [
@@ -540,7 +541,7 @@
         ovr: 80,
         squad: 'bench',
         quote: 'Силовой резерв для удержания счёта',
-        photo: '1000059222.jpg',
+        photo: '1000059233.jpg',
         objectPosition: 'center 12%',
         modalPosition: 'center 8%',
         stats: [
@@ -562,7 +563,7 @@
         ovr: 86,
         squad: 'bench',
         quote: 'Жёсткий отбор и уверенная игра один в один',
-        photo: '1000059233.jpg',
+        photo: '1000059222.jpg',
         objectPosition: 'center 12%',
         modalPosition: 'center 8%',
         stats: [
@@ -584,7 +585,7 @@
         ovr: 83,
         squad: 'bench',
         quote: 'Цепкий форвард для давления на оборону',
-        photo: '1000059234.jpg',
+        photo: '1000059226.jpg',
         objectPosition: '50% 12%',
         modalPosition: '50% 8%',
         stats: [
@@ -606,7 +607,7 @@
         ovr: 88,
         squad: 'bench',
         quote: 'Свежий темп и точные передачи со скамейки',
-        photo: '1000059223.jpg',
+        photo: '1000059234.jpg',
         objectPosition: '50% 12%',
         modalPosition: '50% 8%',
         stats: [
@@ -904,15 +905,15 @@
         modal.classList.add('hidden');
         modal.classList.remove('flex');
       }
-    }
+    const defaultHighlights = [];
 
     function loadHighlights() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
+        const parsed = raw ? JSON.parse(raw) : defaultHighlights;
+        return Array.isArray(parsed) ? parsed : defaultHighlights;
       } catch (err) {
-        return [];
+        return defaultHighlights;
       }
     }
 
