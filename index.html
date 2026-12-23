@@ -1,117 +1,1224 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ФК Газон — Состав, 4-3-3 и Хайлайт</title>
+  <title>ФК Газон | Состав 4-3-3</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            top: '#22c55e',
+            avg: '#eab308',
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
-    :root {
-      --bg: #0b0f14;
-      --panel: #121822;
-      --panel-2: #182130;
-      --line: rgba(255, 255, 255, 0.09);
-      --text: #f3f6fa;
-      --muted: #98a4b5;
-      --accent: #22c55e;
-      --gold: #f5c542;
-      --gold-glow: rgba(245, 197, 66, 0.35);
-      --gk: #eab308;
-      --def: #38bdf8;
-      --mid: #22c55e;
-      --fwd: #f97316;
+    body {
+      background-color: #080b0a;
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(34, 197, 94, 0.14), transparent 40%),
+        radial-gradient(circle at 82% 14%, rgba(234, 179, 8, 0.08), transparent 34%),
+        radial-gradient(circle at 50% 92%, rgba(34, 197, 94, 0.09), transparent 45%);
+      color: #f3f4f6;
+      overflow-x: hidden;
     }
 
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    button, input, select { font: inherit; color: inherit; }
-
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 20px 16px 64px; }
-
-    header {
-      display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
-      padding: 16px 20px; border-radius: 18px;
-      background: linear-gradient(135deg, #131c29, #0e141d);
-      border: 1px solid var(--line); margin-bottom: 18px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .crest {
-      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
-      background: radial-gradient(circle at 30% 25%, #34d399, #15803d); font-weight: 800; color: #051109;
-    }
-    .brand h1 { margin: 0; font-size: 20px; letter-spacing: 0.3px; }
-    .brand p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
-
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .tabs { display: flex; gap: 6px; background: var(--panel); padding: 4px; border-radius: 12px; border: 1px solid var(--line); }
-    .tab {
-      border: 0; background: transparent; padding: 8px 14px; border-radius: 9px;
-      cursor: pointer; color: var(--muted); font-weight: 600; transition: 0.2s;
-    }
-    .tab.active { background: var(--accent); color: #051209; }
-
-    .btn {
-      border: 1px solid var(--line); background: var(--panel-2); padding: 8px 13px;
-      border-radius: 11px; cursor: pointer; font-weight: 600; transition: 0.2s;
-    }
-    .btn:hover { border-color: rgba(255,255,255,0.25); transform: translateY(-1px); }
-
-    .filters {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-      margin-bottom: 18px;
-    }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      border: 1px solid var(--line); background: var(--panel); padding: 6px 12px;
-      border-radius: 999px; cursor: pointer; font-size: 13px; color: var(--muted); transition: 0.2s;
-    }
-    .chip.active { border-color: var(--accent); color: var(--text); background: rgba(34,197,94,0.16); }
-    .search {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 11px;
-      padding: 8px 12px; min-width: 220px; outline: none;
-    }
-    .search:focus { border-color: var(--accent); }
-
-    .section { display: none; animation: fadeIn 0.28s ease; }
-    .section.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-    .pitch {
-      position: relative; border-radius: 22px; padding: 24px 16px;
+    /* Поверхность футбольного поля */
+    .pitch-surface {
       background:
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 36px, transparent 36px 72px),
-        linear-gradient(180deg, #134e2a 0%, #0e3a20 100%);
-      border: 2px solid rgba(255,255,255,0.18); overflow: hidden; margin-bottom: 24px;
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.035) 0px,
+          rgba(255, 255, 255, 0.035) 48px,
+          transparent 48px,
+          transparent 96px
+        ),
+        linear-gradient(180deg, #0b3321 0%, #0e3d28 50%, #092c1d 100%);
+      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.58), 0 24px 60px rgba(0, 0, 0, 0.55);
     }
-    .pitch-row {
-      display: grid; gap: 12px; justify-items: center; margin-bottom: 18px;
-    }
-    .pitch-row:last-child { margin-bottom: 0; }
-    .row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 780px; margin-inline: auto; }
-    .row-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 960px; margin-inline: auto; }
-    .row-1 { grid-template-columns: minmax(0, 220px); justify-content: center; }
 
+    /* Карточка игрока: средняя (80–87) — жёлтый акцент */
+    .fut-card {
+      background: linear-gradient(155deg, #242113 0%, #111514 55%, #1c1d15 100%);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .fut-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(245, 197, 66, 0.85);
+      box-shadow: 0 18px 38px -14px rgba(234, 179, 8, 0.35);
+    }
+
+    /* Карточка игрока: топ (88+) — зелёный акцент с мягким свечением */
+    .fut-card-top {
+      background: linear-gradient(155deg, #102a1b 0%, #0f1613 52%, #132c1e 100%);
+      border: 1px solid rgba(34, 197, 94, 0.65);
+      box-shadow: 0 0 28px -6px rgba(34, 197, 94, 0.32);
+    }
+    .fut-card-top:hover {
+      border-color: rgba(34, 197, 94, 1);
+      box-shadow: 0 20px 46px -12px rgba(34, 197, 94, 0.5);
+    }
+
+    /* Узел игрока на поле */
     .pitch-node {
-      width: 100%; max-width: 195px; background: rgba(11, 15, 20, 0.86);
-      border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 10px;
-      text-align: center; cursor: pointer; transition: 0.2s; backdrop-filter: blur(6px);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .pitch-node:hover { transform: translateY(-3px); border-color: var(--accent); }
-    .pitch-node.top { border-color: var(--gold); box-shadow: 0 0 18px var(--gold-glow); }
-    .pitch-node .pos { font-size: 11px; font-weight: 800; color: var(--accent); }
-    .pitch-node .name { font-weight: 700; font-size: 14px; margin-top: 2px; }
-    .pitch-node .ovr { font-size: 12px; color: var(--gold); font-weight: 700; }
-
-    h2.block-title { margin: 22px 0 12px; font-size: 17px; display: flex; align-items: center; gap: 8px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 14px; }
-
-    .card {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
-      overflow: hidden; cursor: pointer; transition: 0.22s; display: flex; flex-direction: column;
+    .pitch-node:hover {
+      transform: translate(-50%, -50%) scale(1.09);
+      z-index: 30;
     }
-    .card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.28); }
-    .card.top { border-color: var(--gold); box-shadow: 0 0 22px var(--gold-glow); }
 
-    .card-top {
-      position: relative; height: 170px; background: var(--panel-2); overflow: hidden;
+    .glow-top {
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.55);
     }
-    .card-top img { width: 100%; height: 100
+    .glow-avg {
+      box-shadow: 0 0 14px rgba(234, 179, 8, 0.35);
+    }
+
+    /* Скрытие скроллбара в навигации */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.32s ease forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ==========================================
+       ШАПКА САЙТА
+  =========================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#080b0a]/85 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#22c55e] to-emerald-800 flex items-center justify-center shadow-lg shadow-green-900/50 border border-green-300/40">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5.25-3.438 8.75-8 10-4.562-1.25-8-4.75-8-10V7l8-4z" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-black tracking-tight text-sm sm:text-base leading-none text-white">ФК ГАЗОН</div>
+          <div class="text-[10px] sm:text-[11px] font-semibold text-[#22c55e] leading-tight mt-0.5 hidden sm:block">Схема 4-3-3 • 11 основа, 6 запас • Топ 88+ зелёный</div>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+        <button type="button" data-tab="tactics" onclick="switchTab('tactics')" class="tab-btn px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold text-gray-200 hover:text-white hover:bg-white/10 transition whitespace-nowrap">Состав (4-3-3)</button>
+        <button type="button" data-tab="players" onclick="switchTab('players')" class="tab-btn px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold text-gray-200 hover:text-white hover:bg-white/10 transition whitespace-nowrap">Игроки (17)</button>
+        <button type="button" data-tab="highlights" onclick="switchTab('highlights')" class="tab-btn px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold text-gray-200 hover:text-white hover:bg-white/10 transition whitespace-nowrap">Хайлайты</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- ==========================================
+         HERO СЕКЦИЯ
+    =========================================== -->
+    <section class="relative pt-10 pb-8 sm:pt-14 sm:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#22c55e]/10 border border-[#22c55e]/35 text-[#22c55e] text-xs font-bold tracking-wide mb-4">
+        <span class="w-2 h-2 rounded-full bg-[#22c55e] animate-pulse"></span>
+        Официальная заявка клуба
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white mb-3">
+        ФК <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#22c55e] via-emerald-300 to-[#f5c542]">Газон</span>
+      </h1>
+
+      <p class="text-sm sm:text-base text-gray-300 font-semibold max-w-2xl mx-auto mb-7">
+        Схема 4-3-3 • 11 основа, 6 запас • Топ 88+ зелёный
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+        <button type="button" onclick="switchTab('tactics')" class="px-5 py-2.5 sm:py-3 rounded-2xl bg-[#22c55e] hover:bg-green-400 text-gray-950 font-extrabold text-sm transition shadow-lg shadow-green-500/25">
+          Состав (4-3-3)
+        </button>
+        <button type="button" onclick="switchTab('players')" class="px-5 py-2.5 sm:py-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-sm transition">
+          Игроки (17)
+        </button>
+        <button type="button" onclick="switchTab('highlights')" class="px-5 py-2.5 sm:py-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-sm transition">
+          Хайлайты
+        </button>
+        <button id="photoModeBtn" type="button" onclick="togglePhotoMode()" class="px-5 py-2.5 sm:py-3 rounded-2xl bg-[#eab308]/15 hover:bg-[#eab308]/25 border border-[#eab308]/45 text-[#f5c542] font-bold text-sm transition">
+          Режим: SVG
+        </button>
+      </div>
+
+      <!-- Легенда цветов рейтингов -->
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold">
+        <span class="inline-flex items-center gap-1.5 text-[#22c55e]">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#22c55e] shadow-[0_0_8px_#22c55e]"></span>
+          Топ (88+)
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-[#f5c542]">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#eab308]"></span>
+          Средние (80–87)
+        </span>
+      </div>
+
+      <!-- Сводка клуба -->
+      <div id="clubStats" class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto"></div>
+    </section>
+
+    <!-- ==========================================
+         ВКЛАДКА 1: СОСТАВ (4-3-3)
+    =========================================== -->
+    <div id="panel-tactics" class="tab-panel">
+      <section class="py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">Стартовый состав 4-3-3</h2>
+            <p class="text-sm text-gray-400 mt-1">Нажми на любого игрока на поле или скамейке, чтобы открыть карточку</p>
+          </div>
+          <span class="inline-flex items-center gap-2 self-start sm:self-auto px-3 py-1.5 rounded-xl bg-[#22c55e]/10 border border-[#22c55e]/30 text-xs font-bold text-[#22c55e]">
+            11 в основе • 6 в запасе
+          </span>
+        </div>
+
+        <!-- Интерактивное поле -->
+        <div class="pitch-surface relative w-full max-w-4xl mx-auto aspect-[3/4] sm:aspect-[4/3] lg:aspect-[16/11] rounded-3xl border border-[#22c55e]/30 overflow-hidden select-none">
+          <!-- Разметка поля -->
+          <div class="pointer-events-none absolute inset-3 sm:inset-5 border-2 border-white/25 rounded-2xl"></div>
+          <div class="pointer-events-none absolute left-3 right-3 sm:left-5 sm:right-5 top-1/2 -translate-y-1/2 h-[2px] bg-white/25"></div>
+          <div class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 sm:w-36 sm:h-36 rounded-full border-2 border-white/25"></div>
+          <div class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-white/40"></div>
+          <div class="pointer-events-none absolute top-3 sm:top-5 left-1/2 -translate-x-1/2 w-[52%] h-[16%] border-2 border-t-0 border-white/25 rounded-b-xl"></div>
+          <div class="pointer-events-none absolute top-3 sm:top-5 left-1/2 -translate-x-1/2 w-[26%] h-[7%] border-2 border-t-0 border-white/25 rounded-b-lg"></div>
+          <div class="pointer-events-none absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 w-[52%] h-[16%] border-2 border-b-0 border-white/25 rounded-t-xl"></div>
+          <div class="pointer-events-none absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 w-[26%] h-[7%] border-2 border-b-0 border-white/25 rounded-t-lg"></div>
+
+          <!-- Игроки на поле -->
+          <div id="pitchPlayers" class="relative w-full h-full z-10"></div>
+        </div>
+
+        <!-- Скамейка запасных прямо под полем -->
+        <div class="mt-10 max-w-4xl mx-auto">
+          <h3 class="text-xl font-black text-white mb-4 flex items-center gap-2">
+            Скамейка запасных
+            <span class="text-sm font-bold text-[#f5c542]">(6)</span>
+          </h3>
+          <div id="tacticsBench" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==========================================
+         ВКЛАДКА 2: ИГРОКИ (17)
+    =========================================== -->
+    <div id="panel-players" class="tab-panel hidden">
+      <section class="pt-4 pb-2 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 flex-1">
+            <div>
+              <h3 class="text-sm font-bold text-white uppercase tracking-wider">Фильтры и поиск</h3>
+              <p class="text-xs text-gray-400">По линиям поля, рейтингу или имени</p>
+            </div>
+            <input
+              id="searchInput"
+              type="search"
+              oninput="setSearchQuery(this.value)"
+              placeholder="Поиск игрока..."
+              class="sm:ml-auto w-full sm:w-60 px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#22c55e]"
+            />
+          </div>
+          <div id="filterBar" class="flex flex-wrap gap-2"></div>
+        </div>
+      </section>
+
+      <section id="startingSection" class="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="mb-6">
+          <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">Основной состав <span id="startingCount" class="text-[#22c55e]">(11)</span></h2>
+          <p class="text-sm text-gray-400 mt-1">Нажми на карточку, чтобы открыть все характеристики и слоган</p>
+        </div>
+        <div id="startingGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+      </section>
+
+      <section id="benchSection" class="py-6 pb-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="mb-6">
+          <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">Скамейка запасных <span id="benchCount" class="text-[#f5c542]">(6)</span></h2>
+          <p class="text-sm text-gray-400 mt-1">Игроки ротации и усиления</p>
+        </div>
+        <div id="benchGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+      </section>
+    </div>
+
+    <!-- ==========================================
+         ВКЛАДКА 3: ХАЙЛАЙТЫ
+    =========================================== -->
+    <div id="panel-highlights" class="tab-panel hidden">
+      <section class="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">Видео-хайлайты ФК Газон</h2>
+            <p class="text-sm text-gray-400 mt-1">Добавляй клипы (YouTube / VK / Rutube / MP4). Сохраняются в <code class="text-[#22c55e]">localStorage</code></p>
+          </div>
+          <button type="button" onclick="resetHighlights()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-gray-300 transition">
+            Сбросить список
+          </button>
+        </div>
+
+        <form onsubmit="addHighlight(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3 p-4 sm:p-5 rounded-3xl bg-white/[0.03] border border-white/10 mb-8">
+          <div class="md:col-span-4">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1">Название клипа</label>
+            <input id="hlTitle" type="text" required placeholder="Например: Проход Екона на 90-й" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#22c55e]" />
+          </div>
+          <div class="md:col-span-4">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1">Ссылка (YouTube / VK / Rutube / MP4)</label>
+            <input id="hlUrl" type="text" required placeholder="https://... или video/goal.mp4" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#22c55e]" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1">Игрок</label>
+            <select id="hlPlayer" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-[#22c55e]"></select>
+          </div>
+          <div class="md:col-span-2 flex items-end">
+            <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-[#22c55e] hover:bg-green-400 text-gray-950 font-extrabold text-sm transition shadow-lg shadow-green-500/20">
+              Добавить
+            </button>
+          </div>
+        </form>
+
+        <div id="highlightsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==========================================
+       ФУТЕР
+  =========================================== -->
+  <footer class="border-t border-white/10 bg-black/40 py-7 px-4 text-center">
+    <p class="text-sm font-black text-white">ФК Газон</p>
+    <p class="text-xs text-gray-500 mt-1">
+      Схема 4-3-3 • 11 основа, 6 запас • Топ 88+ зелёный
+    </p>
+  </footer>
+
+  <!-- ==========================================
+       МОДАЛЬНОЕ ОКНО ИГРОКА
+  =========================================== -->
+  <div id="playerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div id="modalBackdrop" class="absolute inset-0"></div>
+    <div class="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl border border-white/15 bg-[#0f1412] shadow-2xl animate-fade-up">
+      <button id="closeModalBtn" type="button" aria-label="Закрыть" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/65 hover:bg-black text-white flex items-center justify-center border border-white/15 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       ДАННЫЕ И ЛОГИКА
+  =========================================== -->
+  <script>
+    const players = [
+      // === ВРАТАРЬ (1) ===
+      {
+        id: 'sosn',
+        number: 1,
+        name: 'Сосн',
+        pos: 'ВР',
+        line: 'gk',
+        lineLabel: 'Вратарь',
+        ovr: 86,
+        squad: 'starting',
+        isGK: true,
+        quote: 'Сосна не пробить — стена в рамке',
+        photo: 'img/1000059238.jpg',
+        objectPosition: 'center top',
+        pitch: { x: 50, y: 88 },
+        stats: [
+          { label: 'НЫР', value: 87 },
+          { label: 'ЛОВ', value: 85 },
+          { label: 'ВЫБ', value: 82 },
+          { label: 'ПОЗ', value: 86 },
+          { label: 'РЕФ', value: 88 },
+          { label: 'СКО', value: 84 }
+        ]
+      },
+
+      // === ЗАЩИТА (4): ЛЗ Майка, ЦЗ Азамат, ЦЗ Нуреке, ПЗ Джинсы ===
+      {
+        id: 'maika',
+        number: 3,
+        name: 'Майка',
+        pos: 'ЛЗ',
+        line: 'def',
+        lineLabel: 'Защитник',
+        ovr: 86,
+        squad: 'starting',
+        quote: 'Железобетонная оборона и мощный выстрел',
+        photo: 'img/1000058251.jpg',
+        objectPosition: 'center',
+        pitch: { x: 16, y: 69 },
+        stats: [
+          { label: 'СКО', value: 79 },
+          { label: 'УДА', value: 86 },
+          { label: 'ПАС', value: 79 },
+          { label: 'ДРИ', value: 79 },
+          { label: 'ЗАЩ', value: 86 },
+          { label: 'ФИЗ', value: 88 }
+        ]
+      },
+      {
+        id: 'azamat',
+        number: 5,
+        name: 'Азамат',
+        pos: 'ЦЗ',
+        line: 'def',
+        lineLabel: 'Защитник',
+        ovr: 89,
+        squad: 'starting',
+        quote: 'Азика не пройти — дриблинг, пас и мощь',
+        photo: 'img/1000059229.jpg',
+        objectPosition: 'center top',
+        pitch: { x: 38, y: 73 },
+        stats: [
+          { label: 'СКО', value: 90 },
+          { label: 'УДА', value: 87 },
+          { label: 'ПАС', value: 88 },
+          { label: 'ДРИ', value: 91 },
+          { label: 'ЗАЩ', value: 86 },
+          { label: 'ФИЗ', value: 90 }
+        ]
+      },
+      {
+        id: 'nureke',
+        number: 4,
+        name: 'Нуреке',
+        pos: 'ЦЗ',
+        line: 'def',
+        lineLabel: 'Защитник',
+        ovr: 86,
+        squad: 'starting',
+        quote: 'Спокойный чистильщик сзади',
+        photo: 'img/1000059116.jpg',
+        objectPosition: 'center top',
+        pitch: { x: 62, y: 73 },
+        stats: [
+          { label: 'СКО', value: 78 },
+          { label: 'УДА', value: 68 },
+          { label: 'ПАС', value: 79 },
+          { label: 'ДРИ', value: 74 },
+          { label: 'ЗАЩ', value: 89 },
+          { label: 'ФИЗ', value: 89 }
+        ]
+      },
+      {
+        id: 'jeans',
+        number: 2,
+        name: 'Джинсы',
+        pos: 'ПЗ',
+        line: 'def',
+        lineLabel: 'Защитник',
+        ovr: 84,
+        squad: 'starting',
+        quote: 'Жёсткий отбор и плотный удар, но без лишней беготни',
+        photo: 'img/1000058168.jpg',
+        objectPosition: 'center top',
+        pitch: { x: 84, y: 69 },
+        stats: [
+          { label: 'СКО', value: 68 },
+          { label: 'УДА', value: 84 },
+          { label: 'ПАС', value: 79 },
+          { label: 'ДРИ', value: 77 },
+          { label: 'ЗАЩ', value: 86 },
+          { label: 'ФИЗ', value: 74 }
+        ]
+      },
+
+      // === ПОЛУЗАЩИТА (3): ЦП Сундет, ЦАП Арсен, ЦП Туфли ===
+      {
+        id: 'sundet',
+        number: 8,
+        name: 'Сундет',
+        pos: 'ЦП',
+        line: 'mid',
+        lineLabel: 'Полузащитник',
+        ovr: 82,
+        squad: 'starting',
+        quote: 'Всегда готов выйти и зацепиться за мяч',
+        photo: 'img/1000059122.jpg',
+        objectPosition: 'right bottom',
+        pitch: { x: 24, y: 49 },
+        stats: [
+          { label: 'СКО', value: 82 },
+          { label: 'УДА', value: 78 },
+          { label: 'ПАС', value: 84 },
+          { label: 'ДРИ', value: 83 },
+          { label: 'ЗАЩ', value: 74 },
+          { label: 'ФИЗ', value: 80 }
+        ]
+      },
+      {
+        id: 'arsen',
+        number: 6,
+        name: 'Арсен',
+        pos: 'ЦАП',
+        line: 'mid',
+        lineLabel: 'Полузащитник',
+        ovr: 86,
+        squad: 'starting',
+        quote: 'Опасен в штрафной, удар на классе',
+        photo: 'img/1000059226.jpg',
+        objectPosition: 'center top',
+        pitch: { x: 50, y: 41 },
+        stats: [
+          { label: 'СКО', value: 84 },
+          { label: 'УДА', value: 86 },
+          { label: 'ПАС', value: 85 },
+          { label: 'ДРИ', value: 85 },
+          { label: 'ЗАЩ', value: 72 },
+          { label: 'ФИЗ', value: 83 }
+        ]
+      },
+      {
+        id: 'tufli',
+        number: 10,
+        name: 'Туфли',
+        pos: 'ЦП',
+        line: 'mid',
+        lineLabel: 'Полузащитник',
+        ovr: 83,
+        squad: 'starting',
+        quote: 'Нестандартные решения в концовке',
+        photo: 'img/1000059119.jpg',
+        objectPosition: 'center top',
+        pitch: { x: 76, y: 49 },
+        stats: [
+          { label: 'СКО', value: 83 },
+          { label: 'УДА', value: 80 },
+          { label: 'ПАС', value: 84 },
+          { label: 'ДРИ', value: 85 },
+          { label: 'ЗАЩ', value: 68 },
+          { label: 'ФИЗ', value: 75 }
+        ]
+      },
+
+      // === АТАКА (3): ЛВ Абу, ЦН Екон, ПВ Ереке ===
+      {
+        id: 'abu',
+        number: 7,
+        name: 'Абу',
+        pos: 'ЛВ',
+        line: 'fwd',
+        lineLabel: 'Нападающий',
+        ovr: 89,
+        squad: 'starting',
+        quote: 'Пушка с фланга и тяжёлый корпус',
+        photo: 'img/1000059237.jpg',
+        objectPosition: 'center top',
+        pitch: { x: 20, y: 22 },
+        stats: [
+          { label: 'СКО', value: 89 },
+          { label: 'УДА', value: 90 },
+          { label: 'ПАС', value: 77 },
+          { label: 'ДРИ', value: 81 },
+          { label: 'ЗАЩ', value: 60 },
+          { label: 'ФИЗ', value: 90 }
+        ]
+      },
+      {
+        id: 'ekon',
+        number: 9,
+        name: 'Екон',
+        pos: 'ЦН',
+        line: 'fwd',
+        lineLabel: 'Нападающий',
+        ovr: 92,
+        squad: 'starting',
+        quote: 'Самый быстрый на поле — улетает в отрыв за секунду',
+        photo: 'img/1000059252.jpg',
+        objectPosition: 'center top',
+        pitch: { x: 50, y: 16 },
+        stats: [
+          { label: 'СКО', value: 97 },
+          { label: 'УДА', value: 94 },
+          { label: 'ПАС', value: 88 },
+          { label: 'ДРИ', value: 93 },
+          { label: 'ЗАЩ', value: 88 },
+          { label: 'ФИЗ', value: 91 }
+        ]
+      },
+      {
+        id: 'ereke',
+        number: 11,
+        name: 'Ереке',
+        pos: 'ПВ',
+        line: 'fwd',
+        lineLabel: 'Нападающий',
+        ovr: 86,
+        squad: 'starting',
+        quote: 'Скорость и тонкие передачи',
+        photo: 'img/1000059085.jpg',
+        objectPosition: 'center top',
+        pitch: { x: 80, y: 22 },
+        stats: [
+          { label: 'СКО', value: 90 },
+          { label: 'УДА', value: 84 },
+          { label: 'ПАС', value: 87 },
+          { label: 'ДРИ', value: 88 },
+          { label: 'ЗАЩ', value: 56 },
+          { label: 'ФИЗ', value: 77 }
+        ]
+      },
+
+      // === СКАМЕЙКА ЗАПАСНЫХ (6) ===
+      {
+        id: 'artem',
+        number: 19,
+        name: 'Артём',
+        pos: 'ЛВ',
+        line: 'fwd',
+        lineLabel: 'Запас',
+        ovr: 88,
+        squad: 'bench',
+        quote: 'Взрывной край и резкие рывки',
+        photo: 'img/1000059221.jpg',
+        objectPosition: 'center 30%',
+        stats: [
+          { label: 'СКО', value: 90 },
+          { label: 'УДА', value: 85 },
+          { label: 'ПАС', value: 86 },
+          { label: 'ДРИ', value: 88 },
+          { label: 'ЗАЩ', value: 74 },
+          { label: 'ФИЗ', value: 84 }
+        ]
+      },
+      {
+        id: 'serik',
+        number: 14,
+        name: 'Серик',
+        pos: 'ЦП',
+        line: 'mid',
+        lineLabel: 'Запас',
+        ovr: 88,
+        squad: 'bench',
+        quote: 'Мотор центра поля с плотным ударом',
+        photo: 'img/1000059234.jpg',
+        objectPosition: 'center 65%',
+        stats: [
+          { label: 'СКО', value: 88 },
+          { label: 'УДА', value: 84 },
+          { label: 'ПАС', value: 87 },
+          { label: 'ДРИ', value: 88 },
+          { label: 'ЗАЩ', value: 79 },
+          { label: 'ФИЗ', value: 85 }
+        ]
+      },
+      {
+        id: 'chernaya',
+        number: 17,
+        name: 'Чёрная',
+        pos: 'ЗАП',
+        line: 'fwd',
+        lineLabel: 'Запас',
+        ovr: 86,
+        squad: 'bench',
+        quote: 'Усиливает атаку с банки и бьёт без раздумий',
+        photo: 'img/1000059222.jpg',
+        objectPosition: 'center 35%',
+        stats: [
+          { label: 'СКО', value: 87 },
+          { label: 'УДА', value: 86 },
+          { label: 'ПАС', value: 84 },
+          { label: 'ДРИ', value: 86 },
+          { label: 'ЗАЩ', value: 72 },
+          { label: 'ФИЗ', value: 82 }
+        ]
+      },
+      {
+        id: 'amirkun',
+        number: 16,
+        name: 'Амиркун',
+        pos: 'ЗАП',
+        line: 'mid',
+        lineLabel: 'Запас',
+        ovr: 85,
+        squad: 'bench',
+        quote: 'Свежий темп со скамейки',
+        photo: 'img/1000059121.jpg',
+        objectPosition: 'center top',
+        stats: [
+          { label: 'СКО', value: 86 },
+          { label: 'УДА', value: 81 },
+          { label: 'ПАС', value: 83 },
+          { label: 'ДРИ', value: 85 },
+          { label: 'ЗАЩ', value: 72 },
+          { label: 'ФИЗ', value: 81 }
+        ]
+      },
+      {
+        id: 'pashtet',
+        number: 18,
+        name: 'Паштет',
+        pos: 'ЗАП',
+        line: 'fwd',
+        lineLabel: 'Запас',
+        ovr: 83,
+        squad: 'bench',
+        quote: 'Реактивный джокер на уставший газон',
+        photo: 'img/1000059223.jpg',
+        objectPosition: 'center top',
+        stats: [
+          { label: 'СКО', value: 90 },
+          { label: 'УДА', value: 82 },
+          { label: 'ПАС', value: 79 },
+          { label: 'ДРИ', value: 84 },
+          { label: 'ЗАЩ', value: 65 },
+          { label: 'ФИЗ', value: 80 }
+        ]
+      },
+      {
+        id: 'bomper',
+        number: 15,
+        name: 'Бомпер',
+        pos: 'ЗАП',
+        line: 'def',
+        lineLabel: 'Запас',
+        ovr: 80,
+        squad: 'bench',
+        quote: 'Таран в концовке матча',
+        photo: 'img/1000059233.jpg',
+        objectPosition: 'center top',
+        stats: [
+          { label: 'СКО', value: 78 },
+          { label: 'УДА', value: 74 },
+          { label: 'ПАС', value: 76 },
+          { label: 'ДРИ', value: 75 },
+          { label: 'ЗАЩ', value: 78 },
+          { label: 'ФИЗ', value: 84 }
+        ]
+      }
+    ];
+
+    const linePalette = {
+      gk: { from: '#713f12', to: '#1c1917', accent: '#f5c542' },
+      def: { from: '#14532d', to: '#0f172a', accent: '#86efac' },
+      mid: { from: '#1e3a8a', to: '#0f172a', accent: '#fde047' },
+      fwd: { from: '#065f46', to: '#090b0f', accent: '#22c55e' },
+      bench: { from: '#3f3f46', to: '#111827', accent: '#f5c542' }
+    };
+
+    const filters = [
+      { id: 'all', label: 'Все' },
+      { id: 'top88', label: 'Топ 88+' },
+      { id: 'avg', label: '80–87' },
+      { id: 'gk', label: 'Вратари' },
+      { id: 'def', label: 'Защитники' },
+      { id: 'mid', label: 'Полузащитники' },
+      { id: 'fwd', label: 'Нападающие' }
+    ];
+
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let useLocalPhotos = false;
+    let activeTab = 'tactics';
+
+    const HIGHLIGHTS_KEY = 'fc_gazon_highlights_v2';
+    const defaultHighlights = [
+      { id: 'hl-1', title: 'Отрыв Екона на газоне', url: 'video/ekon-sprint.mp4', playerId: 'ekon' },
+      { id: 'hl-2', title: 'Сейвы Сосна в рамке', url: 'video/sosn-saves.mp4', playerId: 'sosn' },
+      { id: 'hl-3', title: 'Проход и пас Азамата', url: 'video/azamat-dribble.mp4', playerId: 'azamat' }
+    ];
+
+    function getInitials(name) {
+      return name.trim().slice(0, 2).toUpperCase();
+    }
+
+    function isTopRating(val) {
+      return val >= 88;
+    }
+
+    function getStatColor(val) {
+      if (val >= 88) return 'text-[#22c55e]';
+      if (val >= 80) return 'text-[#f5c542]';
+      return 'text-gray-300';
+    }
+
+    function getBarColor(val) {
+      if (val >= 88) return 'bg-[#22c55e] shadow-[0_0_10px_rgba(34,197,94,0.6)]';
+      if (val >= 80) return 'bg-[#eab308]';
+      return 'bg-gray-400';
+    }
+
+    function loadHighlights() {
+      try {
+        const raw = localStorage.getItem(HIGHLIGHTS_KEY);
+        if (!raw) return [...defaultHighlights];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...defaultHighlights];
+      } catch (e) {
+        return [...defaultHighlights];
+      }
+    }
+
+    function saveHighlights(list) {
+      try {
+        localStorage.setItem(HIGHLIGHTS_KEY, JSON.stringify(list));
+      } catch (e) {
+        // Игнорируем ограничения localStorage
+      }
+    }
+
+    let highlights = loadHighlights();
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `panel-${tabName}`);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.classList.toggle('bg-[#22c55e]', isActive);
+        btn.classList.toggle('text-gray-950', isActive);
+        btn.classList.toggle('text-gray-200', !isActive);
+      });
+    }
+
+    function togglePhotoMode() {
+      useLocalPhotos = !useLocalPhotos;
+      const btn = document.getElementById('photoModeBtn');
+      if (btn) {
+        btn.textContent = useLocalPhotos ? 'Режим: Фото (img/)' : 'Режим: SVG';
+        btn.className = useLocalPhotos
+          ? 'px-5 py-2.5 sm:py-3 rounded-2xl bg-[#22c55e]/20 hover:bg-[#22c55e]/30 border border-[#22c55e]/55 text-[#22c55e] font-bold text-sm transition'
+          : 'px-5 py-2.5 sm:py-3 rounded-2xl bg-[#eab308]/15 hover:bg-[#eab308]/25 border border-[#eab308]/45 text-[#f5c542] font-bold text-sm transition';
+      }
+      renderPitch();
+      renderTacticsBench();
+      renderGrids();
+    }
+
+    function renderSvgAvatar(player, compact = false) {
+      const palette = linePalette[player.line] || linePalette.bench;
+      const initials = getInitials(player.name);
+      const gradId = `grad-${player.id}-${compact ? 'sm' : 'lg'}`;
+      const stroke = isTopRating(player.ovr) ? '#22c55e' : '#eab308';
+
+      return `
+        <svg viewBox="0 0 200 200" class="w-full h-full block select-none" role="img" aria-label="${player.name}">
+          <defs>
+            <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${palette.from}" />
+              <stop offset="100%" stop-color="${palette.to}" />
+            </linearGradient>
+          </defs>
+          <rect width="200" height="200" fill="url(#${gradId})" />
+          <circle cx="100" cy="78" r="35" fill="rgba(255,255,255,0.14)" stroke="${stroke}" stroke-width="3" />
+          <path d="M34 186 C42 132, 70 116, 100 116 C130 116, 158 132, 166 186 Z" fill="rgba(255,255,255,0.12)" />
+          <text x="100" y="92" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="900" font-size="${compact ? '42' : '46'}">${initials}</text>
+          ${compact ? '' : `<text x="100" y="168" text-anchor="middle" fill="${stroke}" font-family="Inter, sans-serif" font-weight="800" font-size="22" letter-spacing="1.5">#${player.number} • ${player.pos}</text>`}
+        </svg>
+      `;
+    }
+
+    function renderPlayerMedia(player, compact = false, extraClass = '') {
+      if (!useLocalPhotos) {
+        return `<div class="w-full h-full ${extraClass}">${renderSvgAvatar(player, compact)}</div>`;
+      }
+      return `
+        <img
+          src="${player.photo}"
+          alt="${player.name}"
+          style="object-fit: cover; object-position: ${player.objectPosition || 'center top'};"
+          class="w-full h-full ${extraClass}"
+          onerror="handleImgError(this, '${player.id}', ${compact})"
+        />
+      `;
+    }
+
+    function handleImgError(img, playerId, compact = false) {
+      const player = players.find(p => p.id === playerId);
+      if (!player) return;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'w-full h-full';
+      wrapper.innerHTML = renderSvgAvatar(player, compact);
+      img.replaceWith(wrapper);
+    }
+
+    function renderClubStats() {
+      const avgOvr = Math.round(players.reduce((s, p) => s + p.ovr, 0) / players.length);
+      const topCount = players.filter(p => p.ovr >= 88).length;
+      const startingCount = players.filter(p => p.squad === 'starting').length;
+      const benchCount = players.filter(p => p.squad === 'bench').length;
+
+      const items = [
+        { label: 'Всего игроков', value: players.length, color: 'text-white' },
+        { label: 'Топ (88+)', value: topCount, color: 'text-[#22c55e]' },
+        { label: 'Средний рейтинг', value: avgOvr, color: 'text-[#f5c542]' },
+        { label: 'Основа / Запас', value: `${startingCount} / ${benchCount}`, color: 'text-gray-200' }
+      ];
+
+      document.getElementById('clubStats').innerHTML = items.map(item => `
+        <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5 backdrop-blur-sm">
+          <div class="text-2xl sm:text-3xl font-black ${item.color}">${item.value}</div>
+          <div class="text-[11px] sm:text-xs font-medium text-gray-400 mt-0.5">${item.label}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderPitch() {
+      const container = document.getElementById('pitchPlayers');
+      const starters = players.filter(p => p.squad === 'starting' && p.pitch);
+
+      container.innerHTML = starters.map(p => {
+        const top = isTopRating(p.ovr);
+        return `
+          <button
+            type="button"
+            onclick="openModal('${p.id}')"
+            style="left: ${p.pitch.x}%; top: ${p.pitch.y}%; transform: translate(-50%, -50%);"
+            class="pitch-node absolute flex flex-col items-center group focus:outline-none"
+          >
+            <div class="relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full p-0.5 ${top ? 'bg-[#22c55e] glow-top' : 'bg-[#eab308] glow-avg'}">
+              <div class="w-full h-full rounded-full overflow-hidden bg-gray-950">
+                ${renderPlayerMedia(p, true)}
+              </div>
+              <span class="absolute -top-1 -right-1 px-1.5 py-0.5 rounded-md bg-gray-950 border ${top ? 'border-[#22c55e]/70 text-[#22c55e]' : 'border-[#eab308]/70 text-[#f5c542]'} text-[10px] font-black shadow">
+                ${p.ovr}
+              </span>
+            </div>
+            <div class="mt-1.5 px-2 py-0.5 rounded-lg bg-black/80 backdrop-blur-sm border ${top ? 'border-[#22c55e]/45' : 'border-[#eab308]/35'} flex items-center gap-1 shadow">
+              <span class="text-[9px] font-extrabold ${top ? 'text-[#22c55e]' : 'text-[#f5c542]'}">${p.pos}</span>
+              <span class="text-[10px] sm:text-xs font-bold text-white whitespace-nowrap">${p.name}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderTacticsBench() {
+      const bench = players.filter(p => p.squad === 'bench');
+      const container = document.getElementById('tacticsBench');
+      if (!container) return;
+
+      container.innerHTML = bench.map(p => {
+        const top = isTopRating(p.ovr);
+        return `
+          <button
+            type="button"
+            onclick="openModal('${p.id}')"
+            class="rounded-2xl p-2.5 flex flex-col items-center gap-1.5 transition hover:-translate-y-1 ${top ? 'fut-card-top' : 'fut-card'}"
+          >
+            <div class="relative w-12 h-12 rounded-full overflow-hidden border-2 ${top ? 'border-[#22c55e]' : 'border-[#eab308]'}">
+              ${renderPlayerMedia(p, true)}
+            </div>
+            <div class="text-xs font-black text-white leading-tight">${p.name}</div>
+            <div class="text-[11px] font-extrabold ${top ? 'text-[#22c55e]' : 'text-[#f5c542]'}">${p.ovr} • ${p.pos}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function createCardHTML(p) {
+      const top = isTopRating(p.ovr);
+      return `
+        <article
+          onclick="openModal('${p.id}')"
+          class="fut-card ${top ? 'fut-card-top' : ''} rounded-3xl overflow-hidden cursor-pointer flex flex-col animate-fade-up"
+        >
+          <div class="relative p-4 pb-0 flex items-stretch gap-3">
+            <div class="flex flex-col items-center justify-start pt-1 shrink-0 w-12">
+              <span class="text-3xl font-black leading-none tracking-tight ${top ? 'text-[#22c55e]' : 'text-[#f5c542]'}">${p.ovr}</span>
+              <span class="mt-1 text-[10px] font-extrabold tracking-wider uppercase px-1.5 py-0.5 rounded bg-white/10 text-white text-center leading-tight">${p.pos}</span>
+              <span class="mt-1 text-[10px] font-bold text-gray-400">#${p.number}</span>
+              <span class="mt-auto pb-2 text-[9px] font-semibold uppercase tracking-widest text-gray-500">${p.lineLabel}</span>
+            </div>
+            <div class="relative flex-1 h-44 rounded-2xl overflow-hidden bg-black/50 border ${top ? 'border-[#22c55e]/35' : 'border-[#eab308]/25'}">
+              ${renderPlayerMedia(p, false, 'transition duration-500 hover:scale-105')}
+            </div>
+          </div>
+
+          <div class="px-4 pt-3 pb-2 text-center border-b border-white/10">
+            <h3 class="text-lg font-black tracking-tight text-white uppercase">${p.name}</h3>
+            <p class="text-[11px] italic text-gray-300/90 mt-1 line-clamp-2">«${p.quote}»</p>
+          </div>
+
+          <div class="p-4 grid grid-cols-3 gap-x-3 gap-y-2">
+            ${p.stats.map(st => `
+              <div class="flex items-center justify-between bg-white/[0.04] rounded-lg px-2 py-1 border border-white/[0.06]">
+                <span class="text-[10px] font-bold text-gray-400">${st.label}</span>
+                <span class="text-xs font-black ${getStatColor(st.value)}">${st.value}</span>
+              </div>
+            `).join('')}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFilters() {
+      const bar = document.getElementById('filterBar');
+      bar.innerHTML = filters.map(f => {
+        const isActive = f.id === activeFilter;
+        return `
+          <button
+            type="button"
+            onclick="setFilter('${f.id}')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+              isActive
+                ? 'bg-[#22c55e] text-gray-950 shadow-lg shadow-green-500/25'
+                : 'bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white border border-white/10'
+            }"
+          >
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setFilter(filterId) {
+      activeFilter = filterId;
+      renderFilters();
+      renderGrids();
+    }
+
+    function setSearchQuery(query) {
+      searchQuery = query.trim().toLowerCase();
+      renderGrids();
+    }
+
+    function matchesFilter(p) {
+      if (activeFilter === 'all') return true;
+      if (activeFilter === 'top88') return p.ovr >= 88;
+      if (activeFilter === 'avg') return p.ovr >= 80 && p.ovr < 88;
+      return p.line === activeFilter;
+    }
+
+    function renderGrids() {
+      const startingSection = document.getElementById('startingSection');
+      const benchSection = document.getElementById('benchSection');
+      const startingGrid = document.getElementById('startingGrid');
+      const benchGrid = document.getElementById('benchGrid');
+
+      const matchesSearch = (p) =>
+        !searchQuery ||
+        p.name.toLowerCase().includes(searchQuery) ||
+        p.pos.toLowerCase().includes(searchQuery);
+
+      const starters = players.filter(p => p.squad === 'starting' && matchesFilter(p) && matchesSearch(p));
+      const bench = players.filter(p => p.squad === 'bench' && matchesFilter(p) && matchesSearch(p));
+
+      document.getElementById('startingCount').textContent = `(${starters.length})`;
+      document.getElementById('benchCount').textContent = `(${bench.length})`;
+
+      startingSection.classList.toggle('hidden', starters.length === 0);
+      startingGrid.innerHTML = starters.map(createCardHTML).join('');
+
+      benchSection.classList.toggle('hidden', bench.length === 0);
+      benchGrid.innerHTML = bench.map(createCardHTML).join('');
+    }
+
+    function toEmbedUrl(url) {
+      const clean = (url || '').trim();
+      const ytMatch = clean.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) return { type: 'iframe', src: `https://www.youtube.com/embed/${ytMatch[1]}` };
+      const vkMatch = clean.match(/vk\.com\/video(-?\d+)_(\d+)/);
+      if (vkMatch) return { type: 'iframe', src: `https://vk.com/video_ext.php?oid=${vkMatch[1]}&id=${vkMatch[2]}` };
+      const rutubeMatch = clean.match(/rutube\.ru\/video\/([A-Za-z0-9]+)/);
+      if (rutubeMatch) return { type: 'iframe', src: `https://rutube.ru/play/embed/${rutubeMatch[1]}` };
+      return { type: 'video', src: clean };
+    }
+
+    function renderHighlightPlayer(hl) {
+      const media = toEmbedUrl(hl.url);
+      if (media.type === 'iframe') {
+        return `<iframe src="${media.src}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+      }
+      return `<video controls preload="metadata" class="w-full h-full object-cover bg-black"><source src="${media.src}" type="video/mp4" /></video>`;
+    }
+
+    function renderHighlights() {
+      const select = document.getElementById('hlPlayer');
+      if (select && !select.options.length) {
+        select.innerHTML = players.map(p => `<option value="${p.id}">${p.name} (${p.pos})</option>`).join('');
+      }
+
+      const grid = document.getElementById('highlightsGrid');
+      if (!grid) return;
+
+      grid.innerHTML = highlights.map(hl => {
+        const player = players.find(p => p.id === hl.playerId);
+        const top = player && isTopRating(player.ovr);
+        return `
+          <article class="rounded-3xl overflow-hidden bg-white/[0.03] border border-white/10 flex flex-col animate-fade-up">
+            <div class="relative aspect-video bg-black">
+              ${renderHighlightPlayer(hl)}
+            </div>
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-black text-white">${hl.title}</h3>
+                <p class="text-xs mt-0.5 ${top ? 'text-[#22c55e]' : 'text-[#f5c542]'}">${player ? `${player.name} • OVR ${player.ovr}` : 'Командный клип'}</p>
+              </div>
+              <button type="button" onclick="removeHighlight('${hl.id}')" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-red-500/20 text-xs text-gray-400 hover:text-red-300 border border-white/10 transition">
+                Удалить
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function addHighlight(e) {
+      e.preventDefault();
+      const titleEl = document.getElementById('hlTitle');
+      const urlEl = document.getElementById('hlUrl');
+      const playerEl = document.getElementById('hlPlayer');
+      const title = titleEl.value.trim();
+      const url = urlEl.value.trim();
+      if (!title || !url) return;
+
+      highlights.unshift({
+        id: `hl-${Date.now()}`,
+        title,
+        url,
+        playerId: playerEl.value
+      });
+      saveHighlights(highlights);
+      renderHighlights();
+      titleEl.value = '';
+      urlEl.value = '';
+    }
+
+    function removeHighlight(id) {
+      highlights = highlights.filter(h => h.id !== id);
+      saveHighlights(highlights);
+      renderHighlights();
+    }
+
+    function resetHighlights() {
+      highlights = [...defaultHighlights];
+      saveHighlights(highlights);
+      renderHighlights();
+    }
+
+    function openModal(playerId) {
+      const p = players.find(item => item.id === playerId);
+      if (!p) return;
+
+      const top = isTopRating(p.ovr);
+      const playerClips = highlights.filter(h => h.playerId === p.id);
+      const modalContent = document.getElementById('modalContent');
+      modalContent.innerHTML = `
+        <div class="relative h-64 bg-gray-950 overflow-hidden">
+          ${renderPlayerMedia(p, false)}
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f1412] via-[#0f1412]/25 to-transparent"></div>
+          <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider border mb-1.5 ${top ? 'bg-[#22c55e]/20 border-[#22c55e]/50 text-[#22c55e]' : 'bg-[#eab308]/20 border-[#eab308]/50 text-[#f5c542]'}">
+                #${p.number} • ${p.lineLabel} • ${p.pos}
+              </span>
+              <h3 class="text-3xl font-black text-white leading-none">${p.name}</h3>
+              <p class="text-xs italic text-gray-200 mt-1.5">«${p.quote}»</p>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-gray-400">OVR</div>
+              <div class="text-4xl font-black leading-none ${top ? 'text-[#22c55e]' : 'text-[#f5c542]'}">${p.ovr}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-4">
+            ${p.isGK ? 'Вратарские характеристики' : 'Игровые характеристики'}
+          </div>
+          <div class="space-y-3">
+            ${p.stats.map(st => `
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-gray-300">${st.label}</span>
+                  <span class="${getStatColor(st.value)}">${st.value}</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full rounded-full ${getBarColor(st.value)} transition-all duration-500" style="width: ${st.value}%"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Видео-хайлайты игрока</span>
+              <button type="button" onclick="closeModal(); switchTab('highlights');" class="text-xs font-bold text-[#22c55e] hover:underline">Открыть вкладку</button>
+            </div>
+            ${playerClips.length ? `
+              <div class="space-y-2">
+                ${playerClips.map(clip => `
+                  <div class="rounded-xl overflow-hidden border border-white/10 bg-black">
+                    <div class="aspect-video">${renderHighlightPlayer(clip)}</div>
+                    <div class="px-3 py-2 text-xs font-semibold text-gray-200">${clip.title}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `<p class="text-xs text-gray-500">Пока нет клипов — добавь ссылку во вкладке «Хайлайты».</p>`}
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-gray-500">
+            <span>Файл фото:</span>
+            <code class="${top ? 'text-[#22c55e] bg-[#22c55e]/10' : 'text-[#f5c542] bg-[#eab308]/10'} px-2 py-0.5 rounded">${p.photo}</code>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('playerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('playerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('modalBackdrop').addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderClubStats();
+      renderPitch();
+      renderTacticsBench();
+      renderFilters();
+      renderGrids();
+      renderHighlights();
+      switchTab('tactics');
+    });
+  </script>
+</body>
+</html>
