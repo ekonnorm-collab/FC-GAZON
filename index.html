@@ -323,7 +323,7 @@
               <div class="s-ball" id="ball-1" style="left:24%;top:78%;"></div>
             </div>
             <div class="scene-status" id="status-1">1. Гол Екона в девятку после паса Сосна</div>
-            <button class="tab-btn active" onclick="playCombo('scene1')">Запустить сцену 1</button>
+            <button class="tab-btn active" onclick="run1()">Запустить сцену 1</button>
           </div>
 
           <div class="combo-card">
@@ -343,7 +343,7 @@
               <div class="s-ball" id="ball-2" style="left:20%;top:80%;"></div>
             </div>
             <div class="scene-status" id="status-2">2. Распасовка: Азамат → Арсен → Ереке → Екон</div>
-            <button class="tab-btn active" onclick="playCombo('scene2')">Запустить сцену 2</button>
+            <button class="tab-btn active" onclick="run2()">Запустить сцену 2</button>
           </div>
 
           <div class="combo-card">
@@ -359,7 +359,7 @@
               <div class="s-ball" id="ball-3" style="left:50%;top:86%;"></div>
             </div>
             <div class="scene-status" id="status-3">3. Мощный вынос от ворот от Серика на Екона</div>
-            <button class="tab-btn active" onclick="playCombo('scene3')">Запустить сцену 3</button>
+            <button class="tab-btn active" onclick="run3()">Запустить сцену 3</button>
           </div>
         </div>
       </div>
@@ -457,7 +457,7 @@
         { id: "ereke", name: "Ереке", role: "ПВ", line: "att", rating: 86, photo: "1000059510.jpg", pos: "center 8%", stats: { PAC: 87, SHO: 84, PAS: 85, DRI: 86, DEF: 65 } },
 
         { id: "arsen", name: "Арсен", role: "ЦП", line: "mid", rating: 87, photo: "1000059508.jpg", pos: "center 10%", stats: { PAC: 82, SHO: 80, PAS: 88, DRI: 84, DEF: 87 } },
-        { id: "sundet", name: "Сундет", role: "ЦП", line: "mid", rating: 82, photo: "1000059121_2.jpg", pos: "center 14%", stats: { PAC: 83, SHO: 74, PAS: 81, DRI: 80, DEF: 82 } },
+        { id: "sundet", name: "Сундет", role: "ЦП", line: "mid", rating: 82, photo: "1000059121.jpg", pos: "center 14%", stats: { PAC: 83, SHO: 74, PAS: 81, DRI: 80, DEF: 82 } },
         { id: "tufli", name: "Туфли", role: "ЦП", line: "mid", rating: 83, photo: "1000058204.jpg", pos: "center 12%", stats: { PAC: 81, SHO: 79, PAS: 83, DRI: 82, DEF: 78 } },
 
         { id: "jeans", name: "Джинсы", role: "ЛЗ", line: "def", rating: 84, photo: "1000059063.jpg", pos: "center 14%", stats: { PAC: 84, SHO: 81, PAS: 82, DRI: 86, DEF: 78 } },
@@ -805,6 +805,10 @@
           comboTimers[key].push(timer);
         });
       };
+
+      window.run1 = () => window.playCombo("scene1");
+      window.run2 = () => window.playCombo("scene2");
+      window.run3 = () => window.playCombo("scene3");
 
       window.renderSquad();
       window.renderHighlights();
