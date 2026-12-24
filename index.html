@@ -152,22 +152,24 @@
     .card-role { font-size: 10px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     @media (max-width: 640px) {
-      main { padding: 0 6px; }
-      .pitch-wrap { padding: 10px 4px; border-radius: 14px; }
-      .pitch-zone { padding: 7px 3px 9px; border-radius: 11px; margin-bottom: 8px; }
-      .zone-header { font-size: 9.5px; letter-spacing: 0.3px; padding: 0 2px; margin-bottom: 6px; gap: 3px; }
-      .pitch-row.row-3,
-      .pitch-row.row-4 { gap: 4px; }
-      .pitch-row.row-1 { grid-template-columns: minmax(0, 96px); }
-      .player-card { border-radius: 8px; max-width: none; }
-      .player-card.center-st { transform: translateY(-2px); }
-      .photo-box { height: 68px; }
-      .rating-badge { top: 3px; left: 3px; font-size: 9px; padding: 1px 4px; border-radius: 4px; }
-      .pos-badge { top: 3px; right: 3px; font-size: 8px; padding: 1px 3px; border-radius: 4px; }
-      .card-info { padding: 4px 2px; }
-      .card-name { font-size: 9.5px; }
+      main { padding: 0 4px; }
+      .pitch-wrap { padding: 8px 3px; border-radius: 13px; }
+      .pitch-zone { padding: 6px 2px 8px; border-radius: 10px; margin-bottom: 6px; }
+      .zone-header { font-size: 9px; letter-spacing: 0.2px; padding: 0 2px; margin-bottom: 5px; gap: 2px; }
+      .pitch-row.row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+      .pitch-row.row-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
+      .pitch-row.row-1 { grid-template-columns: minmax(0, 74px); }
+      .player-card { border-radius: 7px; max-width: none; border-width: 1px; }
+      .player-card.center-st { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(187,247,208,0.85), 0 6px 12px rgba(0,0,0,0.28); }
+      .photo-box { height: 54px; }
+      .rating-badge { top: 2px; left: 2px; font-size: 8px; padding: 1px 3px; border-radius: 3px; }
+      .pos-badge { top: 2px; right: 2px; font-size: 7px; padding: 1px 3px; border-radius: 3px; }
+      .card-info { padding: 3px 1px; }
+      .card-name { font-size: 8.5px; letter-spacing: -0.2px; }
       .card-role { display: none; }
-      .bench-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+      .bench-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+      .panel { padding: 10px; border-radius: 13px; margin-top: 12px; }
+      .panel h2 { font-size: 14px; }
     }
     .row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .row-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
