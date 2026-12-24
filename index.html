@@ -3,43 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ФК Газон — Официальный сайт клуба (4-3-3)</title>
+  <title>ФК Газон — Официальный сайт клуба</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f14'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%2322c55e'/%3E%3Cpath d='M32 18l10 8-4 12H26l-4-12z' fill='%230b1f14'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #06100a;
-      --card: #0d1c13;
+      --bg: #07110b;
+      --card: #0e1d14;
       --card-2: #12261a;
-      --border: #1e3f2c;
+      --border: #1e3d2b;
       --text: #ecfdf5;
-      --muted: #93b8a2;
+      --muted: #94b8a3;
       --green: #22c55e;
       --yellow: #eab308;
       --pitch-1: #166534;
-      --pitch-2: #114625;
+      --pitch-2: #14532d;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #102d1c 0%, var(--bg) 58%);
+      background: radial-gradient(circle at top, #0f291a 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100vh;
       padding-bottom: 56px;
-      overflow-x: hidden;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(6, 16, 10, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(7, 17, 11, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
     }
     .header-inner {
-      max-width: 1180px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -49,1010 +48,72 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge {
-      width: 40px; height: 40px; border-radius: 12px;
+      width: 38px; height: 38px; border-radius: 10px;
       background: linear-gradient(135deg, #22c55e, #15803d);
-      color: #052e16; font-weight: 900; display: grid; place-items: center; font-size: 16px;
+      color: #052e16; font-weight: 900; display: grid; place-items: center;
     }
-    .brand h1 { font-size: 18px; letter-spacing: 0.5px; }
+    .brand h1 { font-size: 18px; }
     .brand p { font-size: 12px; color: var(--muted); }
 
     nav { display: flex; gap: 8px; flex-wrap: wrap; }
     .tab-btn {
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.18s;
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: 0.2s;
     }
     .tab-btn:hover { color: var(--text); border-color: var(--green); }
     .tab-btn.active { background: var(--green); color: #052e16; border-color: var(--green); }
 
-    main { max-width: 1180px; margin: 22px auto 0; padding: 0 14px; }
+    main { max-width: 1140px; margin: 20px auto 0; padding: 0 14px; }
     .tab-section { display: none; }
     .tab-section.active { display: block; }
 
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .input, select {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-    }
-    .input { flex: 1; min-width: 190px; }
-
-    /* Тактическое поле 4-3-3 */
+    /* Поле 4-3-3 */
     .pitch-wrap {
-      position: relative;
-      background:
-        repeating-linear-gradient(180deg, rgba(255,255,255,0.045) 0 56px, rgba(0,0,0,0.07) 56px 112px),
-        linear-gradient(180deg, var(--pitch-1) 0%, var(--pitch-2) 100%);
-      border: 3px solid rgba(255,255,255,0.28);
-      border-radius: 20px;
-      padding: 18px 12px 22px;
-      overflow: hidden;
-      box-shadow: 0 22px 48px rgba(0,0,0,0.5);
+      background: linear-gradient(180deg, var(--pitch-1) 0%, var(--pitch-2) 100%);
+      border: 3px solid rgba(255,255,255,0.22);
+      border-radius: 18px; padding: 20px 10px; position: relative; overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
     }
-    .pitch-zone {
-      position: relative;
-      z-index: 2;
-      border: 1px dashed rgba(255,255,255,0.22);
-      border-radius: 14px;
-      padding: 10px 8px 14px;
-      margin-bottom: 14px;
-      background: rgba(5, 22, 12, 0.22);
-    }
-    .pitch-zone:last-child { margin-bottom: 0; }
-    .zone-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      color: #dcfce7;
-      margin-bottom: 10px;
-      padding: 0 4px;
-    }
-    .zone-tag {
-      background: rgba(6, 16, 10, 0.72);
-      border: 1px solid rgba(255,255,255,0.22);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 10px;
-      color: #bbf7d0;
+    .row-label {
+      text-align: center; font-size: 11px; text-transform: uppercase;
+      letter-spacing: 1px; color: rgba(255,255,255,0.72); margin-bottom: 8px;
     }
     .pitch-row {
-      display: flex;
-      justify-content: space-around;
-      align-items: flex-start;
-      gap: 10px;
-      flex-wrap: wrap;
+      display: flex; justify-content: space-around; align-items: center;
+      gap: 8px; margin-bottom: 18px; flex-wrap: wrap;
     }
+    .pitch-row:last-child { margin-bottom: 0; }
 
     .player-card {
-      width: 128px;
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
-      box-shadow: 0 10px 22px rgba(0,0,0,0.38);
+      width: 118px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden; cursor: pointer; transition: 0.18s;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.35);
     }
-    .player-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--green);
-      box-shadow: 0 14px 28px rgba(34, 197, 94, 0.22);
-    }
-    .photo-box {
-      width: 100%;
-      height: 132px;
-      background: #08150d;
-      position: relative;
-      overflow: hidden;
-    }
-    .photo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .player-card:hover { transform: translateY(-4px); border-color: var(--green); }
+    .photo-box { width: 100%; height: 118px; background: #08150d; position: relative; overflow: hidden; }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .rating-badge {
-      position: absolute;
-      top: 7px;
-      left: 7px;
-      font-size: 12px;
-      font-weight: 900;
-      padding: 2px 7px;
-      border-radius: 7px;
-      color: #052e16;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+      position: absolute; top: 6px; left: 6px; font-size: 12px; font-weight: 800;
+      padding: 2px 6px; border-radius: 6px; color: #052e16;
     }
     .pos-badge {
-      position: absolute;
-      top: 7px;
-      right: 7px;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: rgba(6, 16, 10, 0.9);
-      color: #f0fdf4;
-      border: 1px solid rgba(255,255,255,0.2);
+      position: absolute; top: 6px; right: 6px; font-size: 10px; font-weight: 700;
+      padding: 2px 5px; border-radius: 5px; background: rgba(7,17,11,0.88); color: var(--text);
     }
-    .card-info { padding: 8px 6px; text-align: center; }
-    .card-name { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card-role { font-size: 10px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+    .card-info { padding: 7px 6px; text-align: center; }
+    .card-name { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-role { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
     .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-top: 20px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-top: 20px;
     }
     .panel h2 {
-      font-size: 16px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
+      font-size: 16px; margin-bottom: 12px; display: flex;
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     }
-    .bench-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
-      gap: 12px;
-      justify-items: center;
-    }
+    .bench-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; justify-items: center; }
 
-    /* Отдельные Canvas-поля для комбинаций */
-    .combos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-      gap: 16px;
-    }
-    .combo-card {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .combo-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .combo-title { font-size: 14px; font-weight: 800; }
-    .combo-canvas {
-      width: 100%;
-      height: 310px;
-      border-radius: 14px;
-      border: 2px solid rgba(255,255,255,0.24);
-      background: #0d3a20;
-      display: block;
-    }
-    .combo-caption { font-size: 12px; color: #bbf7d0; min-height: 34px; line-height: 1.4; }
-
-    /* Предсказатель ФК ГАЗОН */
-    .oracle-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .oracle-counter {
-      font-size: 12px;
-      color: var(--muted);
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-    .oracle-box {
-      background: linear-gradient(135deg, rgba(34,197,94,0.14), rgba(18,38,26,0.95));
-      border: 1px solid rgba(34,197,94,0.45);
-      border-radius: 14px;
-      padding: 16px;
-      font-size: 17px;
-      font-weight: 800;
-      color: #f0fdf4;
-      min-height: 62px;
-      display: flex;
-      align-items: center;
-    }
-    .oracle-history {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 190px;
-      overflow-y: auto;
-    }
-    .oracle-item {
-      font-size: 12px;
-      color: var(--muted);
-      background: rgba(6, 16, 10, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-    }
-
-    /* Хайлайты */
-    .highlights-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-      gap: 14px;
-    }
-    .hl-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .hl-card video { width: 100%; height: 200px; background: #000; object-fit: cover; }
-    .hl-body { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-    .hl-title { font-size: 14px; font-weight: 800; }
-    .hl-comment { font-size: 12px; color: var(--muted); line-height: 1.4; }
-    .hl-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 8px;
-    }
-    .btn-sm {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-sm.phonk-on { background: var(--green); color: #052e16; border-color: var(--green); }
-
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 11px 8px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--muted); font-size: 12px; }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 80;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 420px;
-      width: 100%;
-      overflow: hidden;
-    }
-    .modal img { width: 100%; height: 290px; object-fit: cover; display: block; }
-    .modal-content { padding: 16px; }
-    .modal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .stat-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-badge">ФГ</div>
-        <div>
-          <h1>ФК ГАЗОН</h1>
-          <p>Схема 4-3-3 • 17 игроков • Canvas-комбинации • Предсказатель</p>
-        </div>
-      </div>
-      <nav>
-        <button class="tab-btn active" onclick="switchTab('squad', this)">Состав</button>
-        <button class="tab-btn" onclick="switchTab('combos', this)">Комбинации</button>
-        <button class="tab-btn" onclick="switchTab('highlights', this)">Хайлайты</button>
-        <button class="tab-btn" onclick="switchTab('matches', this)">Матчи</button>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- СОСТАВ 4-3-3 -->
-    <section id="tab-squad" class="tab-section active">
-      <div class="toolbar">
-        <input id="playerSearch" class="input" type="text" placeholder="Поиск по имени или позиции (ЛВ, ФРВ, ПВ, ЦП, ЛЗ, ПЗ)..." oninput="renderSquad()" />
-        <button class="tab-btn" onclick="togglePhotoMode()">Режим фото: <span id="photoModeLabel">ВКЛ</span></button>
-      </div>
-
-      <div class="pitch-wrap">
-        <div class="pitch-zone">
-          <div class="zone-header">
-            <span>Атака (3)</span>
-            <span class="zone-tag">ЛВ Абу • ФРВ Екон • ПВ Ереке</span>
-          </div>
-          <div id="row-att" class="pitch-row"></div>
-        </div>
-
-        <div class="pitch-zone">
-          <div class="zone-header">
-            <span>Полузащита (3)</span>
-            <span class="zone-tag">ЦП Арсен • ЦП Туфли • ЦП Сундет</span>
-          </div>
-          <div id="row-mid" class="pitch-row"></div>
-        </div>
-
-        <div class="pitch-zone">
-          <div class="zone-header">
-            <span>Защита (4)</span>
-            <span class="zone-tag">ЛЗ Джинсы • ЦЗ Азамат • ЦЗ Нуреке • ПЗ Майка</span>
-          </div>
-          <div id="row-def" class="pitch-row"></div>
-        </div>
-
-        <div class="pitch-zone">
-          <div class="zone-header">
-            <span>Вратарь (1)</span>
-            <span class="zone-tag">ВРТ Сосн</span>
-          </div>
-          <div id="row-gk" class="pitch-row"></div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <h2>Скамейка запасных (6)</h2>
-        <div id="benchGrid" class="bench-grid"></div>
-      </div>
-
-      <!-- Предсказатель ФК ГАЗОН -->
-      <div class="panel">
-        <h2>
-          <span>Предсказатель ФК ГАЗОН</span>
-          <div class="oracle-meta">
-            <span id="oracleRemaining" class="oracle-counter">Осталось: 28/28</span>
-            <button class="tab-btn active" onclick="drawPrediction()">Что случится на Газоне?</button>
-            <button class="btn-sm" onclick="resetOracleDeck()">Сбросить колоду</button>
-          </div>
-        </h2>
-        <div id="oracleBox" class="oracle-box">Нажми кнопку, чтобы вытянуть карточку событий из перемешанной колоды.</div>
-        <div id="oracleHistory" class="oracle-history"></div>
-      </div>
-    </section>
-
-    <!-- ОТДЕЛЬНЫЕ CANVAS-ПОЛЯ КОМБИНАЦИЙ -->
-    <section id="tab-combos" class="tab-section">
-      <div class="combos-grid">
-        <div class="combo-card">
-          <div class="combo-top">
-            <div class="combo-title">1. Гол Екона в девятку</div>
-            <button class="tab-btn active" onclick="playCombo('topCorner')">Повтор</button>
-          </div>
-          <canvas id="canvasTopCorner" class="combo-canvas" width="520" height="310"></canvas>
-          <div id="captionTopCorner" class="combo-caption">Азамат → Сосн → Екон → кручёный удар прямо в правую девятку.</div>
-        </div>
-
-        <div class="combo-card">
-          <div class="combo-top">
-            <div class="combo-title">2. Голевая распасовка</div>
-            <button class="tab-btn active" onclick="playCombo('passing')">Повтор</button>
-          </div>
-          <canvas id="canvasPassing" class="combo-canvas" width="520" height="310"></canvas>
-          <div id="captionPassing" class="combo-caption">Азамат → Арсен → Ереке → Екон → завершение в правую девятку.</div>
-        </div>
-
-        <div class="combo-card">
-          <div class="combo-top">
-            <div class="combo-title">3. Пас от ворот от Серика на Екона</div>
-            <button class="tab-btn active" onclick="playCombo('serikLaunch')">Повтор</button>
-          </div>
-          <canvas id="canvasSerikLaunch" class="combo-canvas" width="520" height="310"></canvas>
-          <div id="captionSerikLaunch" class="combo-caption">Серик выбивает от ворот через всё поле точно на Екона — удар в девятку!</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ХАЙЛАЙТЫ -->
-    <section id="tab-highlights" class="tab-section">
-      <div class="panel" style="margin-top:0; margin-bottom:16px;">
-        <h2>Добавить хайлайт</h2>
-        <div class="toolbar" style="margin-bottom:0;">
-          <input id="hlTitle" class="input" type="text" placeholder="Название момента" />
-          <input id="hlFile" class="input" type="text" placeholder="Имя файла (напр. 1000059730.mp4#t=0,9)" />
-          <input id="hlComment" class="input" type="text" placeholder="Комментарий" />
-          <button class="tab-btn active" onclick="addHighlight()">Добавить</button>
-        </div>
-      </div>
-
-      <div class="toolbar">
-        <select id="hlFilter" onchange="renderHighlights()">
-          <option value="ALL">Все игроки</option>
-          <option value="Екон">Екон</option>
-          <option value="Сосн">Сосн</option>
-          <option value="Азамат">Азамат</option>
-          <option value="Арсен">Арсен</option>
-          <option value="Абу">Абу</option>
-          <option value="Джинсы">Джинсы</option>
-          <option value="Паштет">Паштет</option>
-          <option value="Серик">Серик</option>
-        </select>
-        <button id="globalPhonkBtn" class="btn-sm" onclick="togglePhonk()">Фонк-бит: ВЫКЛ</button>
-      </div>
-
-      <div id="highlightsGrid" class="highlights-grid"></div>
-    </section>
-
-    <!-- МАТЧИ -->
-    <section id="tab-matches" class="tab-section">
-      <div class="panel" style="margin-top:0;">
-        <h2>Последние матчи ФК ГАЗОН</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Матч</th>
-              <th>Счёт</th>
-              <th>Голы</th>
-              <th>Статус</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>ФК Газон — Дворовые Волки</td>
-              <td><strong>6 : 3</strong></td>
-              <td>Екон (3), Абу (2), Ереке (1)</td>
-              <td style="color:#22c55e;font-weight:700;">Победа</td>
-            </tr>
-            <tr>
-              <td>ФК Газон — Сборная Коробки</td>
-              <td><strong>4 : 2</strong></td>
-              <td>Екон (2), Азамат (1), Сосн (1)</td>
-              <td style="color:#22c55e;font-weight:700;">Победа</td>
-            </tr>
-            <tr>
-              <td>ФК Газон — Ночной Район</td>
-              <td><strong>5 : 5</strong></td>
-              <td>Екон (2), Джинсы (2), Арсен (1)</td>
-              <td style="color:#eab308;font-weight:700;">Ничья</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
-  <!-- Модальное окно игрока -->
-  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
-    <div class="modal">
-      <img id="modalImg" src="" alt="" />
-      <div class="modal-content">
-        <div class="modal-top">
-          <h3 id="modalName"></h3>
-          <button class="btn-sm" onclick="closeModal()">Закрыть</button>
-        </div>
-        <div id="modalStats"></div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    window.photoMode = true;
-    window.phonkTimer = null;
-    window.audioCtx = null;
-    window.oracleLog = [];
-
-    // 17 игроков: 11 основы (4-3-3) + 6 скамейки
-    const players = [
-      // Атака
-      { id: "abu", name: "Абу", role: "ЛВ", line: "att", rating: 89, photo: "1000059504.jpg", pos: "center 4%", stats: { PAC: 91, SHO: 85, PAS: 84, DRI: 92, DEF: 62 } },
-      { id: "ekon", name: "Екон", role: "ФРВ", line: "att", rating: 92, photo: "1000059503.jpg", pos: "center 4%", stats: { PAC: 91, SHO: 94, PAS: 86, DRI: 91, DEF: 68 } },
-      { id: "ereke", name: "Ереке", role: "ПВ", line: "att", rating: 86, photo: "1000059510.jpg", pos: "center 8%", stats: { PAC: 88, SHO: 84, PAS: 85, DRI: 86, DEF: 65 } },
-
-      // Полузащита
-      { id: "arsen", name: "Арсен", role: "ЦП", line: "mid", rating: 87, photo: "1000059508.jpg", pos: "center 10%", stats: { PAC: 83, SHO: 81, PAS: 89, DRI: 85, DEF: 87 } },
-      { id: "tufli", name: "Туфли", role: "ЦП", line: "mid", rating: 83, photo: "1000058204.jpg", pos: "center 12%", stats: { PAC: 81, SHO: 79, PAS: 83, DRI: 82, DEF: 78 } },
-      { id: "sundet", name: "Сундет", role: "ЦП", line: "mid", rating: 82, photo: "1000059121.jpg", pos: "center 14%", stats: { PAC: 83, SHO: 75, PAS: 82, DRI: 81, DEF: 80 } },
-
-      // Защита
-      { id: "jeans", name: "Джинсы", role: "ЛЗ", line: "def", rating: 84, photo: "1000059063.jpg", pos: "center 14%", stats: { PAC: 85, SHO: 80, PAS: 82, DRI: 86, DEF: 81 } },
-      { id: "azamat", name: "Азамат", role: "ЦЗ", line: "def", rating: 88, photo: "1000059509.jpg", pos: "center 6%", stats: { PAC: 84, SHO: 80, PAS: 85, DRI: 85, DEF: 89 } },
-      { id: "nureke", name: "Нуреке", role: "ЦЗ", line: "def", rating: 85, photo: "1000059506.jpg", pos: "center 10%", stats: { PAC: 80, SHO: 74, PAS: 81, DRI: 78, DEF: 88 } },
-      { id: "maika", name: "Майка", role: "ПЗ", line: "def", rating: 81, photo: "1000058251.jpg", pos: "center 12%", stats: { PAC: 84, SHO: 74, PAS: 79, DRI: 80, DEF: 83 } },
-
-      // Вратарь
-      { id: "sosn", name: "Сосн", role: "ВРТ", line: "gk", rating: 90, photo: "1000059505.jpg", pos: "center 8%", stats: { PAC: 78, SHO: 86, PAS: 87, DRI: 80, DEF: 91 } },
-
-      // Скамейка (6)
-      { id: "serik", name: "Серик", role: "ЗАП", line: "bench", rating: 80, photo: "1000059234.jpg", pos: "center 14%", stats: { PAC: 80, SHO: 76, PAS: 88, DRI: 79, DEF: 77 } },
-      { id: "pashtet", name: "Паштет", role: "ЗАП", line: "bench", rating: 81, photo: "1000059223.jpg", pos: "center 14%", stats: { PAC: 79, SHO: 77, PAS: 76, DRI: 78, DEF: 82 } },
-      { id: "artyom", name: "Артём", role: "ЗАП", line: "bench", rating: 80, photo: "1000059221.jpg", pos: "center 15%", stats: { PAC: 81, SHO: 78, PAS: 77, DRI: 80, DEF: 74 } },
-      { id: "amirkun", name: "Амиркун", role: "ЗАП", line: "bench", rating: 82, photo: "1000059226.jpg", pos: "center 18%", stats: { PAC: 83, SHO: 79, PAS: 80, DRI: 81, DEF: 75 } },
-      { id: "bomper", name: "Бомпер", role: "ЗАП", line: "bench", rating: 80, photo: "1000059233.jpg", pos: "center 14%", stats: { PAC: 78, SHO: 76, PAS: 75, DRI: 77, DEF: 80 } },
-      { id: "chernaya", name: "Чёрная", role: "ЗАП", line: "bench", rating: 80, photo: "1000059222.jpg", pos: "center 14%", stats: { PAC: 80, SHO: 75, PAS: 77, DRI: 78, DEF: 79 } }
-    ];
-
-    const defaultHighlights = [
-      { id: "h1", title: "POV от Екона (Часть 1)", player: "Екон", file: "1000059730.mp4#t=0,9", comment: "Камера в руке, выход на ворота и разгон атаки.", isPov: true },
-      { id: "h2", title: "POV от Екона (Часть 2 — ГОЛ!)", player: "Екон", file: "1000059729.mp4#t=0,9", comment: "Завершение эпизода и точный удар в сетку!", isPov: true },
-      { id: "h3", title: "Хороший пас от Сосна", player: "Сосн", file: "1000059661.mp4", comment: "Холодный расчёт от ворот: мяч дошёл точно в ногу." },
-      { id: "h4", title: "Удар с накатика от Сосна", player: "Сосн", file: "1000059686.mp4", comment: "Подстроился под отскок и зарядил в створ." },
-      { id: "h5", title: "Удар с накатика от Екона", player: "Екон", file: "1000059687.mp4", comment: "Фирменный выстрел девятки без раздумий." },
-      { id: "h6", title: "Арсен в обороне", player: "Арсен", file: "1000059688.mp4", comment: "Дверь закрыта: корпус, тайминг и отбор." },
-      { id: "h7", title: "Проходка от Сосна", player: "Сосн", file: "1000059689.mp4", comment: "Включил турбо и продавил фланг." },
-      { id: "h8", title: "Борьба за мяч", player: "Екон", file: "1000059690.mp4", comment: "Жёсткий газонный стык плечо в плечо." },
-      { id: "h9", title: "Сейв от Сосна", player: "Сосн", file: "1000059693.mp4", comment: "Реакция на линии — вытащил мёртвый мяч." },
-      { id: "h10", title: "Обводки Абу", player: "Абу", file: "1000059698.mp4", comment: "Ложный замах, пауза и проход соперника." },
-      { id: "h11", title: "Борьба Паштета и Сосна", player: "Паштет", file: "1000059713.mp4", comment: "Дожали эпизод за владение до конца." },
-      { id: "h12", title: "Финты Азамата и удар", player: "Азамат", file: "1000059096.mp4", comment: "Замахи, убрал защитника и пробил." },
-      { id: "h13", title: "Финт радуга от Джинсы", player: "Джинсы", file: "1000059086.mp4", comment: "Красивый переброс через соперника." }
-    ];
-
-    // 28 уникальных предсказаний с точным лором
-    const lorePredictions = [
-      "Амиркун заплакал — мяч прилетел прямо в живот, после матча пошёл в магазин за сладостями.",
-      "Чёрная кошмарит всех в жизни: на подходе к коробке даже судья ускорил шаг.",
-      "Серик выдал мощнейший пас от ворот через всё поле точно в грудь Екону.",
-      "Екон забил гол в правую девятку — сетка зазвенела на весь район.",
-      "Абу порвал мяч об штангу, пришлось доставать запасной со скамейки.",
-      "Джинсы на фланге убрала двоих и спокойно выкатила под удар.",
-      "Майка закрыла правый край так, что соперник забыл про атаку.",
-      "Туфли в центре поля выгрызла мяч и запустила контратаку.",
-      "Бомпер устроила разбор за аутом, а потом сама же вбросила точно в ноги.",
-      "Амиркун снова свернул в магазин за мармеладками и шоколадкой вместо разминки.",
-      "Сосн вытащил мёртвый удар с линии и сразу крикнул в атаку.",
-      "Азамат поставил корпус в штрафной — соперник улетел за лицевую.",
-      "Нуреке вынес мяч головой так высоко, что он зацепил ветки.",
-      "Арсен отдал радиоуправляемый пас между двух защитников.",
-      "Ереке пролетела по бровке и навесила точно на голову Екону.",
-      "Серик снова запустил ракету от ворот — Екон принял и вколотил.",
-      "Чёрная в жизни проверила всех на прочность: никто не опоздал на тренировку.",
-      "Амиркун получил мячом в живот на разминке и потребовал компенсацию сладостями.",
-      "Паштет доела остатки перекуса и вышла на замену заряженной.",
-      "Сундет в центре поля исполнил тонкий пас пяткой.",
-      "Артём вошёл со скамейки и сразу добавил скорости на фланге.",
-      "Джинсы и Майка синхронно отработали в обороне без единого фола.",
-      "Туфли и Бомпер устроили прессинг на чужой половине до потери мяча.",
-      "Екон оформил хет-трик: два с накатика и один в девятку.",
-      "Абу прокинул мяч между ног и ушёл в отрыв по левому краю.",
-      "После матча вся команда зашла в магазин — Амиркун взял двойной набор сладостей.",
-      "Чёрная на выходе из двора сказала последнее слово — спорить никто не стал.",
-      "Серик записал на свой счёт ещё один голевой вынос от ворот на Екона."
-    ];
-
-    const ORACLE_KEY = "fc_gazon_oracle_deck_v1";
-
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function loadOracleDeck() {
-      try {
-        const raw = localStorage.getItem(ORACLE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) return parsed;
-        }
-      } catch (e) {
-        console.warn("Oracle storage read error:", e);
-      }
-      const fresh = shuffleArray(lorePredictions);
-      saveOracleDeck(fresh);
-      return fresh;
-    }
-
-    function saveOracleDeck(deck) {
-      try {
-        localStorage.setItem(ORACLE_KEY, JSON.stringify(deck));
-      } catch (e) {
-        console.warn("Oracle storage write error:", e);
-      }
-    }
-
-    function updateOracleCounter(remaining) {
-      const el = document.getElementById("oracleRemaining");
-      if (el) el.textContent = `Осталось: ${remaining}/${lorePredictions.length}`;
-    }
-
-    window.resetOracleDeck = function() {
-      const fresh = shuffleArray(lorePredictions);
-      saveOracleDeck(fresh);
-      window.oracleLog = [];
-      document.getElementById("oracleHistory").innerHTML = "";
-      document.getElementById("oracleBox").textContent = "Колода перемешана заново. Тяни первое предсказание!";
-      updateOracleCounter(fresh.length);
-    };
-
-    window.drawPrediction = function() {
-      let deck = loadOracleDeck();
-      if (deck.length === 0) {
-        deck = shuffleArray(lorePredictions);
-      }
-      const text = deck.pop();
-      saveOracleDeck(deck);
-      updateOracleCounter(deck.length);
-
-      const box = document.getElementById("oracleBox");
-      const hist = document.getElementById("oracleHistory");
-      box.textContent = "🔮 " + text;
-
-      window.oracleLog.unshift(text);
-      window.oracleLog = window.oracleLog.slice(0, 8);
-      hist.innerHTML = window.oracleLog.map((t, i) => `<div class="oracle-item">#${i + 1} — ${t}</div>`).join("");
-    };
-
-    function ratingColor(r) { return r >= 88 ? "#22c55e" : "#eab308"; }
-
-    window.renderPlayerMedia = function(p) {
-      if (!window.photoMode) {
-        return `<div style="height:100%;display:grid;place-items:center;font-weight:900;font-size:26px;color:#22c55e;">${p.name[0]}</div>`;
-      }
-      const fallbackSvg = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect width='200' height='200' fill='%230d2417'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2322c55e' font-size='64' font-family='sans-serif' font-weight='900'%3E${encodeURIComponent(p.name[0])}%3C/text%3E%3C/svg%3E`;
-      return `<img src="${p.photo}" alt="${p.name}" style="object-position:${p.pos};" onerror="this.onerror=null;this.src='${fallbackSvg}';" />`;
-    };
-
-    window.renderSquad = function() {
-      const q = (document.getElementById("playerSearch").value || "").toLowerCase();
-      const rows = { att: "row-att", mid: "row-mid", def: "row-def", gk: "row-gk", bench: "benchGrid" };
-      Object.values(rows).forEach(id => { document.getElementById(id).innerHTML = ""; });
-
-      players
-        .filter(p => !q || p.name.toLowerCase().includes(q) || p.role.toLowerCase().includes(q))
-        .forEach(p => {
-          const card = document.createElement("div");
-          card.className = "player-card";
-          card.onclick = () => window.openModal(p.id);
-          card.innerHTML = `
-            <div class="photo-box">
-              ${window.renderPlayerMedia(p)}
-              <span class="rating-badge" style="background:${ratingColor(p.rating)};">${p.rating}</span>
-              <span class="pos-badge">${p.role}</span>
-            </div>
-            <div class="card-info">
-              <div class="card-name">${p.name}</div>
-              <div class="card-role">${p.line === "bench" ? "Скамейка" : "Основа • " + p.role}</div>
-            </div>
-          `;
-          document.getElementById(rows[p.line]).appendChild(card);
-        });
-    };
-
-    window.switchTab = function(tab, btn) {
-      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
-      document.getElementById("tab-" + tab).classList.add("active");
-      document.querySelectorAll("header .tab-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      if (tab === "combos") {
-        window.playCombo("topCorner");
-        window.playCombo("passing");
-        window.playCombo("serikLaunch");
-      }
-    };
-
-    window.togglePhotoMode = function() {
-      window.photoMode = !window.photoMode;
-      document.getElementById("photoModeLabel").textContent = window.photoMode ? "ВКЛ" : "ВЫКЛ";
-      window.renderSquad();
-    };
-
-    window.openModal = function(id) {
-      const p = players.find(x => x.id === id);
-      if (!p) return;
-      document.getElementById("modalImg").src = p.photo;
-      document.getElementById("modalImg").style.objectPosition = p.pos;
-      document.getElementById("modalName").textContent = `${p.name} (${p.role}) — ${p.rating}`;
-      document.getElementById("modalStats").innerHTML = Object.entries(p.stats)
-        .map(([k, v]) => `<div class="stat-row"><span>${k}</span><strong>${v}</strong></div>`)
-        .join("");
-      document.getElementById("modalBackdrop").classList.add("open");
-    };
-
-    window.closeModal = function() { document.getElementById("modalBackdrop").classList.remove("open"); };
-
-    // === ОТДЕЛЬНЫЕ CANVAS-ПОЛЯ ДЛЯ КОМБИНАЦИЙ ===
-    const comboState = {
-      topCorner: { raf: null, start: 0, canvasId: "canvasTopCorner", captionId: "captionTopCorner" },
-      passing: { raf: null, start: 0, canvasId: "canvasPassing", captionId: "captionPassing" },
-      serikLaunch: { raf: null, start: 0, canvasId: "canvasSerikLaunch", captionId: "captionSerikLaunch" }
-    };
-
-    function drawPitchCanvas(ctx, w, h, goalFlash) {
-      ctx.clearRect(0, 0, w, h);
-      const grad = ctx.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, "#156333");
-      grad.addColorStop(1, "#0d3d20");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.fillStyle = "rgba(255,255,255,0.04)";
-      for (let y = 0; y < h; y += 44) ctx.fillRect(0, y, w, 22);
-
-      ctx.strokeStyle = "rgba(255,255,255,0.45)";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(14, 14, w - 28, h - 28);
-      ctx.strokeRect(w * 0.24, 14, w * 0.52, 92);
-
-      const gx = w * 0.34, gw = w * 0.32, gh = 34;
-      ctx.fillStyle = goalFlash > 0 ? `rgba(34, 197, 94, ${0.28 * goalFlash})` : "rgba(0,0,0,0.35)";
-      ctx.fillRect(gx, 8, gw, gh);
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 3;
-      ctx.strokeRect(gx, 8, gw, gh);
-
-      ctx.strokeStyle = "rgba(255,255,255,0.22)";
-      ctx.lineWidth = 1;
-      for (let x = gx + 10; x < gx + gw; x += 10) {
-        ctx.beginPath(); ctx.moveTo(x, 8); ctx.lineTo(x, 8 + gh); ctx.stroke();
-      }
-    }
-
-    function drawDashedPath(ctx, pts, color, curvedLast) {
-      ctx.save();
-      ctx.setLineDash([7, 6]);
-      ctx.lineWidth = 2.6;
-      ctx.strokeStyle = color;
-      for (let i = 0; i < pts.length - 1; i++) {
-        const a = pts[i], b = pts[i + 1];
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        if (curvedLast && i === pts.length - 2) {
-          const cx = (a.x + b.x) / 2 + 48;
-          const cy = (a.y + b.y) / 2 - 26;
-          ctx.quadraticCurveTo(cx, cy, b.x, b.y);
-        } else {
-          ctx.lineTo(b.x, b.y);
-        }
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    function drawPlayers(ctx, nodes, activeIdx, gkX, gkY) {
-      ctx.fillStyle = "#eab308";
-      ctx.beginPath(); ctx.arc(gkX, gkY, 11, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#052e16"; ctx.font = "bold 9px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText("ВРТ", gkX, gkY + 3);
-
-      nodes.forEach((n, idx) => {
-        const active = idx === activeIdx;
-        ctx.fillStyle = active ? "#22c55e" : "#0b1f14";
-        ctx.strokeStyle = active ? "#ffffff" : "#22c55e";
-        ctx.lineWidth = active ? 3 : 2;
-        ctx.beginPath(); ctx.arc(n.x, n.y, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-        ctx.fillStyle = active ? "#052e16" : "#ffffff";
-        ctx.font = "bold 10px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(n.label, n.x, n.y + 3.5);
-      });
-    }
-
-    function drawBall(ctx, x, y, angle) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(angle);
-      ctx.fillStyle = "#ffffff";
-      ctx.strokeStyle = "#0f172a";
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(0, 0, 8.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#0f172a";
-      ctx.beginPath(); ctx.arc(0, 0, 3.2, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-    }
-
-    window.playCombo = function(type) {
-      const state = comboState[type] || comboState.topCorner;
-      const canvas = document.getElementById(state.canvasId);
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const w = canvas.width, h = canvas.height;
-      if (state.raf) cancelAnimationFrame(state.raf);
-
-      const topRightCorner = { x: w * 0.645, y: 20 };
-
-      let nodes;
-      let segments;
-      if (type === "topCorner") {
-        nodes = [
-          { label: "Азамат", x: w * 0.25, y: h * 0.80 },
-          { label: "Сосн", x: w * 0.45, y: h * 0.56 },
-          { label: "Екон", x: w * 0.54, y: h * 0.37 }
-        ];
-        segments = [
-          { from: nodes[0], to: nodes[1], curved: false, msg: "1. Азамат начинает атаку из обороны." },
-          { from: nodes[1], to: nodes[2], curved: false, msg: "2. Сосн вырезает передачу на Екона." },
-          { from: nodes[2], to: topRightCorner, curved: true, msg: "3. УДАР! Екон закручивает прямо в правую девятку!" }
-        ];
-      } else if (type === "passing") {
-        nodes = [
-          { label: "Азамат", x: w * 0.22, y: h * 0.82 },
-          { label: "Арсен", x: w * 0.48, y: h * 0.66 },
-          { label: "Ереке", x: w * 0.78, y: h * 0.48 },
-          { label: "Екон", x: w * 0.54, y: h * 0.34 }
-        ];
-        segments = [
-          { from: nodes[0], to: nodes[1], curved: false, msg: "1. Азамат отдаёт на Арсена." },
-          { from: nodes[1], to: nodes[2], curved: false, msg: "2. Арсен переводит на правый край на Ереке." },
-          { from: nodes[2], to: nodes[3], curved: false, msg: "3. Ереке простреливает в центр на Екона." },
-          { from: nodes[3], to: topRightCorner, curved: true, msg: "4. ГОЛ! Екон вколачивает в правую девятку!" }
-        ];
-      } else {
-        nodes = [
-          { label: "Серик", x: w * 0.24, y: h * 0.85 },
-          { label: "Екон", x: w * 0.52, y: h * 0.38 }
-        ];
-        segments = [
-          { from: nodes[0], to: nodes[1], curved: true, msg: "1. Мощный вынос от ворот от Серика прямо на Екона!" },
-          { from: nodes[1], to: topRightCorner, curved: true, msg: "2. ГОЛ! Екон в одно касание кладёт в правую девятку!" }
-        ];
-      }
-
-      const segDur = 920;
-      const totalDur = segments.length * segDur + 900;
-      state.start = performance.now();
-      const captionEl = document.getElementById(state.captionId);
-
-      const frame = (now) => {
-        const elapsed = now - state.start;
-        const segIdx = Math.min(Math.floor(elapsed / segDur), segments.length - 1);
-        const seg = segments[segIdx];
-        const t = Math.min(1, (elapsed - segIdx * segDur) / segDur);
-        const goalFlash = elapsed > segments.length * segDur ? Math.max(0, 1 - (elapsed - segments.length * segDur) / 900) : 0;
-
-        drawPitchCanvas(ctx, w, h, goalFlash);
-        drawDashedPath(ctx, [...nodes.map(n => ({ x: n.x, y: n.y })), topRightCorner], "#86efac", true);
-
-        let bx = seg.from.x + (seg.to.x - seg.from.x) * t;
-        let by = seg.from.y + (seg.to.y - seg.from.y) * t;
-        if (seg.curved) {
-          const cx = (seg.from.x + seg.to.x) / 2 + 48;
-          const cy = (seg.from.y + seg.to.y) / 2 - 26;
-          bx = (1 - t) * (1 - t) * seg.from.x + 2 * (1 - t) * t * cx + t * t * seg.to.x;
-          by = (1 - t) * (1 - t) * seg.from.y + 2 * (1 - t) * t * cy + t * t * seg.to.y;
-        }
-
-        const gkX = w * 0.45 + (elapsed > segments.length * segDur - 350 ? -18 : 0);
-        drawPlayers(ctx, nodes, segIdx, gkX, 34);
-        drawBall(ctx, bx, by, elapsed * 0.015);
-
-        if (goalFlash > 0) {
-          ctx.fillStyle = `rgba(34, 197, 94, ${0.92 * goalFlash})`;
-          ctx.font = "900 26px sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText("ГОЛ В ДЕВЯТКУ!", w / 2, h * 0.54);
-        }
-
-        if (captionEl) captionEl.textContent = seg.msg;
-
-        if (elapsed < totalDur) {
-          state.raf = requestAnimationFrame(frame);
-        } else {
-          state.raf = null;
-        }
-      };
-      state.raf = requestAnimationFrame(frame);
-    };
-
-    // === ХАЙЛАЙТЫ + LOCALSTORAGE ===
-    function loadHighlights() {
-      try {
-        const saved = JSON.parse(localStorage.getItem("fc_gazon_hl_v5") || "null");
-        return Array.isArray(saved) && saved.length ? saved : [...defaultHighlights];
-      } catch {
-        return [...defaultHighlights];
-      }
-    }
-    function saveHighlights(list) { localStorage.setItem("fc_gazon_hl_v5", JSON.stringify(list)); }
-
-    window.renderHighlights = function() {
-      const filter = document.getElementById("hlFilter").value;
-      const list = loadHighlights().filter(h => filter === "ALL" || h.player === filter);
-      const grid = document.getElementById("highlightsGrid");
-      grid.innerHTML = "";
-      list.forEach(h => {
-        const card = document.createElement("div");
-        card.className = "hl-card";
-        card.innerHTML = `
-          <video src="${h.file}" controls playsinline webkit-playsinline muted preload="metadata" loop></video>
-          <div class="hl-body">
-            <div class="hl-title">${h.title}</div>
-            <div class="hl-comment">${h.comment || ""}</div>
-            <div class="hl-meta">
-              <span style="font-size:11px;color:#22c55e;font-weight:700;">#${h.player}</span>
-              <div>
-                ${h.isPov ? `<button class="btn-sm" onclick="togglePhonk()">Фонк</button>` : ""}
-                <button class="btn-sm" onclick="deleteHighlight('${h.id}')">Удалить</button>
-              </div>
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    };
-
-    window.addHighlight = function() {
-      const title = document.getElementById("hlTitle").value.trim();
-      const file = document.getElementById("hlFile").value.trim();
-      const comment = document.getElementById("hlComment").value.trim();
-      if (!title || !file) return;
-      const list = loadHighlights();
-      list.unshift({ id: "h_" + Date.now(), title, file, comment, player: "Екон" });
-      saveHighlights(list);
-      document.getElementById("hlTitle").value = "";
-      document.getElementById("hlFile").value = "";
-      document.getElementById("hlComment").value = "";
-      window.renderHighlights();
-    };
-
-    window.deleteHighlight = function(id) {
-      saveHighlights(loadHighlights().filter(h => h.id !== id));
-      window.renderHighlights();
-    };
-
-    window.togglePhonk = function() {
-      const btn = document.getElementById("globalPhonkBtn");
-      if (window.phonkTimer) {
-        clearInterval(window.phonkTimer);
-        window.phonkTimer = null;
-        btn.textContent = "Фонк-бит: ВЫКЛ";
-        btn.classList.remove("phonk-on");
-        return;
-      }
-      if (!window.audioCtx) window.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      let step = 0;
-      const cowbell = [523, 523, 622, 523, 466, 523, 698, 622];
-      window.phonkTimer = setInterval(() => {
-        const now = window.audioCtx.currentTime;
-        if (step % 2 === 0) {
-          const osc = window.audioCtx.createOscillator();
-          const gain = window.audioCtx.createGain();
-          osc.frequency.setValueAtTime(140, now);
-          osc.frequency.exponentialRampToValueAtTime(38, now + 0.14);
-          gain.gain.setValueAtTime(0.45, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-          osc.connect(gain); gain.connect(window.audioCtx.destination);
-          osc.start(now); osc.stop(now + 0.19);
-        }
-        const cb = window.audioCtx.createOscillator();
-        const cbg = window.audioCtx.createGain();
-        cb.type = "triangle";
-        cb.frequency.setValueAtTime(cowbell[step % cowbell.length], now);
-        cbg.gain.setValueAtTime(0.08, now);
-        cbg.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-        cb.connect(cbg); cbg.connect(window.audioCtx.destination);
-        cb.start(now); cb.stop(now + 0.12);
-        step++;
-      }, 210);
-      btn.textContent = "Фонк-бит: ВКЛ";
-      btn.classList.add("phonk-on");
-    };
-
-    window.renderSquad();
-    window.renderHighlights();
-    updateOracleCounter(loadOracleDeck().length);
-  </script>
-</body>
-</html>
+    /* CSS/SVG сцены комбинаций */
+    .combos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1
