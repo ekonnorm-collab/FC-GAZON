@@ -8,23 +8,23 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f14'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%2322c55e'/%3E%3Cpath d='M32 18l10 8-4 12H26l-4-12z' fill='%230b1f14'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #0c2016;
-      --card: #132e20;
-      --card-2: #193b29;
-      --border: #2c5e43;
-      --text: #f0fdf4;
-      --muted: #b7dfc7;
+      --bg: #0f291d;
+      --card: #163827;
+      --card-2: #1d4832;
+      --border: #347352;
+      --text: #f3fff8;
+      --muted: #c6ebd4;
       --green: #22c55e;
       --lime: #84cc16;
       --yellow: #eab308;
-      --pitch-1: #16a34a;
-      --pitch-2: #15803d;
+      --pitch-1: #1fb655;
+      --pitch-2: #159445;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1b4d32 0%, var(--bg) 62%);
+      background: radial-gradient(circle at top, #236443 0%, var(--bg) 65%);
       color: var(--text);
       min-height: 100vh;
       padding-bottom: 56px;
@@ -115,6 +115,59 @@
       display: grid;
       gap: 8px;
       align-items: start;
+      width: 100%;
+    }
+    .row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .row-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .row-1 { grid-template-columns: minmax(0, 148px); justify-content: center; }
+
+    .player-card {
+      width: 100%; min-width: 0; max-width: 152px; justify-self: center;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden; cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.26);
+    }
+    .player-card:hover { transform: translateY(-4px); border-color: #4ade80; box-shadow: 0 12px 24px rgba(74,222,128,0.25); }
+    .player-card.center-st {
+      transform: translateY(-4px);
+      border-color: #bbf7d0;
+      box-shadow: 0 0 0 2px rgba(187,247,208,0.6), 0 12px 22px rgba(0,0,0,0.3);
+    }
+    .player-card.center-st:hover { transform: translateY(-7px); }
+
+    .photo-box { width: 100%; height: 118px; background: #0e281b; position: relative; overflow: hidden; }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rating-badge {
+      position: absolute; top: 5px; left: 5px; font-size: 11px; font-weight: 900;
+      padding: 2px 6px; border-radius: 6px; color: #052e16;
+    }
+    .pos-badge {
+      position: absolute; top: 5px; right: 5px; font-size: 10px; font-weight: 800;
+      padding: 2px 5px; border-radius: 5px; background: rgba(12,32,22,0.92); color: #f0fdf4;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .card-info { padding: 6px 4px; text-align: center; }
+    .card-name { font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-role { font-size: 10px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    @media (max-width: 640px) {
+      main { padding: 0 6px; }
+      .pitch-wrap { padding: 10px 4px; border-radius: 14px; }
+      .pitch-zone { padding: 7px 3px 9px; border-radius: 11px; margin-bottom: 8px; }
+      .zone-header { font-size: 9.5px; letter-spacing: 0.3px; padding: 0 2px; margin-bottom: 6px; gap: 3px; }
+      .pitch-row.row-3,
+      .pitch-row.row-4 { gap: 4px; }
+      .pitch-row.row-1 { grid-template-columns: minmax(0, 96px); }
+      .player-card { border-radius: 8px; max-width: none; }
+      .player-card.center-st { transform: translateY(-2px); }
+      .photo-box { height: 68px; }
+      .rating-badge { top: 3px; left: 3px; font-size: 9px; padding: 1px 4px; border-radius: 4px; }
+      .pos-badge { top: 3px; right: 3px; font-size: 8px; padding: 1px 3px; border-radius: 4px; }
+      .card-info { padding: 4px 2px; }
+      .card-name { font-size: 9.5px; }
+      .card-role { display: none; }
+      .bench-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
     }
     .row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .row-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
