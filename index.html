@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ФК Газон — Официальный сайт клуба (4-3-3)</title>
-  <!-- Встроенная SVG-иконка сайта (без внешних запросов) -->
+  <!-- Встроенная SVG-иконка сайта -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f14'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%2322c55e'/%3E%3Cpath d='M32 18l10 8-4 12H26l-4-12z' fill='%230b1f14'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -30,7 +30,6 @@
       overflow-x: hidden;
     }
 
-    /* Шапка и навигация */
     header {
       position: sticky;
       top: 0;
@@ -79,25 +78,34 @@
     }
     .input { flex: 1; min-width: 190px; }
 
-    /* Тактическое поле 4-3-3 */
+    /* Тактическое поле 4-3-3 с разметкой центрального круга и штрафной */
     .pitch-wrap {
-      background: linear-gradient(180deg, var(--pitch-1) 0%, var(--pitch-2) 100%);
+      background:
+        radial-gradient(circle at 50% 50%, transparent 74px, rgba(255,255,255,0.16) 75px, rgba(255,255,255,0.16) 77px, transparent 78px),
+        linear-gradient(180deg, var(--pitch-1) 0%, var(--pitch-2) 100%);
       border: 3px solid rgba(255,255,255,0.24);
       border-radius: 18px; padding: 20px 12px; position: relative; overflow: hidden;
       box-shadow: 0 18px 40px rgba(0,0,0,0.45);
     }
     .pitch-zone {
-      background: rgba(5, 22, 12, 0.22);
-      border: 1px dashed rgba(255,255,255,0.2);
+      background: rgba(5, 22, 12, 0.24);
+      border: 1px dashed rgba(255,255,255,0.22);
       border-radius: 14px;
       padding: 10px 8px 14px;
       margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+    }
+    .pitch-zone.penalty-box {
+      border-style: solid;
+      border-color: rgba(255,255,255,0.28);
+      background: rgba(5, 22, 12, 0.34);
     }
     .pitch-zone:last-child { margin-bottom: 0; }
     .zone-header {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
       font-size: 11px; text-transform: uppercase; letter-spacing: 0.9px;
-      color: rgba(255,255,255,0.82); margin-bottom: 10px; padding: 0 6px;
+      color: rgba(255,255,255,0.84); margin-bottom: 10px; padding: 0 6px;
     }
     .zone-tag { color: #bbf7d0; font-weight: 700; }
     .pitch-row {
@@ -107,10 +115,17 @@
 
     .player-card {
       width: 122px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; overflow: hidden; cursor: pointer; transition: 0.18s;
+      border-radius: 12px; overflow: hidden; cursor: pointer; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
       box-shadow: 0 8px 18px rgba(0,0,0,0.35);
     }
-    .player-card:hover { transform: translateY(-4px); border-color: var(--green); }
+    .player-card:hover { transform: translateY(-6px); border-color: var(--green); box-shadow: 0 14px 26px rgba(34,197,94,0.22); }
+    .player-card.center-st {
+      transform: scale(1.06);
+      border-color: #22c55e;
+      box-shadow: 0 0 0 2px rgba(34,197,94,0.35), 0 14px 26px rgba(0,0,0,0.45);
+    }
+    .player-card.center-st:hover { transform: scale(1.06) translateY(-5px); }
+
     .photo-box { width: 100%; height: 124px; background: #08150d; position: relative; overflow: hidden; }
     .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .rating-badge {
@@ -266,7 +281,7 @@
       </div>
 
       <div class="pitch-wrap">
-        <div class="pitch-zone">
+        <div class="pitch-zone penalty-box">
           <div class="zone-header"><span>Атака (3)</span><span class="zone-tag">ЛВ Абу • ФРВ Екон • ПВ Ереке</span></div>
           <div id="row-att" class="pitch-row"></div>
         </div>
@@ -278,7 +293,7 @@
           <div class="zone-header"><span>Защита (4)</span><span class="zone-tag">ЛЗ Джинсы • ЦЗ Азамат • ЦЗ Нуреке • ПЗ Майка</span></div>
           <div id="row-def" class="pitch-row"></div>
         </div>
-        <div class="pitch-zone">
+        <div class="pitch-zone penalty-box">
           <div class="zone-header"><span>Вратарь (1)</span><span class="zone-tag">ВРТ Сосн</span></div>
           <div id="row-gk" class="pitch-row"></div>
         </div>
@@ -308,7 +323,7 @@
               <div class="s-ball" id="ball-1" style="left:24%;top:78%;"></div>
             </div>
             <div class="scene-status" id="status-1">1. Гол Екона в девятку после паса Сосна</div>
-            <button class="tab-btn active" onclick="runScene1()">Запустить сцену 1</button>
+            <button class="tab-btn active" onclick="playCombo('scene1')">Запустить сцену 1</button>
           </div>
 
           <div class="combo-card">
@@ -328,7 +343,7 @@
               <div class="s-ball" id="ball-2" style="left:20%;top:80%;"></div>
             </div>
             <div class="scene-status" id="status-2">2. Распасовка: Азамат → Арсен → Ереке → Екон</div>
-            <button class="tab-btn active" onclick="runScene2()">Запустить сцену 2</button>
+            <button class="tab-btn active" onclick="playCombo('scene2')">Запустить сцену 2</button>
           </div>
 
           <div class="combo-card">
@@ -343,8 +358,8 @@
               <div class="s-player" id="s3-ekon" style="left:64%;top:34%;">Екон</div>
               <div class="s-ball" id="ball-3" style="left:50%;top:86%;"></div>
             </div>
-            <div class="scene-status" id="status-3">3. Вынос от ворот от Серика на Екона и удар</div>
-            <button class="tab-btn active" onclick="runScene3()">Запустить сцену 3</button>
+            <div class="scene-status" id="status-3">3. Мощный вынос от ворот от Серика на Екона</div>
+            <button class="tab-btn active" onclick="playCombo('scene3')">Запустить сцену 3</button>
           </div>
         </div>
       </div>
@@ -433,16 +448,16 @@
       window.photoMode = true;
       window.phonkTimer = null;
       window.audioCtx = null;
-      const comboTimers = { s1: [], s2: [], s3: [] };
+      const comboTimers = { scene1: [], scene2: [], scene3: [] };
 
       // Точный состав: 11 игроков основы (4-3-3) + 6 игроков скамейки
       const players = [
-        { id: "ekon", name: "Екон", role: "ФРВ", line: "att", rating: 92, photo: "1000059503.jpg", pos: "center 4%", stats: { PAC: 91, SHO: 93, PAS: 86, DRI: 90, DEF: 68 } },
         { id: "abu", name: "Абу", role: "ЛВ", line: "att", rating: 89, photo: "1000059504.jpg", pos: "center 4%", stats: { PAC: 90, SHO: 85, PAS: 84, DRI: 92, DEF: 62 } },
+        { id: "ekon", name: "Екон", role: "ФРВ", line: "att", centerHighlight: true, rating: 92, photo: "1000059503.jpg", pos: "center 4%", stats: { PAC: 91, SHO: 93, PAS: 86, DRI: 90, DEF: 68 } },
         { id: "ereke", name: "Ереке", role: "ПВ", line: "att", rating: 86, photo: "1000059510.jpg", pos: "center 8%", stats: { PAC: 87, SHO: 84, PAS: 85, DRI: 86, DEF: 65 } },
 
         { id: "arsen", name: "Арсен", role: "ЦП", line: "mid", rating: 87, photo: "1000059508.jpg", pos: "center 10%", stats: { PAC: 82, SHO: 80, PAS: 88, DRI: 84, DEF: 87 } },
-        { id: "sundet", name: "Сундет", role: "ЦП", line: "mid", rating: 82, photo: "1000059121.jpg", pos: "center 14%", stats: { PAC: 83, SHO: 74, PAS: 81, DRI: 80, DEF: 82 } },
+        { id: "sundet", name: "Сундет", role: "ЦП", line: "mid", rating: 82, photo: "1000059121_2.jpg", pos: "center 14%", stats: { PAC: 83, SHO: 74, PAS: 81, DRI: 80, DEF: 82 } },
         { id: "tufli", name: "Туфли", role: "ЦП", line: "mid", rating: 83, photo: "1000058204.jpg", pos: "center 12%", stats: { PAC: 81, SHO: 79, PAS: 83, DRI: 82, DEF: 78 } },
 
         { id: "jeans", name: "Джинсы", role: "ЛЗ", line: "def", rating: 84, photo: "1000059063.jpg", pos: "center 14%", stats: { PAC: 84, SHO: 81, PAS: 82, DRI: 86, DEF: 78 } },
@@ -455,7 +470,7 @@
         { id: "serik", name: "Серик", role: "ЗАП", line: "bench", rating: 80, photo: "1000059234.jpg", pos: "center 14%", stats: { PAC: 80, SHO: 76, PAS: 89, DRI: 79, DEF: 77 } },
         { id: "pashtet", name: "Паштет", role: "ЗАП", line: "bench", rating: 81, photo: "1000059223.jpg", pos: "center 14%", stats: { PAC: 79, SHO: 77, PAS: 76, DRI: 78, DEF: 82 } },
         { id: "artyom", name: "Артём", role: "ЗАП", line: "bench", rating: 80, photo: "1000059221.jpg", pos: "center 15%", stats: { PAC: 81, SHO: 78, PAS: 77, DRI: 80, DEF: 74 } },
-        { id: "amirkun", name: "Амиркун", role: "ЗАП", line: "bench", rating: 82, photo: "1000059226.jpg", pos: "center 15%", stats: { PAC: 83, SHO: 79, PAS: 80, DRI: 81, DEF: 75 } },
+        { id: "amirkun", name: "Амиркун", role: "ЗАП", line: "bench", rating: 82, photo: "1000058233.jpg", pos: "center 14%", stats: { PAC: 83, SHO: 79, PAS: 80, DRI: 81, DEF: 75 } },
         { id: "bomper", name: "Бомпер", role: "ЗАП", line: "bench", rating: 80, photo: "1000059233.jpg", pos: "center 14%", stats: { PAC: 78, SHO: 76, PAS: 75, DRI: 77, DEF: 80 } },
         { id: "chernaya", name: "Чёрная", role: "ЗАП", line: "bench", rating: 80, photo: "1000059222.jpg", pos: "center 14%", stats: { PAC: 80, SHO: 75, PAS: 77, DRI: 78, DEF: 79 } }
       ];
@@ -526,7 +541,7 @@
         try {
           const raw = JSON.parse(localStorage.getItem(ORACLE_KEY) || "null");
           if (raw && Array.isArray(raw.remaining) && Array.isArray(raw.history)) return raw;
-        } catch (e) { /* игнорируем ошибку чтения localStorage */ }
+        } catch (e) {}
         const fresh = { remaining: shuffleIndices(ORACLE_DECK.length), history: [] };
         try { localStorage.setItem(ORACLE_KEY, JSON.stringify(fresh)); } catch (e) {}
         return fresh;
@@ -586,7 +601,7 @@
           .filter(p => !q || p.name.toLowerCase().includes(q) || p.role.toLowerCase().includes(q))
           .forEach(p => {
             const card = document.createElement("div");
-            card.className = "player-card";
+            card.className = `player-card${p.centerHighlight ? " center-st" : ""}`;
             card.onclick = () => window.openModal(p.id);
             card.innerHTML = `
               <div class="photo-box">
@@ -686,7 +701,6 @@
         window.renderHighlights();
       };
 
-      // Синтезатор фонк-бита через Web Audio API
       window.togglePhonk = () => {
         const btn = document.getElementById("globalPhonkBtn");
         if (window.phonkTimer) {
@@ -724,7 +738,7 @@
           }, 210);
           btn.textContent = "Фонк-бит: ВКЛ";
           btn.classList.add("phonk-on");
-        } catch (e) { /* игнорируем ошибку аудиоконтекста */ }
+        } catch (e) {}
       };
 
       function clearTimers(key) {
@@ -732,20 +746,52 @@
         comboTimers[key] = [];
       }
 
-      function playScene(key, sceneId, ballId, keeperId, netId, statusId, steps) {
+      const COMBOS = {
+        scene1: {
+          sceneId: "scene-1", ballId: "ball-1", keeperId: "keeper-1", netId: "net-1", statusId: "status-1",
+          steps: [
+            { active: "s1-azamat", line: "l1-a", x: "24%", y: "78%", text: "1. Азамат начинает атаку из обороны." },
+            { active: "s1-sosn", line: "l1-b", x: "36%", y: "50%", text: "2. Сосн принимает и катит на ход." },
+            { active: "s1-ekon", line: "l1-c", x: "60%", y: "35%", text: "3. Екон заряжает в правую девятку!" },
+            { x: "62%", y: "9%", dive: "dive-left", goal: true, text: "ГОЛ! Мяч в девятке без шансов для вратаря!" }
+          ]
+        },
+        scene2: {
+          sceneId: "scene-2", ballId: "ball-2", keeperId: "keeper-2", netId: "net-2", statusId: "status-2",
+          steps: [
+            { active: "s2-azamat", line: "l2-a", x: "20%", y: "80%", text: "1. Азамат отдаёт на Арсена." },
+            { active: "s2-arsen", line: "l2-b", x: "50%", y: "66%", text: "2. Арсен переводит на Ереке." },
+            { active: "s2-ereke", line: "l2-c", x: "80%", y: "52%", text: "3. Ереке простреливает на Екона." },
+            { active: "s2-ekon", line: "l2-d", x: "52%", y: "32%", text: "4. Екон бьёт в касание..." },
+            { x: "58%", y: "9%", dive: "dive-right", goal: true, text: "ГОЛ! Идеальная распасовка ФК Газон!" }
+          ]
+        },
+        scene3: {
+          sceneId: "scene-3", ballId: "ball-3", keeperId: "keeper-3", netId: "net-3", statusId: "status-3",
+          steps: [
+            { active: "s3-serik", line: "l3-a", x: "50%", y: "86%", text: "1. Мощный вынос от ворот от Серика." },
+            { active: "s3-ekon", line: "l3-b", x: "64%", y: "34%", text: "2. Екон укротил мяч и бьёт." },
+            { x: "60%", y: "9%", dive: "dive-left", goal: true, text: "ГОЛ! Вынос Серика стал голевым!" }
+          ]
+        }
+      };
+
+      window.playCombo = (key) => {
+        const cfg = COMBOS[key];
+        if (!cfg) return;
         clearTimers(key);
-        const scene = document.getElementById(sceneId);
-        const ball = document.getElementById(ballId);
-        const keeper = document.getElementById(keeperId);
-        const net = document.getElementById(netId);
-        const status = document.getElementById(statusId);
+        const scene = document.getElementById(cfg.sceneId);
+        const ball = document.getElementById(cfg.ballId);
+        const keeper = document.getElementById(cfg.keeperId);
+        const net = document.getElementById(cfg.netId);
+        const status = document.getElementById(cfg.statusId);
 
         scene.querySelectorAll(".s-player").forEach(el => el.classList.remove("active"));
         scene.querySelectorAll(".pass-line").forEach(el => el.classList.remove("active"));
         keeper.className = "keeper";
         net.classList.remove("goal-shake");
 
-        steps.forEach((s, idx) => {
+        cfg.steps.forEach((s, idx) => {
           const timer = setTimeout(() => {
             scene.querySelectorAll(".s-player").forEach(el => el.classList.remove("active"));
             if (s.active) document.getElementById(s.active).classList.add("active");
@@ -758,28 +804,7 @@
           }, idx * 780);
           comboTimers[key].push(timer);
         });
-      }
-
-      window.runScene1 = () => playScene("s1", "scene-1", "ball-1", "keeper-1", "net-1", "status-1", [
-        { active: "s1-azamat", line: "l1-a", x: "24%", y: "78%", text: "1. Азамат начинает атаку из обороны." },
-        { active: "s1-sosn", line: "l1-b", x: "36%", y: "50%", text: "2. Сосн принимает и катит на ход." },
-        { active: "s1-ekon", line: "l1-c", x: "60%", y: "35%", text: "3. Екон заряжает в правую девятку!" },
-        { x: "62%", y: "9%", dive: "dive-left", goal: true, text: "ГОЛ! Мяч в девятке без шансов для вратаря!" }
-      ]);
-
-      window.runScene2 = () => playScene("s2", "scene-2", "ball-2", "keeper-2", "net-2", "status-2", [
-        { active: "s2-azamat", line: "l2-a", x: "20%", y: "80%", text: "1. Азамат отдаёт на Арсена." },
-        { active: "s2-arsen", line: "l2-b", x: "50%", y: "66%", text: "2. Арсен переводит на Ереке." },
-        { active: "s2-ereke", line: "l2-c", x: "80%", y: "52%", text: "3. Ереке простреливает на Екона." },
-        { active: "s2-ekon", line: "l2-d", x: "52%", y: "32%", text: "4. Екон бьёт в касание..." },
-        { x: "58%", y: "9%", dive: "dive-right", goal: true, text: "ГОЛ! Идеальная распасовка ФК Газон!" }
-      ]);
-
-      window.runScene3 = () => playScene("s3", "scene-3", "ball-3", "keeper-3", "net-3", "status-3", [
-        { active: "s3-serik", line: "l3-a", x: "50%", y: "86%", text: "1. Мощный вынос от ворот от Серика." },
-        { active: "s3-ekon", line: "l3-b", x: "64%", y: "34%", text: "2. Екон укротил мяч и бьёт." },
-        { x: "60%", y: "9%", dive: "dive-left", goal: true, text: "ГОЛ! Вынос Серика стал голевым!" }
-      ]);
+      };
 
       window.renderSquad();
       window.renderHighlights();
