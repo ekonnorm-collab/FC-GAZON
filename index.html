@@ -7,18 +7,18 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2e1e'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%2322c55e'/%3E%3Cpath d='M32 18l10 8-4 12H26l-4-12z' fill='%230b2e1e'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #0f3d2a;
-      --bg-2: #145338;
-      --card: #164e36;
-      --card-2: #1d6345;
-      --border: #38b778;
+      --bg: #072217;
+      --bg-2: #0c3323;
+      --glass: rgba(14, 58, 40, 0.74);
+      --glass-strong: rgba(18, 72, 49, 0.86);
+      --border: rgba(94, 234, 212, 0.34);
       --text: #f3fff9;
       --muted: #c9f4de;
       --green: #22c55e;
       --mint: #5eead4;
       --yellow: #eab308;
       --pitch-1: #22c55e;
-      --pitch-2: #159957;
+      --pitch-2: #12804a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,9 +26,9 @@
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 18% 0%, rgba(94, 234, 212, 0.24), transparent 42%),
-        radial-gradient(circle at 82% 8%, rgba(74, 222, 128, 0.28), transparent 46%),
-        linear-gradient(180deg, #165b3d 0%, var(--bg) 52%, #09261a 100%);
+        radial-gradient(circle at 12% 0%, rgba(94, 234, 212, 0.24), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(34, 197, 94, 0.30), transparent 44%),
+        linear-gradient(180deg, #0d3a27 0%, var(--bg) 55%, #04150e 100%);
       color: var(--text);
       min-height: 100vh;
       padding-bottom: 64px;
@@ -38,10 +38,11 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(10, 40, 27, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(94, 234, 212, 0.35);
+      z-index: 50;
+      background: rgba(6, 26, 18, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
       padding: 12px 16px;
     }
 
@@ -61,32 +62,150 @@
       background: linear-gradient(135deg, #5eead4, #22c55e);
       color: #052e16; font-weight: 900; font-size: 16px;
       display: grid; place-items: center;
-      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.35);
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.38);
     }
     .brand h1 { font-size: 18px; letter-spacing: 0.4px; }
     .brand p { font-size: 12px; color: var(--muted); }
 
     nav { display: flex; gap: 8px; flex-wrap: wrap; }
     .tab-btn {
-      background: var(--card); color: var(--muted); border: 1px solid var(--border);
-      padding: 9px 14px; border-radius: 11px; font-size: 13px; font-weight: 700;
-      cursor: pointer; transition: 0.18s;
+      background: var(--glass);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
     }
     .tab-btn:hover { color: var(--text); border-color: var(--mint); transform: translateY(-1px); }
     .tab-btn.active {
       background: linear-gradient(135deg, #5eead4, #22c55e);
-      color: #052e16; border-color: #a7f3d0;
-      box-shadow: 0 6px 16px rgba(34, 197, 94, 0.28);
+      color: #052e16;
+      border-color: #a7f3d0;
+      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.32);
     }
 
-    main { max-width: 1180px; margin: 20px auto 0; padding: 0 12px; }
+    main { max-width: 1180px; margin: 18px auto 0; padding: 0 12px; }
+
+    /* Hero-баннер в стиле современного спортивного портала */
+    .hero {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
+      min-height: 300px;
+      display: flex;
+      align-items: flex-end;
+      background: #072217;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 26%;
+      filter: saturate(1.1) contrast(1.06);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(5, 25, 17, 0.92) 0%, rgba(8, 38, 25, 0.72) 52%, rgba(8, 38, 25, 0.30) 100%),
+        linear-gradient(180deg, rgba(6, 26, 18, 0.15) 0%, rgba(6, 26, 18, 0.88) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 26px 24px 22px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(94, 234, 212, 0.18);
+      border: 1px solid rgba(94, 234, 212, 0.5);
+      color: #a7f3d0;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+    .hero-title {
+      font-size: clamp(26px, 4.4vw, 44px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.5px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+    .hero-title span {
+      background: linear-gradient(90deg, #5eead4, #4ade80);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      max-width: 650px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #e6fff2;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .hero-stat {
+      background: rgba(7, 32, 22, 0.68);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(94, 234, 212, 0.3);
+      border-radius: 13px;
+      padding: 10px 12px;
+    }
+    .hero-stat strong {
+      display: block;
+      font-size: 18px;
+      color: #5eead4;
+      font-weight: 900;
+    }
+    .hero-stat span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
     .tab-section { display: none; }
-    .tab-section.active { display: block; }
+    .tab-section.active { display: block; animation: fadeUp 0.25s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     .input, select {
-      background: var(--card-2); border: 1px solid var(--border);
-      color: var(--text); padding: 10px 12px; border-radius: 11px; font-size: 13px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 13px;
       outline: none;
     }
     .input::placeholder { color: rgba(201, 244, 222, 0.7); }
@@ -98,7 +217,7 @@
         radial-gradient(circle at 50% 50%, transparent 66px, rgba(255,255,255,0.22) 67px, rgba(255,255,255,0.22) 69px, transparent 70px),
         repeating-linear-gradient(180deg, rgba(255,255,255,0.06) 0 46px, rgba(0,0,0,0.06) 46px 92px),
         linear-gradient(180deg, var(--pitch-1) 0%, var(--pitch-2) 100%);
-      border: 3px solid rgba(255,255,255,0.38);
+      border: 2px solid rgba(255,255,255,0.38);
       border-radius: 20px;
       padding: 16px 10px;
       position: relative;
@@ -108,6 +227,7 @@
 
     .pitch-zone {
       background: rgba(8, 38, 25, 0.34);
+      backdrop-filter: blur(6px);
       border: 1px dashed rgba(255,255,255,0.34);
       border-radius: 15px;
       padding: 10px 8px 12px;
@@ -117,7 +237,7 @@
     }
     .pitch-zone.penalty-box {
       border-style: solid;
-      border-color: rgba(167, 243, 208, 0.48);
+      border-color: rgba(167, 243, 208, 0.5);
       background: rgba(8, 38, 25, 0.44);
     }
     .pitch-zone:last-child { margin-bottom: 0; }
@@ -143,16 +263,16 @@
       gap: 10px;
       width: 100%;
     }
-    .pyramid-row.row-top-1 .player-card { max-width: 166px; }
-    .pyramid-row.row-2 .player-card { max-width: 156px; }
+    .pyramid-row.row-top-1 .player-card { max-width: 168px; }
+    .pyramid-row.row-2 .player-card { max-width: 158px; }
 
     .player-card {
       flex: 1 1 0;
       min-width: 0;
-      max-width: 154px;
-      background: var(--card);
+      max-width: 156px;
+      background: var(--glass-strong);
       border: 1.5px solid var(--border);
-      border-radius: 13px;
+      border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
@@ -163,17 +283,17 @@
     .player-card:hover {
       transform: translateY(-4px);
       border-color: var(--mint);
-      box-shadow: 0 12px 24px rgba(94, 234, 212, 0.25);
+      box-shadow: 0 12px 26px rgba(94, 234, 212, 0.28);
     }
     .player-card.star-ekon {
       border-color: #fde047;
-      box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.55), 0 14px 26px rgba(0,0,0,0.35);
+      box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.55), 0 14px 28px rgba(0,0,0,0.35);
     }
 
-    /* Строго чистые фото без текстовых/цветных оверлеев поверх картинки */
+    /* Чистые фото без оверлеев поверх лиц */
     .photo-box {
       width: 100%;
-      height: 122px;
+      height: 124px;
       background: #0b261a;
       overflow: hidden;
       border-bottom: 1px solid rgba(255,255,255,0.14);
@@ -233,12 +353,14 @@
     }
 
     .panel {
-      background: var(--card);
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 16px;
       margin-top: 18px;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.24);
     }
     .panel h2 {
       font-size: 16px;
@@ -262,10 +384,13 @@
 
     @media (max-width: 640px) {
       main { padding: 0 6px; }
+      .hero { min-height: 260px; border-radius: 16px; }
+      .hero-content { padding: 18px 14px 16px; }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .pitch-wrap { padding: 10px 6px; border-radius: 15px; }
       .pitch-zone { padding: 8px 5px 10px; border-radius: 12px; margin-bottom: 8px; }
       .pyramid-row { gap: 6px; }
-      .photo-box { height: 76px; }
+      .photo-box { height: 78px; }
       .card-info { padding: 5px 3px 6px; gap: 2px; }
       .rating-pill { font-size: 9.5px; padding: 1px 4px; }
       .pos-pill { font-size: 8.5px; padding: 1px 4px; }
@@ -281,7 +406,7 @@
       gap: 14px;
     }
     .combo-card {
-      background: var(--card-2);
+      background: var(--glass-strong);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
@@ -352,15 +477,15 @@
     .oracle-box {
       background: linear-gradient(145deg, rgba(16, 86, 58, 0.92), rgba(10, 51, 35, 0.95));
       border: 2px solid #5eead4;
-      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.45), 0 0 26px rgba(94, 234, 212, 0.28);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.45), 0 0 28px rgba(94, 234, 212, 0.30);
       border-radius: 16px;
-      padding: 18px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
     .oracle-quote {
-      font-size: 16px; font-weight: 700; line-height: 1.5; min-height: 50px;
+      font-size: 17px; font-weight: 700; line-height: 1.5; min-height: 54px;
       color: #ecfdf5;
     }
     .oracle-meta {
@@ -369,7 +494,7 @@
     }
     .history-list {
       display: flex; flex-direction: column; gap: 6px;
-      max-height: 195px; overflow-y: auto; font-size: 12px; color: var(--muted);
+      max-height: 220px; overflow-y: auto; font-size: 12px; color: var(--muted);
     }
     .history-item {
       padding: 8px 11px; border-radius: 9px;
@@ -379,7 +504,7 @@
     /* Хайлайты */
     .highlights-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 14px; }
     .hl-card {
-      background: var(--card); border: 1px solid var(--border);
+      background: var(--glass); border: 1px solid var(--border);
       border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
     }
     .hl-card video { width: 100%; height: 198px; background: #061b12; object-fit: cover; }
@@ -391,7 +516,7 @@
       gap: 8px; margin-top: auto; padding-top: 8px;
     }
     .btn-sm {
-      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      background: var(--glass-strong); color: var(--text); border: 1px solid var(--border);
       padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .btn-sm.phonk-on { background: #5eead4; color: #052e16; border-color: #5eead4; }
@@ -404,13 +529,15 @@
 
     /* Модальное окно игрока */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(4, 20, 13, 0.82);
+      position: fixed; inset: 0; background: rgba(4, 20, 13, 0.84);
+      backdrop-filter: blur(6px);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 80;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--card); border: 2px solid var(--mint);
+      background: var(--bg-2); border: 2px solid var(--mint);
       border-radius: 16px; max-width: 420px; width: 100%; overflow: hidden;
+      box-shadow: 0 22px 48px rgba(0,0,0,0.45);
     }
     .modal img { width: 100%; height: 290px; object-fit: cover; display: block; }
     .modal-content { padding: 16px; }
@@ -419,7 +546,7 @@
     .stat-box {
       display: flex; justify-content: space-between; align-items: center;
       padding: 8px 10px; border-radius: 9px;
-      background: rgba(8, 38, 25, 0.55); border: 1px solid rgba(94, 234, 212, 0.28);
+      background: rgba(8, 38, 25, 0.6); border: 1px solid rgba(94, 234, 212, 0.28);
       font-size: 13px;
     }
   </style>
@@ -435,15 +562,42 @@
         </div>
       </div>
       <nav>
-        <button class="tab-btn active" onclick="switchTab('squad', this)">Состав</button>
-        <button class="tab-btn" onclick="switchTab('highlights', this)">Хайлайты</button>
-        <button class="tab-btn" onclick="switchTab('matches', this)">Матчи</button>
+        <button class="tab-btn active" data-tab="squad" onclick="switchTab('squad', this)">Состав</button>
+        <button class="tab-btn" data-tab="highlights" onclick="switchTab('highlights', this)">Хайлайты</button>
+        <button class="tab-btn" data-tab="combos" onclick="switchTab('combos', this)">Комбинации</button>
+        <button class="tab-btn" data-tab="matches" onclick="switchTab('matches', this)">Матчи</button>
+        <button class="tab-btn" data-tab="oracle" onclick="switchTab('oracle', this)">Предсказатель</button>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Вкладка 1: Состав (пирамида 4-3-3), скамейка, комбинации и предсказатель -->
+    <!-- Hero-баннер с командным фото 1000058317.jpg -->
+    <section class="hero">
+      <img class="hero-bg" src="1000058317.jpg" alt="Командное фото ФК Газон" onerror="this.style.display='none'" />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-kicker">Официальный портал · Сезон 2026</span>
+        <h2 class="hero-title">ФК <span>ГАЗОН</span> — своя коробка, свой характер</h2>
+        <p class="hero-desc">
+          Семнадцать своих, один газон и тактика 4-3-3, где каждый бьётся до финального свистка.
+          Смотри свежие хайлайты, разбирай комбинации, следи за бомбардирами и крути наш предсказатель без повторов.
+        </p>
+        <div class="hero-actions">
+          <button class="tab-btn active" onclick="switchTab('squad', document.querySelector('[data-tab=squad]'))">Смотреть состав</button>
+          <button class="tab-btn" onclick="switchTab('highlights', document.querySelector('[data-tab=highlights]'))">Хайлайты</button>
+          <button class="tab-btn" onclick="switchTab('oracle', document.querySelector('[data-tab=oracle]'))">Предсказатель</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>17</strong><span>Игроков</span></div>
+          <div class="hero-stat"><strong>4-3-3</strong><span>Схема</span></div>
+          <div class="hero-stat"><strong>13</strong><span>Хайлайтов</span></div>
+          <div class="hero-stat"><strong>30</strong><span>Предсказаний</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Вкладка 1: Состав (пирамида 4-3-3) и скамейка -->
     <section id="tab-squad" class="tab-section active">
       <div class="toolbar">
         <input id="playerSearch" class="input" type="text" placeholder="Поиск игрока по имени или позиции..." oninput="renderSquad()" />
@@ -451,7 +605,6 @@
       </div>
 
       <div class="pitch-wrap">
-        <!-- Атака: пирамида (Екон сверху, Абу и Ереке ниже) -->
         <div class="pitch-zone penalty-box">
           <div class="zone-header">
             <span>Атака (3)</span>
@@ -463,7 +616,6 @@
           </div>
         </div>
 
-        <!-- Полузащита: пирамида (Арсен сверху, Сундет и Туфли ниже) -->
         <div class="pitch-zone">
           <div class="zone-header">
             <span>Полузащита (3)</span>
@@ -475,7 +627,6 @@
           </div>
         </div>
 
-        <!-- Защита: пирамида (Азамат и Нуреке сверху, Джинсы и Майка ниже) -->
         <div class="pitch-zone">
           <div class="zone-header">
             <span>Защита (4)</span>
@@ -487,11 +638,10 @@
           </div>
         </div>
 
-        <!-- Вратарь -->
         <div class="pitch-zone penalty-box">
           <div class="zone-header">
             <span>Вратарь (1)</span>
-            <span class="zone-tag">ВР Сосн (88)</span>
+            <span class="zone-tag">ВРТ Сосн (88)</span>
           </div>
           <div id="row-gk" class="pyramid-row row-top-1"></div>
         </div>
@@ -501,9 +651,41 @@
         <h2>Скамейка запасных (6)</h2>
         <div id="benchGrid" class="bench-grid"></div>
       </div>
+    </section>
 
-      <!-- Три CSS/SVG анимации тактических комбинаций -->
-      <div class="panel">
+    <!-- Вкладка 2: Хайлайты -->
+    <section id="tab-highlights" class="tab-section">
+      <div class="panel" style="margin-top:0;margin-bottom:16px;">
+        <h2>Добавить хайлайт</h2>
+        <div class="toolbar" style="margin-bottom:0;">
+          <input id="hlTitle" class="input" type="text" placeholder="Название момента" />
+          <input id="hlFile" class="input" type="text" placeholder="Имя файла (напр. 1000059730.mp4#t=0,9)" />
+          <input id="hlComment" class="input" type="text" placeholder="Комментарий" />
+          <button class="tab-btn active" onclick="addHighlight()">Добавить</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <select id="hlFilter" onchange="renderHighlights()">
+          <option value="ALL">Все игроки</option>
+          <option value="Екон">Екон</option>
+          <option value="Сосн">Сосн</option>
+          <option value="Азамат">Азамат</option>
+          <option value="Арсен">Арсен</option>
+          <option value="Абу">Абу</option>
+          <option value="Джинсы">Джинсы</option>
+          <option value="Паштет">Паштет</option>
+          <option value="Серик">Серик</option>
+        </select>
+        <button id="globalPhonkBtn" class="btn-sm" onclick="togglePhonk()">Фонк-бит: ВЫКЛ</button>
+      </div>
+
+      <div id="highlightsGrid" class="highlights-grid"></div>
+    </section>
+
+    <!-- Вкладка 3: Комбинации -->
+    <section id="tab-combos" class="tab-section">
+      <div class="panel" style="margin-top:0;">
         <h2>Комбинации ФК ГАЗОН</h2>
         <div class="combos-grid">
           <div class="combo-card">
@@ -561,55 +743,9 @@
           </div>
         </div>
       </div>
-
-      <!-- Предсказатель ФК ГАЗОН (30 уникальных фраз без повторов) -->
-      <div class="panel">
-        <h2>Предсказатель ФК ГАЗОН (без повторов в круге)</h2>
-        <div class="oracle-box">
-          <div class="oracle-quote" id="oracleQuote">Нажми «Новое предсказание», чтобы открыть карточку лора.</div>
-          <div class="oracle-meta">
-            <span id="oracleCounter">Осталось: 30 / 30</span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="tab-btn active" id="oracleBtn" onclick="drawOracle()">Новое предсказание</button>
-              <button class="btn-sm" onclick="resetOracle()">Сбросить круг</button>
-            </div>
-          </div>
-          <div class="history-list" id="oracleHistory"></div>
-        </div>
-      </div>
     </section>
 
-    <!-- Вкладка 2: Хайлайты -->
-    <section id="tab-highlights" class="tab-section">
-      <div class="panel" style="margin-top:0;margin-bottom:16px;">
-        <h2>Добавить хайлайт</h2>
-        <div class="toolbar" style="margin-bottom:0;">
-          <input id="hlTitle" class="input" type="text" placeholder="Название момента" />
-          <input id="hlFile" class="input" type="text" placeholder="Имя файла (напр. 1000059730.mp4#t=0,9)" />
-          <input id="hlComment" class="input" type="text" placeholder="Комментарий" />
-          <button class="tab-btn active" onclick="addHighlight()">Добавить</button>
-        </div>
-      </div>
-
-      <div class="toolbar">
-        <select id="hlFilter" onchange="renderHighlights()">
-          <option value="ALL">Все игроки</option>
-          <option value="Екон">Екон</option>
-          <option value="Сосн">Сосн</option>
-          <option value="Азамат">Азамат</option>
-          <option value="Арсен">Арсен</option>
-          <option value="Абу">Абу</option>
-          <option value="Джинсы">Джинсы</option>
-          <option value="Паштет">Паштет</option>
-          <option value="Серик">Серик</option>
-        </select>
-        <button id="globalPhonkBtn" class="btn-sm" onclick="togglePhonk()">Фонк-бит: ВЫКЛ</button>
-      </div>
-
-      <div id="highlightsGrid" class="highlights-grid"></div>
-    </section>
-
-    <!-- Вкладка 3: Результаты матчей и таблица бомбардиров -->
+    <!-- Вкладка 4: Матчи и бомбардиры -->
     <section id="tab-matches" class="tab-section">
       <div class="tables-grid">
         <div class="panel" style="margin-top:0;">
@@ -645,6 +781,24 @@
         </div>
       </div>
     </section>
+
+    <!-- Вкладка 5: Предсказатель ФК ГАЗОН -->
+    <section id="tab-oracle" class="tab-section">
+      <div class="panel" style="margin-top:0;">
+        <h2>Предсказатель ФК ГАЗОН (без повторов в круге)</h2>
+        <div class="oracle-box">
+          <div class="oracle-quote" id="oracleQuote">Нажми «Новое предсказание», чтобы открыть карточку лора.</div>
+          <div class="oracle-meta">
+            <span id="oracleCounter">Осталось: 30 / 30</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="tab-btn active" id="oracleBtn" onclick="drawOracle()">Новое предсказание</button>
+              <button class="btn-sm" onclick="resetOracle()">Сбросить круг</button>
+            </div>
+          </div>
+          <div class="history-list" id="oracleHistory"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Модальное окно игрока -->
@@ -669,27 +823,27 @@
       const comboTimers = { scene1: [], scene2: [], scene3: [] };
 
       const players = [
-        { id: "ekon", name: "Екон", role: "ФРВ", slot: "att-top", starEkon: true, rating: 94, photo: "1000059503.jpg", pos: "center 4%", stats: { СКР: 93, УДР: 95, ПАС: 88, ДРБ: 92, ЗАЩ: 89, ФИЗ: 88 } },
-        { id: "abu", name: "Абу", role: "ЛВ", slot: "att-sub", rating: 90, photo: "1000059504.jpg", pos: "center 4%", stats: { СКР: 92, УДР: 90, ПАС: 85, ДРБ: 85, ЗАЩ: 66, ФИЗ: 81 } },
-        { id: "ereke", name: "Ереке", role: "ПВ", slot: "att-sub", rating: 86, photo: "1000059510.jpg", pos: "center 8%", stats: { СКР: 88, УДР: 85, ПАС: 86, ДРБ: 87, ЗАЩ: 68, ФИЗ: 80 } },
+        { id: "ekon", name: "Екон", role: "ФРВ", slot: "att-top", starEkon: true, rating: 94, photo: "1000059503.jpg", pos: "center 4%", stats: { СКР: 93, УДР: 95, ПАС: 88, ДРИ: 92, ЗАЩ: 89 } },
+        { id: "abu", name: "Абу", role: "ЛВ", slot: "att-sub", rating: 90, photo: "1000059504.jpg", pos: "center 4%", stats: { СКР: 92, УДР: 90, ПАС: 85, ДРИ: 85, ЗАЩ: 66 } },
+        { id: "ereke", name: "Ереке", role: "ПВ", slot: "att-sub", rating: 86, photo: "1000059510.jpg", pos: "center 8%", stats: { СКР: 88, УДР: 85, ПАС: 86, ДРИ: 87, ЗАЩ: 68 } },
 
-        { id: "arsen", name: "Арсен", role: "ЦП", slot: "mid-top", rating: 86, photo: "1000059508.jpg", pos: "center 10%", stats: { СКР: 83, УДР: 82, ПАС: 89, ДРБ: 85, ЗАЩ: 72, ФИЗ: 82 } },
-        { id: "sundet", name: "Сундет", role: "ЦП", slot: "mid-sub", rating: 87, photo: "1000059121.jpg", pos: "center 14%", stats: { СКР: 86, УДР: 80, ПАС: 86, ДРБ: 91, ЗАЩ: 82, ФИЗ: 83 } },
-        { id: "tufli", name: "Туфли", role: "ЦП", slot: "mid-sub", rating: 83, photo: "1000058204.jpg", pos: "center 12%", stats: { СКР: 82, УДР: 80, ПАС: 84, ДРБ: 83, ЗАЩ: 79, ФИЗ: 80 } },
+        { id: "arsen", name: "Арсен", role: "ЦП", slot: "mid-top", rating: 86, photo: "1000059508.jpg", pos: "center 10%", stats: { СКР: 83, УДР: 82, ПАС: 89, ДРИ: 85, ЗАЩ: 72 } },
+        { id: "sundet", name: "Сундет", role: "ЦП", slot: "mid-sub", rating: 87, photo: "1000059121.jpg", pos: "center 14%", stats: { СКР: 86, УДР: 80, ПАС: 86, ДРИ: 91, ЗАЩ: 82 } },
+        { id: "tufli", name: "Туфли", role: "ЦП", slot: "mid-sub", rating: 83, photo: "1000058204.jpg", pos: "center 12%", stats: { СКР: 82, УДР: 80, ПАС: 84, ДРИ: 83, ЗАЩ: 79 } },
 
-        { id: "azamat", name: "Азамат", role: "ЦЗ", slot: "def-top", rating: 89, photo: "1000059509.jpg", pos: "center 6%", stats: { СКР: 92, УДР: 81, ПАС: 86, ДРБ: 85, ЗАЩ: 90, ФИЗ: 91 } },
-        { id: "nureke", name: "Нуреке", role: "ЦЗ", slot: "def-top", rating: 85, photo: "1000059506.jpg", pos: "center 10%", stats: { СКР: 81, УДР: 75, ПАС: 82, ДРБ: 79, ЗАЩ: 88, ФИЗ: 88 } },
-        { id: "jeans", name: "Джинсы", role: "ЛЗ", slot: "def-sub", rating: 84, photo: "1000059063.jpg", pos: "center 14%", stats: { СКР: 85, УДР: 81, ПАС: 83, ДРБ: 86, ЗАЩ: 80, ФИЗ: 82 } },
-        { id: "maika", name: "Майка", role: "ПЗ", slot: "def-sub", rating: 84, photo: "1000058251.jpg", pos: "center 12%", stats: { СКР: 85, УДР: 75, ПАС: 81, ДРБ: 82, ЗАЩ: 85, ФИЗ: 83 } },
+        { id: "azamat", name: "Азамат", role: "ЦЗ", slot: "def-top", rating: 89, photo: "1000059509.jpg", pos: "center 6%", stats: { СКР: 92, УДР: 81, ПАС: 86, ДРИ: 85, ЗАЩ: 90 } },
+        { id: "nureke", name: "Нуреке", role: "ЦЗ", slot: "def-top", rating: 85, photo: "1000059506.jpg", pos: "center 10%", stats: { СКР: 81, УДР: 75, ПАС: 82, ДРИ: 79, ЗАЩ: 88 } },
+        { id: "jeans", name: "Джинсы", role: "ЛЗ", slot: "def-sub", rating: 84, photo: "1000059063.jpg", pos: "center 14%", stats: { СКР: 85, УДР: 81, ПАС: 83, ДРИ: 86, ЗАЩ: 80 } },
+        { id: "maika", name: "Майка", role: "ПЗ", slot: "def-sub", rating: 84, photo: "1000058251.jpg", pos: "center 12%", stats: { СКР: 85, УДР: 75, ПАС: 81, ДРИ: 82, ЗАЩ: 85 } },
 
-        { id: "sosn", name: "Сосн", role: "ВР", slot: "gk", rating: 88, photo: "1000059505.jpg", pos: "center 8%", stats: { РЕАК: 90, ПРЫЖ: 89, ИГРА: 88, ПАС: 87, ПОЗ: 88, ВЫХ: 86 } },
+        { id: "sosn", name: "Сосн", role: "ВРТ", slot: "gk", rating: 88, photo: "1000059505.jpg", pos: "center 8%", stats: { НЫР: 89, РЕФ: 90, РУК: 88, ВЫН: 86, ПОЗ: 88, СКР: 84 } },
 
-        { id: "serik", name: "Серик", role: "ЗАП", slot: "bench", rating: 84, photo: "1000059234.jpg", pos: "center 14%", stats: { СКР: 82, УДР: 79, ПАС: 91, ДРБ: 81, ЗАЩ: 79, ФИЗ: 84 } },
-        { id: "pashtet", name: "Паштет", role: "ЗАП", slot: "bench", rating: 82, photo: "1000059223.jpg", pos: "center 14%", stats: { СКР: 80, УДР: 78, ПАС: 77, ДРБ: 79, ЗАЩ: 84, ФИЗ: 83 } },
-        { id: "artyom", name: "Артём", role: "ЗАП", slot: "bench", rating: 88, photo: "1000059221.jpg", pos: "center 15%", stats: { СКР: 89, УДР: 87, ПАС: 85, ДРБ: 88, ЗАЩ: 78, ФИЗ: 85 } },
-        { id: "amirkun", name: "Амиркун", role: "ЗАП", slot: "bench", rating: 80, photo: "1000058233.jpg", pos: "center 14%", stats: { СКР: 82, УДР: 76, ПАС: 79, ДРБ: 80, ЗАЩ: 72, ФИЗ: 74 } },
-        { id: "bomper", name: "Бомпер", role: "ЗАП", slot: "bench", rating: 82, photo: "1000059233.jpg", pos: "center 14%", stats: { СКР: 80, УДР: 78, ПАС: 78, ДРБ: 80, ЗАЩ: 83, ФИЗ: 82 } },
-        { id: "chernaya", name: "Чёрная", role: "ЗАП", slot: "bench", rating: 84, photo: "1000059222.jpg", pos: "center 14%", stats: { СКР: 84, УДР: 80, ПАС: 81, ДРБ: 82, ЗАЩ: 85, ФИЗ: 86 } }
+        { id: "serik", name: "Серик", role: "ЗАП", slot: "bench", rating: 84, photo: "1000059234.jpg", pos: "center 14%", stats: { СКР: 82, УДР: 79, ПАС: 91, ДРИ: 81, ЗАЩ: 79 } },
+        { id: "pashtet", name: "Паштет", role: "ЗАП", slot: "bench", rating: 82, photo: "1000059223.jpg", pos: "center 14%", stats: { СКР: 80, УДР: 78, ПАС: 77, ДРИ: 79, ЗАЩ: 84 } },
+        { id: "artyom", name: "Артём", role: "ЗАП", slot: "bench", rating: 88, photo: "1000059221.jpg", pos: "center 15%", stats: { СКР: 89, УДР: 87, ПАС: 85, ДРИ: 88, ЗАЩ: 78 } },
+        { id: "amirkun", name: "Амиркун", role: "ЗАП", slot: "bench", rating: 80, photo: "1000058233.jpg", pos: "center 14%", stats: { СКР: 82, УДР: 76, ПАС: 79, ДРИ: 80, ЗАЩ: 72 } },
+        { id: "bomper", name: "Бомпер", role: "ЗАП", slot: "bench", rating: 82, photo: "1000059233.jpg", pos: "center 14%", stats: { СКР: 80, УДР: 78, ПАС: 78, ДРИ: 80, ЗАЩ: 83 } },
+        { id: "chernaya", name: "Чёрная", role: "ЗАП", slot: "bench", rating: 84, photo: "1000059222.jpg", pos: "center 14%", stats: { СКР: 84, УДР: 80, ПАС: 81, ДРИ: 82, ЗАЩ: 85 } }
       ];
 
       const defaultHighlights = [
@@ -844,7 +998,8 @@
 
       window.switchTab = (tab, btn) => {
         document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
-        document.getElementById("tab-" + tab).classList.add("active");
+        const target = document.getElementById("tab-" + tab);
+        if (target) target.classList.add("active");
         document.querySelectorAll("header .tab-btn").forEach(b => b.classList.remove("active"));
         if (btn) btn.classList.add("active");
       };
