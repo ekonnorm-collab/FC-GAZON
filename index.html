@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ФК Газон — Состав 4-3-3, карточки и хайлайты</title>
-  <!-- Встроенный SVG favicon для предотвращения ошибки 404 favicon.ico -->
+  <title>ФК Газон — Официальный сайт клуба (4-3-3)</title>
+  <!-- Встроенный SVG favicon (исключает 404 favicon.ico) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%2322c55e' fill-opacity='0.18' stroke='%2322c55e' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='22' font-weight='900' fill='%2322c55e'%3EГЗ%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,23 +46,28 @@
 
     .player-pin {
       transform: translate(-50%, -50%);
-      transition: transform 0.18s ease, z-index 0.18s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
     .player-pin:hover {
-      transform: translate(-50%, -50%) scale(1.07);
+      transform: translate(-50%, -50%) scale(1.08);
       z-index: 30;
     }
+    .player-pin.combo-active {
+      transform: translate(-50%, -50%) scale(1.16);
+      z-index: 40;
+      filter: drop-shadow(0 0 18px rgba(34, 197, 94, 0.9));
+    }
 
-    /* Цветовая схема рейтингов: 88+ зелёный (#22c55e), 80–87 жёлтый (#eab308) */
+    /* Цветовая индикация рейтингов: 88+ зелёный (#22c55e), 80–87 жёлтый (#eab308) */
     .ovr-high {
       background-color: #22c55e;
       color: #052e16;
-      box-shadow: 0 0 16px rgba(34, 197, 94, 0.4);
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.45);
     }
     .ovr-mid {
       background-color: #eab308;
       color: #1c1917;
-      box-shadow: 0 0 14px rgba(234, 179, 8, 0.32);
+      box-shadow: 0 0 12px rgba(234, 179, 8, 0.35);
     }
     .ovr-low {
       background-color: #94a3b8;
@@ -72,6 +77,29 @@
     .stat-high { color: #22c55e; }
     .stat-mid { color: #eab308; }
     .stat-low { color: #cbd5e1; }
+
+    /* Анимированный мяч для тактических комбинаций */
+    #comboBall {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 45;
+      transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1), top 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s ease;
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.85));
+    }
+
+    @keyframes goalFlash {
+      0% { opacity: 0; transform: scale(0.85); }
+      25% { opacity: 1; transform: scale(1.06); }
+      80% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.08); }
+    }
+    .goal-banner-active {
+      animation: goalFlash 1.7s ease forwards;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#070b0a] text-zinc-100">
@@ -94,7 +122,7 @@
         </div>
       </div>
 
-      <!-- Навигация по вкладкам -->
+      <!-- Навигация -->
       <nav class="flex items-center gap-1.5 sm:gap-2 bg-zinc-900/90 p-1 rounded-2xl border border-zinc-800">
         <button id="tab-pitch" type="button" onclick="switchTab('pitch')"
           class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-emerald-500 text-zinc-950">
@@ -126,10 +154,10 @@
   <!-- Основной контент -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
 
-    <!-- ВКЛАДКА 1: СОСТАВ (4-3-3) -->
+    <!-- ВКЛАДКА 1: СОСТАВ (4-3-3) + АНИМАЦИИ + РЕЗУЛЬТАТЫ МАТЧЕЙ -->
     <section id="view-pitch" class="space-y-6">
       <div class="relative w-full aspect-[3/4] sm:aspect-[4/4.2] max-w-4xl mx-auto rounded-3xl overflow-hidden border-2 border-emerald-500/40 pitch-surface shadow-2xl">
-        <!-- Чёткая белая разметка поля -->
+        <!-- Белая разметка поля -->
         <div class="pointer-events-none absolute inset-3 sm:inset-5 border-2 border-white/45 rounded-xl">
           <div class="absolute top-1/2 left-0 right-0 h-0.5 bg-white/40 -translate-y-1/2"></div>
           <div class="absolute top-1/2 left-1/2 w-24 h-24 sm:w-36 sm:h-36 rounded-full border-2 border-white/40 -translate-x-1/2 -translate-y-1/2"></div>
@@ -140,8 +168,49 @@
           <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[28%] h-[7%] border-t-2 border-x-2 border-white/40"></div>
         </div>
 
-        <!-- 11 игроков основы на поле -->
+        <!-- SVG-линии траекторий для анимаций комбинаций -->
+        <svg id="comboSvg" class="pointer-events-none absolute inset-0 w-full h-full z-20" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+
+        <!-- Мяч для анимаций комбинаций -->
+        <div id="comboBall" class="hidden bg-white border-2 border-zinc-900 flex items-center justify-center text-[12px] shadow-xl">⚽</div>
+
+        <!-- Вспышка ГОЛ! -->
+        <div id="goalBanner" class="pointer-events-none hidden absolute inset-0 z-50 flex items-center justify-center">
+          <div class="px-8 py-4 rounded-3xl bg-emerald-500 text-zinc-950 font-black text-3xl sm:text-5xl tracking-wider shadow-2xl border-4 border-white/80">
+            ГОООЛ! ⚽🔥
+          </div>
+        </div>
+
+        <!-- 11 игроков основы -->
         <div id="pitchPlayers" class="relative w-full h-full z-10"></div>
+      </div>
+
+      <!-- ИНТЕРАКТИВНЫЕ АНИМАЦИИ КОМБИНАЦИЙ -->
+      <div class="max-w-4xl mx-auto bg-zinc-900/90 border border-emerald-500/30 rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-black text-white uppercase tracking-wide">
+              Анимация комбинаций на поле
+            </h2>
+            <p id="comboStatus" class="text-xs sm:text-sm text-emerald-400 font-semibold mt-0.5">
+              Выбери комбинацию, чтобы увидеть движение мяча и игроков
+            </p>
+          </div>
+          <span id="comboStepCounter" class="text-xs font-black px-3 py-1 rounded-full bg-zinc-950 border border-zinc-700 text-zinc-300">
+            Шаг: 0 / 0
+          </span>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="playCombo('topCorner')"
+            class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs sm:text-sm transition shadow-lg">
+            ▶ Гол Екона в девятку
+          </button>
+          <button type="button" onclick="playCombo('tikiTaka')"
+            class="px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-extrabold text-xs sm:text-sm transition shadow-lg">
+            ▶ Голевая распасовка (Азамат → Арсен → Ереке → Екон)
+          </button>
+        </div>
       </div>
 
       <!-- Скамейка запасных (6 игроков) -->
@@ -150,9 +219,25 @@
           <h2 class="text-sm sm:text-base font-extrabold text-white tracking-wide uppercase">
             Скамейка запасных (6)
           </h2>
-          <span class="text-xs text-zinc-400">Нажми на игрока для просмотра карточки</span>
+          <span class="text-xs text-zinc-400">Нажми на игрока для карточки</span>
         </div>
         <div id="pitchBench" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
+      </div>
+
+      <!-- ПОСЛЕДНИЕ МАТЧИ ФК ГАЗОН И БОМБАРДИРЫ -->
+      <div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-black text-white uppercase tracking-wide">Последние матчи ФК ГАЗОН</h2>
+            <span class="text-xs font-bold text-emerald-400">4 победы / 1 ничья</span>
+          </div>
+          <div id="matchResults" class="space-y-2.5"></div>
+        </div>
+
+        <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-4 sm:p-5 space-y-3">
+          <h2 class="text-base font-black text-white uppercase tracking-wide">Бомбардиры</h2>
+          <div id="topScorers" class="space-y-2"></div>
+        </div>
       </div>
     </section>
 
@@ -171,7 +256,7 @@
       </div>
 
       <div class="space-y-3">
-        <h2 class="text-lg font-black text-white">Запасные (6)</h2>
+        <h2 class="text-lg font-black text-white">Запас (6)</h2>
         <div id="benchGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
     </section>
@@ -183,7 +268,7 @@
           <div>
             <h2 class="text-xl font-black text-white">Хайлайты матчей</h2>
             <p class="text-sm text-zinc-400">
-              13 клубных моментов с комментариями. POV от Екона разделён на 2 части (<span class="text-zinc-200 font-semibold">video_1.mp4</span> и <span class="text-zinc-200 font-semibold">video_2.mp4</span>) с переключением звука: родной / без звука / фонк-бит.
+              Все 13 клипов клуба. POV от Екона разделён на <span class="text-zinc-200 font-semibold">video_1.mp4</span> и <span class="text-zinc-200 font-semibold">video_2.mp4</span> со встроенным фонк-синтезатором.
             </p>
           </div>
           <button type="button" onclick="resetHighlightsToDefault()"
@@ -212,11 +297,10 @@
     </section>
   </main>
 
-  <!-- Модальное окно игрока -->
+  <!-- Модальное окно игрока (без тёмных оверлеев поверх лица) -->
   <div id="playerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
     onclick="if (event.target === this) closeModal()">
     <div class="w-full max-w-md rounded-3xl bg-zinc-900 border border-zinc-700/80 overflow-hidden shadow-2xl">
-      <!-- Чистый блок фото сверху без тёмных градиентов поверх лица -->
       <div class="relative w-full aspect-[4/4.3] bg-zinc-950 overflow-hidden">
         <div id="modalPhotoWrap" class="w-full h-full"></div>
         <button type="button" onclick="closeModal()" aria-label="Закрыть"
@@ -224,15 +308,389 @@
           ✕
         </button>
       </div>
-      <!-- Рейтинг, позиция, имя и статы строго ниже фото -->
       <div id="modalBody" class="p-5 space-y-4"></div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'fc_gazon_highlights_v3';
+    const STORAGE_KEY = 'fc_gazon_highlights_v4';
 
-    // 13 клубных хайлайтов (POV от Екона разделён на video_1.mp4 и video_2.mp4)
+    // === 17 ИГРОКОВ С ТОЧНЫМИ ПРИВЯЗКАМИ ФОТО И OBJECT-POSITION ===
+    const players = [
+      // ОСНОВА 4-3-3 (11 игроков)
+      {
+        id: 'ereke',
+        number: 11,
+        name: 'Ереке',
+        pos: 'LW',
+        line: 'att',
+        lineLabel: 'Нападающий',
+        ovr: 87,
+        squad: 'starting',
+        quote: 'Взрывной левый фланг и опасный удар в дальний',
+        photo: '1000059510.jpg',
+        objectPosition: 'center 8%',
+        pitch: { x: 18, y: 23 },
+        stats: [
+          { label: 'СКО', value: 90 },
+          { label: 'УДА', value: 86 },
+          { label: 'ПАС', value: 84 },
+          { label: 'ДРИ', value: 89 },
+          { label: 'ЗАЩ', value: 70 },
+          { label: 'ФИЗ', value: 82 }
+        ]
+      },
+      {
+        id: 'ekon',
+        number: 9,
+        name: 'Екон',
+        pos: 'ST',
+        line: 'att',
+        lineLabel: 'Нападающий',
+        ovr: 92,
+        squad: 'starting',
+        quote: 'Капитан и главная звезда — кладёт в девятки без раздумий',
+        photo: '1000059503.jpg',
+        objectPosition: 'center 2%',
+        pitch: { x: 50, y: 17 },
+        stats: [
+          { label: 'СКО', value: 88 },
+          { label: 'УДА', value: 94 },
+          { label: 'ПАС', value: 88 },
+          { label: 'ДРИ', value: 93 },
+          { label: 'ЗАЩ', value: 88 },
+          { label: 'ФИЗ', value: 89 }
+        ]
+      },
+      {
+        id: 'abu',
+        number: 7,
+        name: 'Абу',
+        pos: 'RW',
+        line: 'att',
+        lineLabel: 'Нападающий',
+        ovr: 89,
+        squad: 'starting',
+        quote: 'Реактивный правый край — финты и обводки на скорости',
+        photo: '1000059504.jpg',
+        objectPosition: 'center 2%',
+        pitch: { x: 82, y: 23 },
+        stats: [
+          { label: 'СКО', value: 93 },
+          { label: 'УДА', value: 87 },
+          { label: 'ПАС', value: 86 },
+          { label: 'ДРИ', value: 91 },
+          { label: 'ЗАЩ', value: 68 },
+          { label: 'ФИЗ', value: 81 }
+        ]
+      },
+      {
+        id: 'nureke',
+        number: 8,
+        name: 'Нуреке',
+        pos: 'CM',
+        line: 'mid',
+        lineLabel: 'Полузащитник',
+        ovr: 86,
+        squad: 'starting',
+        quote: 'Уверенно держит центр и разгоняет атаки',
+        photo: '1000059506.jpg',
+        objectPosition: 'center 10%',
+        pitch: { x: 24, y: 46 },
+        stats: [
+          { label: 'СКО', value: 84 },
+          { label: 'УДА', value: 80 },
+          { label: 'ПАС', value: 85 },
+          { label: 'ДРИ', value: 83 },
+          { label: 'ЗАЩ', value: 86 },
+          { label: 'ФИЗ', value: 87 }
+        ]
+      },
+      {
+        id: 'azamat',
+        number: 10,
+        name: 'Азамат',
+        pos: 'CAM/CM',
+        line: 'mid',
+        lineLabel: 'Полузащитник',
+        ovr: 89,
+        squad: 'starting',
+        quote: 'Азика не пройти — замахи, дриблинг, пас и мощь',
+        photo: '1000059509.jpg',
+        objectPosition: 'center 4%',
+        pitch: { x: 50, y: 42 },
+        stats: [
+          { label: 'СКО', value: 90 },
+          { label: 'УДА', value: 87 },
+          { label: 'ПАС', value: 88 },
+          { label: 'ДРИ', value: 91 },
+          { label: 'ЗАЩ', value: 86 },
+          { label: 'ФИЗ', value: 90 }
+        ]
+      },
+      {
+        id: 'arsen',
+        number: 6,
+        name: 'Арсен',
+        pos: 'CM/CDM',
+        line: 'mid',
+        lineLabel: 'Полузащитник',
+        ovr: 89,
+        squad: 'starting',
+        quote: 'Видит пас сквозь любую защиту и закрывает опорную зону',
+        photo: '1000059508.jpg',
+        objectPosition: 'center 10%',
+        pitch: { x: 76, y: 46 },
+        stats: [
+          { label: 'СКО', value: 88 },
+          { label: 'УДА', value: 88 },
+          { label: 'ПАС', value: 92 },
+          { label: 'ДРИ', value: 91 },
+          { label: 'ЗАЩ', value: 78 },
+          { label: 'ФИЗ', value: 82 }
+        ]
+      },
+      {
+        id: 'tufli',
+        number: 3,
+        name: 'Туфли',
+        pos: 'LB/CB',
+        line: 'def',
+        lineLabel: 'Защитник',
+        ovr: 84,
+        squad: 'starting',
+        quote: 'Строгий темп и надёжный отбор на левом краю',
+        photo: '1000058204.jpg',
+        objectPosition: 'center 10%',
+        pitch: { x: 16, y: 70 },
+        stats: [
+          { label: 'СКО', value: 81 },
+          { label: 'УДА', value: 80 },
+          { label: 'ПАС', value: 84 },
+          { label: 'ДРИ', value: 82 },
+          { label: 'ЗАЩ', value: 84 },
+          { label: 'ФИЗ', value: 83 }
+        ]
+      },
+      {
+        id: 'sundet',
+        number: 4,
+        name: 'Сундет',
+        pos: 'CB/LB',
+        line: 'def',
+        lineLabel: 'Защитник',
+        ovr: 84,
+        squad: 'starting',
+        quote: 'Мотор обороны и точный первый пас со своей половины',
+        photo: '1000059121.jpg',
+        objectPosition: 'center 12%',
+        pitch: { x: 38, y: 73 },
+        stats: [
+          { label: 'СКО', value: 83 },
+          { label: 'УДА', value: 78 },
+          { label: 'ПАС', value: 84 },
+          { label: 'ДРИ', value: 82 },
+          { label: 'ЗАЩ', value: 85 },
+          { label: 'ФИЗ', value: 84 }
+        ]
+      },
+      {
+        id: 'dzhinsy',
+        number: 5,
+        name: 'Джинсы',
+        pos: 'CB/RB',
+        line: 'def',
+        lineLabel: 'Защитник',
+        ovr: 84,
+        squad: 'starting',
+        quote: 'Финт радуга и железобетонная игра в обороне',
+        photo: '1000058233.jpg',
+        objectPosition: 'center 10%',
+        pitch: { x: 62, y: 73 },
+        stats: [
+          { label: 'СКО', value: 85 },
+          { label: 'УДА', value: 76 },
+          { label: 'ПАС', value: 81 },
+          { label: 'ДРИ', value: 82 },
+          { label: 'ЗАЩ', value: 86 },
+          { label: 'ФИЗ', value: 85 }
+        ]
+      },
+      {
+        id: 'maika',
+        number: 2,
+        name: 'Майка',
+        pos: 'RB',
+        line: 'def',
+        lineLabel: 'Защитник',
+        ovr: 86,
+        squad: 'starting',
+        quote: 'Железобетонная защита и пушечный выстрел',
+        photo: '1000058251.jpg',
+        objectPosition: 'center 10%',
+        pitch: { x: 84, y: 70 },
+        stats: [
+          { label: 'СКО', value: 80 },
+          { label: 'УДА', value: 86 },
+          { label: 'ПАС', value: 79 },
+          { label: 'ДРИ', value: 79 },
+          { label: 'ЗАЩ', value: 86 },
+          { label: 'ФИЗ', value: 88 }
+        ]
+      },
+      {
+        id: 'sosn',
+        number: 1,
+        name: 'Сосн',
+        pos: 'GK',
+        line: 'gk',
+        lineLabel: 'Вратарь',
+        ovr: 87,
+        squad: 'starting',
+        quote: 'Стена в воротах, реакция и пушечный пас рукой',
+        photo: '1000059505.jpg',
+        objectPosition: 'center 8%',
+        pitch: { x: 50, y: 90 },
+        stats: [
+          { label: 'НЫР', value: 87 },
+          { label: 'ЛОВ', value: 85 },
+          { label: 'ВЫБ', value: 84 },
+          { label: 'ПОЗ', value: 86 },
+          { label: 'РЕФ', value: 88 },
+          { label: 'СКО', value: 84 }
+        ]
+      },
+
+      // ЗАПАС (6 игроков)
+      {
+        id: 'artem',
+        number: 14,
+        name: 'Артём',
+        pos: 'CM',
+        line: 'mid',
+        lineLabel: 'Полузащитник',
+        ovr: 88,
+        squad: 'bench',
+        quote: 'Свежий темп и точные передачи со скамейки',
+        photo: '1000059223.jpg',
+        objectPosition: 'center 12%',
+        stats: [
+          { label: 'СКО', value: 86 },
+          { label: 'УДА', value: 85 },
+          { label: 'ПАС', value: 89 },
+          { label: 'ДРИ', value: 88 },
+          { label: 'ЗАЩ', value: 82 },
+          { label: 'ФИЗ', value: 84 }
+        ]
+      },
+      {
+        id: 'pashtet',
+        number: 21,
+        name: 'Паштет',
+        pos: 'ST',
+        line: 'att',
+        lineLabel: 'Нападающий',
+        ovr: 83,
+        squad: 'bench',
+        quote: 'Цепкий форвард для давления на оборону',
+        photo: '1000059234.jpg',
+        objectPosition: 'center 12%',
+        stats: [
+          { label: 'СКО', value: 84 },
+          { label: 'УДА', value: 85 },
+          { label: 'ПАС', value: 78 },
+          { label: 'ДРИ', value: 83 },
+          { label: 'ЗАЩ', value: 66 },
+          { label: 'ФИЗ', value: 84 }
+        ]
+      },
+      {
+        id: 'serik',
+        number: 17,
+        name: 'Серик',
+        pos: 'ST',
+        line: 'att',
+        lineLabel: 'Нападающий',
+        ovr: 88,
+        squad: 'bench',
+        quote: 'Джокер в концовке — один момент, один гол',
+        photo: '1000059226.jpg',
+        objectPosition: 'center 12%',
+        stats: [
+          { label: 'СКО', value: 89 },
+          { label: 'УДА', value: 90 },
+          { label: 'ПАС', value: 82 },
+          { label: 'ДРИ', value: 88 },
+          { label: 'ЗАЩ', value: 69 },
+          { label: 'ФИЗ', value: 85 }
+        ]
+      },
+      {
+        id: 'amirkun',
+        number: 20,
+        name: 'Амиркун',
+        pos: 'CM',
+        line: 'mid',
+        lineLabel: 'Полузащитник',
+        ovr: 85,
+        squad: 'bench',
+        quote: 'Универсальный боец — закроет любую зону',
+        photo: '1000059221.jpg',
+        objectPosition: 'center 15%',
+        stats: [
+          { label: 'СКО', value: 84 },
+          { label: 'УДА', value: 82 },
+          { label: 'ПАС', value: 86 },
+          { label: 'ДРИ', value: 85 },
+          { label: 'ЗАЩ', value: 80 },
+          { label: 'ФИЗ', value: 83 }
+        ]
+      },
+      {
+        id: 'bomper',
+        number: 23,
+        name: 'Бомпер',
+        pos: 'CB',
+        line: 'def',
+        lineLabel: 'Защитник',
+        ovr: 80,
+        squad: 'bench',
+        quote: 'Силовой резерв для удержания счёта',
+        photo: '1000059222.jpg',
+        objectPosition: 'center 12%',
+        stats: [
+          { label: 'СКО', value: 78 },
+          { label: 'УДА', value: 74 },
+          { label: 'ПАС', value: 76 },
+          { label: 'ДРИ', value: 75 },
+          { label: 'ЗАЩ', value: 82 },
+          { label: 'ФИЗ', value: 86 }
+        ]
+      },
+      {
+        id: 'chernoy',
+        number: 19,
+        name: 'Чёрной',
+        pos: 'CB',
+        line: 'def',
+        lineLabel: 'Защитник',
+        ovr: 86,
+        squad: 'bench',
+        quote: 'Жёсткий отбор и уверенная игра один в один',
+        photo: '1000059233.jpg',
+        objectPosition: 'center 12%',
+        stats: [
+          { label: 'СКО', value: 83 },
+          { label: 'УДА', value: 77 },
+          { label: 'ПАС', value: 80 },
+          { label: 'ДРИ', value: 79 },
+          { label: 'ЗАЩ', value: 88 },
+          { label: 'ФИЗ', value: 89 }
+        ]
+      }
+    ];
+
+    // === 13 КЛУБНЫХ ХАЙЛАЙТОВ (POV Екона: video_1.mp4 и video_2.mp4) ===
     const defaultHighlights = [
       {
         id: 'hl-sosn-pass',
@@ -249,8 +707,8 @@
         player: 'Екон',
         players: ['Екон'],
         url: 'video_1.mp4',
-        commentary: 'Камера в руке, ночной газон и чистый адреналин — разгон атаки от первого лица.',
-        audioMode: 'original',
+        commentary: 'Камера в руке, ночной газон и разгон атаки от первого лица.',
+        audioMode: 'phonk',
         supportsPhonk: true
       },
       {
@@ -259,8 +717,8 @@
         player: 'Екон',
         players: ['Екон'],
         url: 'video_2.mp4',
-        commentary: 'Продолжение того самого POV: камера в руке, выход на удар и гол в сетку!',
-        audioMode: 'original',
+        commentary: 'Выход на ударную позицию с камерой в руке и гол в сетку!',
+        audioMode: 'phonk',
         supportsPhonk: true
       },
       {
@@ -269,7 +727,7 @@
         player: 'Сосн',
         players: ['Сосн'],
         url: '1000059686.mp4',
-        commentary: 'Подстроился под отскок и зарядил — в таких моментах вратарю остаётся только молиться.',
+        commentary: 'Подстроился под отскок и зарядил в створ — вратарь не успел.',
         audioMode: 'original'
       },
       {
@@ -296,7 +754,7 @@
         player: 'Сосн',
         players: ['Сосн'],
         url: '1000059689.mp4',
-        commentary: 'Включил турбо и продавил фланг — защита просто не успела за траекторией.',
+        commentary: 'Включил турбо и продавил фланг — защита не успела за мячом.',
         audioMode: 'original'
       },
       {
@@ -305,7 +763,7 @@
         player: 'Команда',
         players: ['Команда'],
         url: '1000059690.mp4',
-        commentary: 'Настоящий газонный стык: плечо в плечо, никто не убирает ногу.',
+        commentary: 'Настоящий газонный стык: плечо в плечо до конца эпизода.',
         audioMode: 'original'
       },
       {
@@ -323,7 +781,7 @@
         player: 'Абу',
         players: ['Абу'],
         url: '1000059698.mp4',
-        commentary: 'Ложный замах, пауза и соперник улетает в буфет — красиво и нагло.',
+        commentary: 'Ложный замах, пауза и соперник улетает мимо мяча.',
         audioMode: 'original'
       },
       {
@@ -332,7 +790,7 @@
         player: 'Паштет, Сосн',
         players: ['Паштет', 'Сосн'],
         url: '1000059713.mp4',
-        commentary: 'Жёсткий замес за владение: дожали эпизод до конца.',
+        commentary: 'Жёсткий замес за владение: дожали момент до конца.',
         audioMode: 'original'
       },
       {
@@ -341,7 +799,7 @@
         player: 'Азамат',
         players: ['Азамат'],
         url: '1000059096.mp4',
-        commentary: 'Раскачал защитника серией замахов и сразу проверил ворота.',
+        commentary: 'Раскачал защитника серией замахов и проверил ворота.',
         audioMode: 'original'
       },
       {
@@ -355,396 +813,21 @@
       }
     ];
 
-    // 17 игроков: 11 основа (4-3-3) + 6 скамейка запасных
-    const players = [
-      // === ОСНОВА 4-3-3 ===
-      {
-        id: 'abu',
-        number: 11,
-        name: 'Абу',
-        pos: 'ЛВ',
-        line: 'att',
-        lineLabel: 'Нападающий',
-        ovr: 89,
-        squad: 'starting',
-        quote: 'Реактивный левый край — обостряет каждое касание',
-        photo: '1000059504.jpg',
-        objectPosition: 'center 2%',
-        modalPosition: 'center 0%',
-        pitch: { x: 18, y: 23 },
-        stats: [
-          { label: 'СКО', value: 93 },
-          { label: 'УДА', value: 87 },
-          { label: 'ПАС', value: 86 },
-          { label: 'ДРИ', value: 91 },
-          { label: 'ЗАЩ', value: 68 },
-          { label: 'ФИЗ', value: 81 }
-        ]
-      },
-      {
-        id: 'ekon',
-        number: 9,
-        name: 'Екон',
-        pos: 'ЦН',
-        line: 'att',
-        lineLabel: 'Нападающий',
-        ovr: 92,
-        squad: 'starting',
-        quote: 'Капитан и главная звезда — решает исход матча',
-        photo: '1000059503.jpg',
-        objectPosition: 'center 2%',
-        modalPosition: 'center 0%',
-        pitch: { x: 50, y: 17 },
-        stats: [
-          { label: 'СКО', value: 88 },
-          { label: 'УДА', value: 94 },
-          { label: 'ПАС', value: 88 },
-          { label: 'ДРИ', value: 93 },
-          { label: 'ЗАЩ', value: 88 },
-          { label: 'ФИЗ', value: 89 }
-        ]
-      },
-      {
-        id: 'ereke',
-        number: 7,
-        name: 'Ереке',
-        pos: 'ПВ',
-        line: 'att',
-        lineLabel: 'Нападающий',
-        ovr: 87,
-        squad: 'starting',
-        quote: 'Взрывной правый фланг и опасный удар',
-        photo: '1000059510.jpg',
-        objectPosition: 'center 8%',
-        modalPosition: 'center 4%',
-        pitch: { x: 82, y: 23 },
-        stats: [
-          { label: 'СКО', value: 90 },
-          { label: 'УДА', value: 86 },
-          { label: 'ПАС', value: 84 },
-          { label: 'ДРИ', value: 89 },
-          { label: 'ЗАЩ', value: 70 },
-          { label: 'ФИЗ', value: 82 }
-        ]
-      },
-      {
-        id: 'sundet',
-        number: 8,
-        name: 'Сундет',
-        pos: 'ЦП',
-        line: 'mid',
-        lineLabel: 'Полузащитник',
-        ovr: 84,
-        squad: 'starting',
-        quote: 'Мотор центра поля и точный первый пас',
-        photo: '1000059063.jpg',
-        objectPosition: 'center 12%',
-        modalPosition: 'center 8%',
-        pitch: { x: 24, y: 47 },
-        stats: [
-          { label: 'СКО', value: 83 },
-          { label: 'УДА', value: 80 },
-          { label: 'ПАС', value: 86 },
-          { label: 'ДРИ', value: 84 },
-          { label: 'ЗАЩ', value: 81 },
-          { label: 'ФИЗ', value: 82 }
-        ]
-      },
-      {
-        id: 'arsen',
-        number: 10,
-        name: 'Арсен',
-        pos: 'ЦАП',
-        line: 'mid',
-        lineLabel: 'Полузащитник',
-        ovr: 89,
-        squad: 'starting',
-        quote: 'Видит пас сквозь любую защиту',
-        photo: '1000059508.jpg',
-        objectPosition: 'center 10%',
-        modalPosition: 'center 6%',
-        pitch: { x: 50, y: 43 },
-        stats: [
-          { label: 'СКО', value: 88 },
-          { label: 'УДА', value: 88 },
-          { label: 'ПАС', value: 92 },
-          { label: 'ДРИ', value: 91 },
-          { label: 'ЗАЩ', value: 74 },
-          { label: 'ФИЗ', value: 80 }
-        ]
-      },
-      {
-        id: 'tufli',
-        number: 6,
-        name: 'Туфли',
-        pos: 'ЦП',
-        line: 'mid',
-        lineLabel: 'Полузащитник',
-        ovr: 84,
-        squad: 'starting',
-        quote: 'Строгий темп и контроль мяча в центре',
-        photo: '1000058204.jpg',
-        objectPosition: 'center 14%',
-        modalPosition: 'center 8%',
-        pitch: { x: 76, y: 47 },
-        stats: [
-          { label: 'СКО', value: 81 },
-          { label: 'УДА', value: 82 },
-          { label: 'ПАС', value: 87 },
-          { label: 'ДРИ', value: 83 },
-          { label: 'ЗАЩ', value: 82 },
-          { label: 'ФИЗ', value: 83 }
-        ]
-      },
-      {
-        id: 'maika',
-        number: 3,
-        name: 'Майка',
-        pos: 'ЛЗ',
-        line: 'def',
-        lineLabel: 'Защитник',
-        ovr: 86,
-        squad: 'starting',
-        quote: 'Железобетонная оборона и мощный выстрел',
-        photo: '1000058251.jpg',
-        objectPosition: 'center 14%',
-        modalPosition: 'center 8%',
-        pitch: { x: 16, y: 70 },
-        stats: [
-          { label: 'СКО', value: 79 },
-          { label: 'УДА', value: 86 },
-          { label: 'ПАС', value: 79 },
-          { label: 'ДРИ', value: 79 },
-          { label: 'ЗАЩ', value: 86 },
-          { label: 'ФИЗ', value: 88 }
-        ]
-      },
-      {
-        id: 'azamat',
-        number: 5,
-        name: 'Азамат',
-        pos: 'ЦЗ',
-        line: 'def',
-        lineLabel: 'Защитник',
-        ovr: 89,
-        squad: 'starting',
-        quote: 'Азика не пройти — дриблинг, пас и мощь',
-        photo: '1000059509.jpg',
-        objectPosition: 'center 4%',
-        modalPosition: 'center 0%',
-        pitch: { x: 38, y: 73 },
-        stats: [
-          { label: 'СКО', value: 90 },
-          { label: 'УДА', value: 87 },
-          { label: 'ПАС', value: 88 },
-          { label: 'ДРИ', value: 91 },
-          { label: 'ЗАЩ', value: 86 },
-          { label: 'ФИЗ', value: 90 }
-        ]
-      },
-      {
-        id: 'nureke',
-        number: 4,
-        name: 'Нуреке',
-        pos: 'ЦЗ',
-        line: 'def',
-        lineLabel: 'Защитник',
-        ovr: 86,
-        squad: 'starting',
-        quote: 'Спокойный чистильщик в центре обороны',
-        photo: '1000059506.jpg',
-        objectPosition: 'center 10%',
-        modalPosition: 'center 6%',
-        pitch: { x: 62, y: 73 },
-        stats: [
-          { label: 'СКО', value: 84 },
-          { label: 'УДА', value: 79 },
-          { label: 'ПАС', value: 82 },
-          { label: 'ДРИ', value: 80 },
-          { label: 'ЗАЩ', value: 88 },
-          { label: 'ФИЗ', value: 87 }
-        ]
-      },
-      {
-        id: 'dzhinsy',
-        number: 2,
-        name: 'Джинсы',
-        pos: 'ПЗ',
-        line: 'def',
-        lineLabel: 'Защитник',
-        ovr: 84,
-        squad: 'starting',
-        quote: 'Надёжный фланг без провалов до финального свистка',
-        photo: '1000058233.jpg',
-        objectPosition: 'center 14%',
-        modalPosition: 'center 8%',
-        pitch: { x: 84, y: 70 },
-        stats: [
-          { label: 'СКО', value: 85 },
-          { label: 'УДА', value: 76 },
-          { label: 'ПАС', value: 81 },
-          { label: 'ДРИ', value: 80 },
-          { label: 'ЗАЩ', value: 86 },
-          { label: 'ФИЗ', value: 85 }
-        ]
-      },
-      {
-        id: 'sosn',
-        number: 1,
-        name: 'Сосн',
-        pos: 'ВР',
-        line: 'gk',
-        lineLabel: 'Вратарь',
-        ovr: 87,
-        squad: 'starting',
-        quote: 'Стена в воротах и молниеносная реакция',
-        photo: '1000059505.jpg',
-        objectPosition: 'center 10%',
-        modalPosition: 'center 6%',
-        pitch: { x: 50, y: 90 },
-        stats: [
-          { label: 'НЫР', value: 87 },
-          { label: 'ЛОВ', value: 85 },
-          { label: 'ВЫБ', value: 82 },
-          { label: 'ПОЗ', value: 86 },
-          { label: 'РЕФ', value: 88 },
-          { label: 'СКО', value: 84 }
-        ]
-      },
+    // === ПОСЛЕДНИЕ МАТЧИ И БОМБАРДИРЫ ===
+    const recentMatches = [
+      { date: '22 дек', opponent: 'ФК Коробка', score: '6 : 2', result: 'W', scorers: 'Екон (3), Абу (2), Азамат (1)' },
+      { date: '18 дек', opponent: 'Двор Юнайтед', score: '4 : 1', result: 'W', scorers: 'Екон (2), Ереке (1), Серик (1)' },
+      { date: '14 дек', opponent: 'Локо Рудный', score: '3 : 3', result: 'D', scorers: 'Азамат (1), Арсен (1), Екон (1)' },
+      { date: '10 дек', opponent: 'Северная Звезда', score: '5 : 0', result: 'W', scorers: 'Абу (2), Ереке (2), Екон (1)' },
+      { date: '05 дек', opponent: 'Асфальт Сити', score: '7 : 3', result: 'W', scorers: 'Екон (4), Серик (2), Паштет (1)' }
+    ];
 
-      // === СКАМЕЙКА ЗАПАСНЫХ (6) ===
-      {
-        id: 'amirkun',
-        number: 20,
-        name: 'Амиркун',
-        pos: 'ПЗ',
-        line: 'mid',
-        lineLabel: 'Полузащитник',
-        ovr: 85,
-        squad: 'bench',
-        quote: 'Универсальный боец — закроет любую зону',
-        photo: '1000059221.jpg',
-        objectPosition: 'center 15%',
-        modalPosition: 'center 12%',
-        stats: [
-          { label: 'СКО', value: 84 },
-          { label: 'УДА', value: 82 },
-          { label: 'ПАС', value: 86 },
-          { label: 'ДРИ', value: 85 },
-          { label: 'ЗАЩ', value: 80 },
-          { label: 'ФИЗ', value: 83 }
-        ]
-      },
-      {
-        id: 'serik',
-        number: 17,
-        name: 'Серик',
-        pos: 'НАП',
-        line: 'att',
-        lineLabel: 'Нападающий',
-        ovr: 88,
-        squad: 'bench',
-        quote: 'Джокер в концовке — один момент, один гол',
-        photo: '1000059226.jpg',
-        objectPosition: 'center 12%',
-        modalPosition: 'center 8%',
-        stats: [
-          { label: 'СКО', value: 89 },
-          { label: 'УДА', value: 90 },
-          { label: 'ПАС', value: 82 },
-          { label: 'ДРИ', value: 88 },
-          { label: 'ЗАЩ', value: 69 },
-          { label: 'ФИЗ', value: 85 }
-        ]
-      },
-      {
-        id: 'bomper',
-        number: 23,
-        name: 'Бомпер',
-        pos: 'ЗАЩ',
-        line: 'def',
-        lineLabel: 'Защитник',
-        ovr: 80,
-        squad: 'bench',
-        quote: 'Силовой резерв для удержания счёта',
-        photo: '1000059222.jpg',
-        objectPosition: 'center 12%',
-        modalPosition: 'center 8%',
-        stats: [
-          { label: 'СКО', value: 78 },
-          { label: 'УДА', value: 74 },
-          { label: 'ПАС', value: 76 },
-          { label: 'ДРИ', value: 75 },
-          { label: 'ЗАЩ', value: 82 },
-          { label: 'ФИЗ', value: 86 }
-        ]
-      },
-      {
-        id: 'chernoy',
-        number: 19,
-        name: 'Чёрная',
-        pos: 'ЗАЩ',
-        line: 'def',
-        lineLabel: 'Защитник',
-        ovr: 86,
-        squad: 'bench',
-        quote: 'Жёсткий отбор и уверенная игра один в один',
-        photo: '1000059233.jpg',
-        objectPosition: 'center 12%',
-        modalPosition: 'center 8%',
-        stats: [
-          { label: 'СКО', value: 83 },
-          { label: 'УДА', value: 77 },
-          { label: 'ПАС', value: 80 },
-          { label: 'ДРИ', value: 79 },
-          { label: 'ЗАЩ', value: 88 },
-          { label: 'ФИЗ', value: 89 }
-        ]
-      },
-      {
-        id: 'pashtet',
-        number: 21,
-        name: 'Паштет',
-        pos: 'НАП',
-        line: 'att',
-        lineLabel: 'Нападающий',
-        ovr: 83,
-        squad: 'bench',
-        quote: 'Цепкий форвард для давления на оборону',
-        photo: '1000059234.jpg',
-        objectPosition: 'center 12%',
-        modalPosition: 'center 8%',
-        stats: [
-          { label: 'СКО', value: 84 },
-          { label: 'УДА', value: 85 },
-          { label: 'ПАС', value: 78 },
-          { label: 'ДРИ', value: 83 },
-          { label: 'ЗАЩ', value: 66 },
-          { label: 'ФИЗ', value: 84 }
-        ]
-      },
-      {
-        id: 'artem',
-        number: 14,
-        name: 'Артём',
-        pos: 'ПЗ',
-        line: 'mid',
-        lineLabel: 'Полузащитник',
-        ovr: 88,
-        squad: 'bench',
-        quote: 'Свежий темп и точные передачи со скамейки',
-        photo: '1000059223.jpg',
-        objectPosition: 'center 12%',
-        modalPosition: 'center 8%',
-        stats: [
-          { label: 'СКО', value: 86 },
-          { label: 'УДА', value: 85 },
-          { label: 'ПАС', value: 89 },
-          { label: 'ДРИ', value: 88 },
-          { label: 'ЗАЩ', value: 82 },
-          { label: 'ФИЗ', value: 84 }
-        ]
-      }
+    const topScorers = [
+      { name: 'Екон', goals: 11, assists: 4 },
+      { name: 'Абу', goals: 6, assists: 5 },
+      { name: 'Ереке', goals: 5, assists: 3 },
+      { name: 'Азамат', goals: 4, assists: 6 },
+      { name: 'Серик', goals: 3, assists: 1 }
     ];
 
     let useLocalPhotos = true;
@@ -752,8 +835,9 @@
     let currentFilter = 'all';
     let currentSearch = '';
     let highlightPlayerFilter = 'all';
+    let comboTimers = [];
 
-    // Синтезированный фонк-бит через Web Audio API (без внешних аудиофайлов)
+    // === МОЩНЫЙ ВСТРОЕННЫЙ WEB AUDIO API ФОНК-СИНТЕЗАТОР ===
     let audioCtx = null;
     let beatTimer = null;
     let activeBeatHighlightId = null;
@@ -774,37 +858,102 @@
         if (audioCtx.state === 'suspended') audioCtx.resume();
 
         const now = audioCtx.currentTime;
-        // 808 кик
-        if ([0, 3, 6, 8, 11].includes(step % 16)) {
+        const s = step % 16;
+
+        // 1. Плотный 808 Drift Kick / Sub-bass с перегрузом
+        if ([0, 3, 6, 8, 10, 14].includes(s)) {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(125, now);
-          osc.frequency.exponentialRampToValueAtTime(42, now + 0.18);
-          gain.gain.setValueAtTime(0.26, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-          osc.connect(gain);
+          const filter = audioCtx.createBiquadFilter();
+          osc.type = 'sawtooth';
+          const bassFreq = s >= 8 ? 55 : 65.41; // A1 / C2
+          osc.frequency.setValueAtTime(145, now);
+          osc.frequency.exponentialRampToValueAtTime(bassFreq, now + 0.09);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(220, now);
+          gain.gain.setValueAtTime(0.32, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(filter);
+          filter.connect(gain);
           gain.connect(audioCtx.destination);
           osc.start(now);
-          osc.stop(now + 0.23);
+          osc.stop(now + 0.25);
         }
 
-        // Ковбелл / фонк-мелодия
-        if ([0, 4, 7, 10, 14].includes(step % 16)) {
-          const osc = audioCtx.createOscillator();
+        // 2. Хлёсткий Snare / Clap на 4 и 12
+        if (s === 4 || s === 12) {
+          const bufferSize = Math.floor(audioCtx.sampleRate * 0.11);
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
+          }
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1400, now);
           const gain = audioCtx.createGain();
-          osc.type = 'triangle';
-          const notes = [523.25, 587.33, 659.25, 783.99];
-          osc.frequency.setValueAtTime(notes[step % notes.length], now);
-          gain.gain.setValueAtTime(0.055, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-          osc.connect(gain);
+          gain.gain.setValueAtTime(0.24, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          noise.connect(filter);
+          filter.connect(gain);
           gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.1);
+          noise.start(now);
+        }
+
+        // 3. Перкуссия / быстрые Hi-Hats
+        if (s % 2 === 0 || s === 15) {
+          const bufferSize = Math.floor(audioCtx.sampleRate * 0.035);
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.22));
+          }
+          const hat = audioCtx.createBufferSource();
+          hat.buffer = buffer;
+          const hp = audioCtx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.setValueAtTime(6500, now);
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+          hat.connect(hp);
+          hp.connect(gain);
+          gain.connect(audioCtx.destination);
+          hat.start(now);
+        }
+
+        // 4. Фирменная фонк-мелодия Cowbell (мемфис-рисунок)
+        const melodyMap = {
+          0: 523.25, 2: 523.25, 3: 622.25, 5: 587.33,
+          6: 523.25, 8: 466.16, 10: 523.25, 11: 622.25,
+          13: 783.99, 14: 698.46
+        };
+        if (melodyMap[s]) {
+          const osc1 = audioCtx.createOscillator();
+          const osc2 = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc1.type = 'square';
+          osc2.type = 'triangle';
+          osc1.frequency.setValueAtTime(melodyMap[s], now);
+          osc2.frequency.setValueAtTime(melodyMap[s] * 1.498, now);
+          const bp = audioCtx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(melodyMap[s] * 1.2, now);
+          gain.gain.setValueAtTime(0.075, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc1.connect(bp);
+          osc2.connect(bp);
+          bp.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 0.13);
+          osc2.stop(now + 0.13);
         }
       } catch (err) {
-        // Игнорируем блокировку автовоспроизведения до жеста пользователя
+        // Игнорируем ошибку автовоспроизведения до жеста пользователя
       }
     }
 
@@ -819,11 +968,14 @@
 
       const videoEl = document.getElementById(`vid-${id}`);
       if (mode === 'phonk') {
-        if (videoEl) videoEl.muted = true;
+        if (videoEl) {
+          videoEl.muted = true;
+          videoEl.play().catch(() => {});
+        }
         let step = 0;
         activeBeatHighlightId = id;
         playPhonkStep(step++);
-        beatTimer = setInterval(() => playPhonkStep(step++), 175);
+        beatTimer = setInterval(() => playPhonkStep(step++), 145);
       } else if (mode === 'muted') {
         if (videoEl) videoEl.muted = true;
       } else {
@@ -833,6 +985,98 @@
       renderHighlights();
     }
 
+    // === ИНТЕРАКТИВНЫЕ АНИМАЦИИ КОМБИНАЦИЙ ===
+    function clearComboVisuals() {
+      comboTimers.forEach((t) => clearTimeout(t));
+      comboTimers = [];
+      document.querySelectorAll('.player-pin').forEach((el) => el.classList.remove('combo-active'));
+      const svg = document.getElementById('comboSvg');
+      if (svg) svg.innerHTML = '';
+      const ball = document.getElementById('comboBall');
+      if (ball) ball.classList.add('hidden');
+      const banner = document.getElementById('goalBanner');
+      if (banner) {
+        banner.classList.add('hidden');
+        banner.classList.remove('goal-banner-active');
+      }
+    }
+
+    function drawComboLine(x1, y1, x2, y2, color = '#22c55e') {
+      const svg = document.getElementById('comboSvg');
+      if (!svg) return;
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', String(x1));
+      line.setAttribute('y1', String(y1));
+      line.setAttribute('x2', String(x2));
+      line.setAttribute('y2', String(y2));
+      line.setAttribute('stroke', color);
+      line.setAttribute('stroke-width', '0.9');
+      line.setAttribute('stroke-dasharray', '2 1.5');
+      line.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(line);
+    }
+
+    function playCombo(type) {
+      if (currentTab !== 'pitch') switchTab('pitch');
+      clearComboVisuals();
+
+      const statusEl = document.getElementById('comboStatus');
+      const counterEl = document.getElementById('comboStepCounter');
+      const ball = document.getElementById('comboBall');
+      const banner = document.getElementById('goalBanner');
+
+      const byId = (id) => players.find((p) => p.id === id);
+      const steps = type === 'topCorner'
+        ? [
+            { player: byId('azamat'), text: 'Азамат принимает мяч и делает пас назад на Сосна', target: byId('sosn').pitch },
+            { player: byId('sosn'), text: 'Сосн в одно касание катит идеально в разрез на Екона', target: byId('ekon').pitch },
+            { player: byId('ekon'), text: 'Екон подстраивает корпус и вколачивает мяч в дальнюю девятку!', target: { x: 63, y: 5 }, isGoal: true }
+          ]
+        : [
+            { player: byId('azamat'), text: 'Азамат разрезает центр пасом на Арсена', target: byId('arsen').pitch },
+            { player: byId('arsen'), text: 'Арсен тонко переводит на левый фланг на Ереке', target: byId('ereke').pitch },
+            { player: byId('ereke'), text: 'Ереке простреливает в штрафную прямо на Екона', target: byId('ekon').pitch },
+            { player: byId('ekon'), text: 'Екон замыкает в касание — ГООООЛ!', target: { x: 50, y: 5 }, isGoal: true }
+          ];
+
+      if (!ball) return;
+      ball.classList.remove('hidden');
+      ball.style.left = `${steps[0].player.pitch.x}%`;
+      ball.style.top = `${steps[0].player.pitch.y}%`;
+
+      steps.forEach((step, idx) => {
+        const timer = setTimeout(() => {
+          document.querySelectorAll('.player-pin').forEach((el) => el.classList.remove('combo-active'));
+          const pin = document.getElementById(`pin-${step.player.id}`);
+          if (pin) pin.classList.add('combo-active');
+
+          if (statusEl) statusEl.textContent = step.text;
+          if (counterEl) counterEl.textContent = `Шаг: ${idx + 1} / ${steps.length}`;
+
+          drawComboLine(
+            step.player.pitch.x,
+            step.player.pitch.y,
+            step.target.x,
+            step.target.y,
+            step.isGoal ? '#eab308' : '#22c55e'
+          );
+
+          ball.style.left = `${step.target.x}%`;
+          ball.style.top = `${step.target.y}%`;
+
+          if (step.isGoal && banner) {
+            const goalTimer = setTimeout(() => {
+              banner.classList.remove('hidden');
+              banner.classList.add('goal-banner-active');
+            }, 620);
+            comboTimers.push(goalTimer);
+          }
+        }, idx * 1050);
+        comboTimers.push(timer);
+      });
+    }
+
+    // === ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ===
     function getOvrBadgeClass(val) {
       if (val >= 88) return 'ovr-high';
       if (val >= 80) return 'ovr-mid';
@@ -874,11 +1118,11 @@
       }
     }
 
-    function renderPlayerMedia(player, compact = false, extraClass = '', positionOverride = null) {
+    function renderPlayerMedia(player, compact = false, extraClass = '') {
       if (!useLocalPhotos) {
         return `<div class="w-full h-full ${extraClass}">${renderSvgAvatar(player)}</div>`;
       }
-      const pos = positionOverride || player.objectPosition || 'center 10%';
+      const pos = player.objectPosition || 'center 10%';
       return `
         <img
           src="${escapeHtml(player.photo)}"
@@ -908,9 +1152,7 @@
     function togglePhotoMode() {
       useLocalPhotos = !useLocalPhotos;
       const btn = document.getElementById('photoModeBtn');
-      if (btn) {
-        btn.textContent = useLocalPhotos ? 'Режим: Фото' : 'Режим: SVG';
-      }
+      if (btn) btn.textContent = useLocalPhotos ? 'Режим: Фото' : 'Режим: SVG';
       renderPitch();
       renderPitchBench();
       renderGrids();
@@ -940,7 +1182,7 @@
       if (!container) return;
       const starting = players.filter((p) => p.squad === 'starting');
       container.innerHTML = starting.map((p) => `
-        <button type="button" onclick="openModal('${p.id}')"
+        <button id="pin-${p.id}" type="button" onclick="openModal('${p.id}')"
           style="left: ${p.pitch.x}%; top: ${p.pitch.y}%;"
           class="player-pin absolute flex flex-col items-center gap-1 focus:outline-none">
           <div class="relative w-14 h-14 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-emerald-300/90 bg-zinc-950 shadow-xl">
@@ -973,6 +1215,43 @@
           <div class="text-[10px] font-semibold text-zinc-400">${p.pos} • #${p.number}</div>
         </button>
       `).join('');
+    }
+
+    function renderMatchResults() {
+      const matchesWrap = document.getElementById('matchResults');
+      if (matchesWrap) {
+        matchesWrap.innerHTML = recentMatches.map((m) => `
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-zinc-950/80 border border-zinc-800 rounded-2xl px-3.5 py-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg text-xs font-black flex items-center justify-center ${
+                m.result === 'W' ? 'bg-emerald-500 text-zinc-950' : 'bg-amber-400 text-zinc-950'
+              }">${m.result}</span>
+              <div>
+                <div class="text-xs sm:text-sm font-extrabold text-white">ФК Газон vs ${escapeHtml(m.opponent)}</div>
+                <div class="text-[11px] text-zinc-400">${escapeHtml(m.date)} • ${escapeHtml(m.scorers)}</div>
+              </div>
+            </div>
+            <div class="text-sm sm:text-base font-black text-emerald-400">${escapeHtml(m.score)}</div>
+          </div>
+        `).join('');
+      }
+
+      const scorersWrap = document.getElementById('topScorers');
+      if (scorersWrap) {
+        scorersWrap.innerHTML = topScorers.map((s, idx) => `
+          <div class="flex items-center justify-between bg-zinc-950/80 border border-zinc-800 rounded-2xl px-3.5 py-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xs font-black text-zinc-400">#${idx + 1}</span>
+              <span class="text-sm font-extrabold text-white">${escapeHtml(s.name)}</span>
+            </div>
+            <div class="text-xs font-bold">
+              <span class="text-emerald-400">${s.goals} Г</span>
+              <span class="text-zinc-500 mx-1">•</span>
+              <span class="text-amber-400">${s.assists} П</span>
+            </div>
+          </div>
+        `).join('');
+      }
     }
 
     function renderFilters() {
@@ -1075,10 +1354,7 @@
       const body = document.getElementById('modalBody');
       const modal = document.getElementById('playerModal');
 
-      if (wrap) {
-        wrap.innerHTML = renderPlayerMedia(player, false, '', player.modalPosition || player.objectPosition);
-      }
-
+      if (wrap) wrap.innerHTML = renderPlayerMedia(player, false);
       if (body) {
         body.innerHTML = `
           <div class="flex items-start justify-between gap-3">
@@ -1118,6 +1394,7 @@
       }
     }
 
+    // === LOCALSTORAGE И ХАЙЛАЙТЫ ===
     function loadHighlights() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1241,16 +1518,28 @@
           <video
             id="vid-${escapeHtml(item.id)}"
             src="${escapeHtml(item.url)}"
-            controls
             playsinline
-            preload="metadata"
+            webkit-playsinline
             ${isMuted ? 'muted' : ''}
+            preload="auto"
+            loop
+            controls
             class="w-full aspect-video rounded-2xl bg-black">
           </video>
         `;
 
         const audioControls = `
           <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            ${showPhonk ? `
+              <button type="button" onclick="toggleHighlightAudio('${escapeHtml(item.id)}', 'phonk')"
+                class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+                  item.audioMode === 'phonk'
+                    ? 'bg-amber-400/20 text-amber-300 border-amber-400/60'
+                    : 'bg-zinc-950 text-zinc-400 border-zinc-800 hover:text-zinc-200'
+                }">
+                🔥 Фонк-бит
+              </button>
+            ` : ''}
             <button type="button" onclick="toggleHighlightAudio('${escapeHtml(item.id)}', 'original')"
               class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
                 (item.audioMode || 'original') === 'original'
@@ -1259,16 +1548,6 @@
               }">
               Родной звук
             </button>
-            ${showPhonk ? `
-              <button type="button" onclick="toggleHighlightAudio('${escapeHtml(item.id)}', 'phonk')"
-                class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
-                  item.audioMode === 'phonk'
-                    ? 'bg-amber-400/20 text-amber-300 border-amber-400/60'
-                    : 'bg-zinc-950 text-zinc-400 border-zinc-800 hover:text-zinc-200'
-                }">
-                Фонк / бит
-              </button>
-            ` : ''}
             <button type="button" onclick="toggleHighlightAudio('${escapeHtml(item.id)}', 'muted')"
               class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
                 item.audioMode === 'muted'
@@ -1304,7 +1583,7 @@
       }).join('');
     }
 
-    // Глобальные обработчики на window
+    // === ГЛОБАЛЬНЫЕ ФУНКЦИИ В window ===
     window.switchTab = switchTab;
     window.renderPlayerMedia = renderPlayerMedia;
     window.openModal = openModal;
@@ -1312,6 +1591,7 @@
     window.togglePhotoMode = togglePhotoMode;
     window.addHighlight = addHighlight;
     window.deleteHighlight = deleteHighlight;
+    window.playCombo = playCombo;
     window.resetHighlightsToDefault = resetHighlightsToDefault;
     window.toggleHighlightAudio = toggleHighlightAudio;
     window.setHighlightPlayerFilter = setHighlightPlayerFilter;
@@ -1323,6 +1603,7 @@
       renderClubStats();
       renderPitch();
       renderPitchBench();
+      renderMatchResults();
       renderFilters();
       renderGrids();
       renderHighlights();
