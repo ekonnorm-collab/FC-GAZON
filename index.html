@@ -30,7 +30,10 @@
         linear-gradient(160deg, #06150f 0%, #0b241a 50%, #081c14 100%);
       color: var(--text);
       min-height: 100vh;
+      height: auto;
+      overflow-y: auto;
       overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
     }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 14px 14px 56px; }
@@ -334,6 +337,20 @@
       padding: 12px;
     }
     .hl-desc { font-size: 12px; color: #d1fae5; opacity: 0.88; line-height: 1.35; }
+    .hl-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    input, select {
+      background: rgba(6,21,15,0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
       padding: 9px 11px;
       border-radius: 10px;
       font-size: 13px;
@@ -430,15 +447,6 @@
       <div class="stat-box"><div class="num">4-3-3</div><div class="lbl">Пирамида</div></div>
       <div class="stat-box"><div class="num" id="hlCountStat">15</div><div class="lbl">Хайлайтов</div></div>
       <div class="stat-box"><div class="num">36</div><div class="lbl">Предсказаний</div></div>
-    </div>
-      </div>
-    </header>
-
-    <div class="stats-strip">
-      <div class="stat-box"><div class="num">17</div><div class="lbl">Игроков</div></div>
-      <div class="stat-box"><div class="num">4-3-3</div><div class="lbl">Пирамида</div></div>
-      <div class="stat-box"><div class="num" id="hlCountStat">13</div><div class="lbl">Хайлайтов</div></div>
-      <div class="stat-box"><div class="num">30</div><div class="lbl">Предсказаний</div></div>
     </div>
 
     <nav class="tabs">
@@ -609,8 +617,8 @@
       { id: 1, title: "POV от Екона #1", player: "Екон", file: "1000059730.mp4", desc: "Взгляд из центра атаки" },
       { id: 2, title: "POV от Екона #2", player: "Екон", file: "1000059729.mp4", desc: "Точный проход и удар от первого лица" },
       { id: 3, title: "Радуга Джинсы", player: "Джинсы", file: "raduga_dzhinsy.mp4", desc: "Фирменный финт через соперника" },
-      { id: 4, title: "Сальто Нуреке (угарное)", player: "Нуреке", file: "video_1.mp4", desc: "Эпичный разбег и сальто на вечернем газоне" },
-      { id: 5, title: "Туфли на скорости как Мбаппе", player: "Туфли", file: "video_2.mp4", desc: "Реактивный рывок по флангу в стиле Мбаппе" },
+      { id: 4, title: "Сальто Нуреке (угарное)", player: "Нуреке", file: "1000059734 (1).mp4", desc: "Эпичный разбег и сальто на вечернем газоне" },
+      { id: 5, title: "Туфли на скорости как Мбаппе", player: "Туфли", file: "1000059662 (1).mp4", desc: "Реактивный рывок по флангу в стиле Мбаппе" },
       { id: 6, title: "Пушка в девятку от Абу", player: "Абу", file: "abu_goal.mp4", desc: "Мощнейший выстрел с левой" },
       { id: 7, title: "Дриблинг Сундета", player: "Сундет", file: "sundet_dribble.mp4", desc: "Накрутил троих на ограниченном пространстве" },
       { id: 8, title: "Сейв Сосна в углу", player: "Сосн", file: "sosn_save.mp4", desc: "Спасение в мёртвой девятке" },
