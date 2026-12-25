@@ -588,29 +588,57 @@
   </div>
 
   <script>
+    const REPO_PHOTOS = [
+      "1000058204.jpg", "1000058233.jpg", "1000058251.jpg", "1000058317.jpg",
+      "1000059063.jpg", "1000059121.jpg", "1000059221.jpg", "1000059222.jpg",
+      "1000059223.jpg", "1000059226.jpg", "1000059233.jpg", "1000059234.jpg",
+      "1000059503.jpg", "1000059504.jpg", "1000059505.jpg", "1000059506.jpg",
+      "1000059508.jpg", "1000059509.jpg", "1000059510.jpg"
+    ];
+
+    const PHOTO_MAP_KEY = "fc_gazon_photo_map_v1";
+
     const players = [
       // Атака
-      { id: "ekon", name: "Екон", pos: "ФРВ", ovr: 92, group: "att-top", photo: "1000059731.jpg", stats: { СКР: 91, УДР: 93, ПАС: 88, ДРИ: 92, ЗАЩ: 89 } },
-      { id: "ereke", name: "Ереке", pos: "ПВ", ovr: 86, group: "att-bot", photo: "1000058321.jpg", stats: { СКР: 87, УДР: 85, ПАС: 83, ДРИ: 86, ЗАЩ: 64 } },
-      { id: "abu", name: "Абу", pos: "ЛВ", ovr: 89, group: "att-bot", photo: "1000058319.jpg", stats: { СКР: 89, УДР: 90, ПАС: 84, ДРИ: 85, ЗАЩ: 62 } },
+      { id: "ekon", name: "Екон", pos: "ФРВ", ovr: 92, group: "att-top", photo: "1000059221.jpg", stats: { СКР: 91, УДР: 93, ПАС: 88, ДРИ: 92, ЗАЩ: 89 } },
+      { id: "ereke", name: "Ереке", pos: "ПВ", ovr: 86, group: "att-bot", photo: "1000059223.jpg", stats: { СКР: 87, УДР: 85, ПАС: 83, ДРИ: 86, ЗАЩ: 64 } },
+      { id: "abu", name: "Абу", pos: "ЛВ", ovr: 89, group: "att-bot", photo: "1000059222.jpg", stats: { СКР: 89, УДР: 90, ПАС: 84, ДРИ: 85, ЗАЩ: 62 } },
       // Полузащита
-      { id: "arsen", name: "Арсен", pos: "ЦП", ovr: 87, group: "mid-top", photo: "1000058322.jpg", stats: { СКР: 85, УДР: 84, ПАС: 88, ДРИ: 87, ЗАЩ: 66 } },
-      { id: "tufli", name: "Туфли", pos: "ЦП", ovr: 83, group: "mid-bot", photo: "1000058323.jpg", stats: { СКР: 82, УДР: 80, ПАС: 84, ДРИ: 82, ЗАЩ: 76 } },
+      { id: "arsen", name: "Арсен", pos: "ЦП", ovr: 87, group: "mid-top", photo: "1000059226.jpg", stats: { СКР: 85, УДР: 84, ПАС: 88, ДРИ: 87, ЗАЩ: 66 } },
+      { id: "tufli", name: "Туфли", pos: "ЦП", ovr: 83, group: "mid-bot", photo: "1000059233.jpg", stats: { СКР: 82, УДР: 80, ПАС: 84, ДРИ: 82, ЗАЩ: 76 } },
       { id: "sundet", name: "Сундет", pos: "ЦП", ovr: 87, group: "mid-bot", photo: "1000059121.jpg", stats: { СКР: 85, УДР: 82, ПАС: 86, ДРИ: 89, ЗАЩ: 72 } },
       // Защита
-      { id: "azamat", name: "Азамат", pos: "ЦЗ", ovr: 89, group: "def-top", photo: "1000058324.jpg", stats: { СКР: 92, УДР: 74, ПАС: 82, ДРИ: 78, ЗАЩ: 89 } },
-      { id: "nureke", name: "Нуреке", pos: "ЦЗ", ovr: 86, group: "def-top", photo: "1000058325.jpg", stats: { СКР: 82, УДР: 72, ПАС: 80, ДРИ: 75, ЗАЩ: 88 } },
-      { id: "dzhinsy", name: "Джинсы", pos: "ЛЗ", ovr: 84, group: "def-bot", photo: "1000058326.jpg", stats: { СКР: 86, УДР: 74, ПАС: 81, ДРИ: 84, ЗАЩ: 83 } },
-      { id: "mayka", name: "Майка", pos: "ПЗ", ovr: 84, group: "def-bot", photo: "1000058327.jpg", stats: { СКР: 85, УДР: 73, ПАС: 80, ДРИ: 80, ЗАЩ: 85 } },
+      { id: "azamat", name: "Азамат", pos: "ЦЗ", ovr: 89, group: "def-top", photo: "1000059234.jpg", stats: { СКР: 92, УДР: 74, ПАС: 82, ДРИ: 78, ЗАЩ: 89 } },
+      { id: "nureke", name: "Нуреке", pos: "ЦЗ", ovr: 86, group: "def-top", photo: "1000059503.jpg", stats: { СКР: 82, УДР: 72, ПАС: 80, ДРИ: 75, ЗАЩ: 88 } },
+      { id: "dzhinsy", name: "Джинсы", pos: "ЛЗ", ovr: 84, group: "def-bot", photo: "1000059504.jpg", stats: { СКР: 86, УДР: 74, ПАС: 81, ДРИ: 84, ЗАЩ: 83 } },
+      { id: "mayka", name: "Майка", pos: "ПЗ", ovr: 84, group: "def-bot", photo: "1000059505.jpg", stats: { СКР: 85, УДР: 73, ПАС: 80, ДРИ: 80, ЗАЩ: 85 } },
       // Вратарь
-      { id: "sosn", name: "Сосн", pos: "ВРТ", ovr: 85, group: "gk", photo: "1000058328.jpg", isGK: true, stats: { НЫР: 86, РЕФ: 88, РУК: 84, ВЫН: 83, ПОЗ: 85, СКР: 74 } },
+      { id: "sosn", name: "Сосн", pos: "ВРТ", ovr: 85, group: "gk", photo: "1000059506.jpg", isGK: true, stats: { НЫР: 86, РЕФ: 88, РУК: 84, ВЫН: 83, ПОЗ: 85, СКР: 74 } },
       // Скамейка
-      { id: "serik", name: "Серик", pos: "ЗАП", ovr: 84, group: "bench", photo: "1000058329.jpg", stats: { СКР: 84, УДР: 80, ПАС: 82, ДРИ: 81, ЗАЩ: 78 } },
-      { id: "pashtet", name: "Паштет", pos: "ЗАП", ovr: 83, group: "bench", photo: "1000058330.jpg", stats: { СКР: 83, УДР: 79, ПАС: 81, ДРИ: 80, ЗАЩ: 76 } },
-      { id: "artem", name: "Артём", pos: "ЗАП", ovr: 88, group: "bench", photo: "1000058331.jpg", stats: { СКР: 88, УДР: 87, ПАС: 85, ДРИ: 86, ЗАЩ: 74 } },
+      { id: "serik", name: "Серик", pos: "ЗАП", ovr: 84, group: "bench", photo: "1000059508.jpg", stats: { СКР: 84, УДР: 80, ПАС: 82, ДРИ: 81, ЗАЩ: 78 } },
+      { id: "pashtet", name: "Паштет", pos: "ЗАП", ovr: 83, group: "bench", photo: "1000059509.jpg", stats: { СКР: 83, УДР: 79, ПАС: 81, ДРИ: 80, ЗАЩ: 76 } },
+      { id: "artem", name: "Артём", pos: "ЗАП", ovr: 88, group: "bench", photo: "1000059510.jpg", stats: { СКР: 88, УДР: 87, ПАС: 85, ДРИ: 86, ЗАЩ: 74 } },
       { id: "amirkun", name: "Амиркун", pos: "ЗАП", ovr: 82, group: "bench", photo: "1000058233.jpg", stats: { СКР: 83, УДР: 78, ПАС: 80, ДРИ: 81, ЗАЩ: 74 } },
-      { id: "bomper", name: "Бомпер", pos: "ЗАП", ovr: 82, group: "bench", photo: "1000058332.jpg", stats: { СКР: 81, УДР: 79, ПАС: 79, ДРИ: 78, ЗАЩ: 79 } },
-      { id: "chernaya", name: "Чёрная", pos: "ЗАП", ovr: 84, group: "bench", photo: "1000058333.jpg", stats: { СКР: 85, УДР: 81, ПАС: 82, ДРИ: 83, ЗАЩ: 77 } }
+      { id: "bomper", name: "Бомпер", pos: "ЗАП", ovr: 82, group: "bench", photo: "1000058204.jpg", stats: { СКР: 81, УДР: 79, ПАС: 79, ДРИ: 78, ЗАЩ: 79 } },
+      { id: "chernaya", name: "Чёрная", pos: "ЗАП", ovr: 84, group: "bench", photo: "1000058251.jpg", stats: { СКР: 85, УДР: 81, ПАС: 82, ДРИ: 83, ЗАЩ: 77 } }
+    ];
+
+    const defaultHighlights = [
+      { id: 1, title: "POV от Екона #1", player: "Екон", file: "1000059730.mp4", desc: "Взгляд из центра атаки" },
+      { id: 2, title: "POV от Екона #2", player: "Екон", file: "1000059729.mp4", desc: "Точный проход и удар от первого лица" },
+      { id: 3, title: "Радуга Джинсы", player: "Джинсы", file: "1000059686.mp4", desc: "Фирменный финт через соперника" },
+      { id: 4, title: "Сальто Нуреке (угарное)", player: "Нуреке", file: "1000059734 (1).mp4", desc: "Эпичный разбег и сальто на вечернем газоне" },
+      { id: 5, title: "Туфли на скорости как Мбаппе", player: "Туфли", file: "1000059662 (1).mp4", desc: "Реактивный рывок по флангу в стиле Мбаппе" },
+      { id: 6, title: "Момент #6", player: "Абу", file: "1000059086.mp4", desc: "Лучший эпизод Абу" },
+      { id: 7, title: "Момент #7", player: "Сундет", file: "1000059096.mp4", desc: "Лучший эпизод Сундета" },
+      { id: 8, title: "Момент #8", player: "Сосн", file: "1000059661.mp4", desc: "Спасение в воротах от Сосна" },
+      { id: 9, title: "Момент #9", player: "Ереке", file: "1000059687.mp4", desc: "Скоростной эпизод Ереке" },
+      { id: 10, title: "Момент #10", player: "Арсен", file: "1000059688.mp4", desc: "Передача и контроль Арсена" },
+      { id: 11, title: "Момент #11", player: "Азамат", file: "1000059689.mp4", desc: "Жёсткий отбор Азамата" },
+      { id: 12, title: "Момент #12", player: "Майка", file: "1000059690.mp4", desc: "Надёжная игра Майки на фланге" },
+      { id: 13, title: "Момент #13", player: "Артём", file: "1000059693.mp4", desc: "Момент Артёма" },
+      { id: 14, title: "Момент #14", player: "ФК ГАЗОН", file: "1000059698.mp4", desc: "Командный эпизод ФК ГАЗОН" },
+      { id: 15, title: "Момент #15", player: "ФК ГАЗОН", file: "1000059713.mp4", desc: "Командный эпизод ФК ГАЗОН" }
     ];
 
     const defaultHighlights = [
@@ -652,32 +680,31 @@
       "Арсен поймает ритм и будет дирижировать каждой атакой ФК ГАЗОН.",
       "Сундет накрутит троих подряд на квадратном метре и отдаст конфетку.",
       "Сундет сегодня покажет дриблинг на уровне 95+.",
-      "Туфли включит турбо-режим и умчится по флангу как Мбаппе!",
-      "Туфли решится на дальний удар и попадёт прямо в девятку или перекладину.",
-      "Азамат догонит любого на скорости 92 и чисто заберёт мяч.",
-      "Азамат сегодня перекроет всю центральную зону — ни один пас не пройдёт.",
-      "Нуреке исполнит легендарное сальто на вечернем газоне после гола!",
-      "Нуреке снимет весь верх в штрафной и заблокирует опаснейший удар.",
-      "Джинсы снова исполнит фирменную радугу в самый нужный момент.",
-      "Джинсы закроет левый фланг и успеет подключиться в контратаку.",
-      "Майка выжжет весь правый край обороны без единой ошибки.",
-      "Майка выиграет каждую дуэль один в один на своём фланге.",
-      "Сосн сегодня настоящая стена — вытащит мёртвый мяч из девятки!",
-      "Сосн поймает кураж и выдаст серию невероятных сейвов подряд.",
-      "Серик добавит спокойствия в центре и сохранит мяч под жёстким прессингом.",
-      "Паштет выгрызет мяч в центре поля и начнёт победную атаку.",
-      "Артём выйдет со скамейки и в одиночку перевернёт ход матча.",
-      "Артём сегодня положит решающий гол мощным ударом в угол.",
-      "Амиркун зарядит команду энергией и забьёт свой важный мяч.",
-      "Бомпер поставит железобетонный корпус, а Чёрная разгонит контратаку на космической скорости!"
-    ];
-
-    let photoMode = true;
-    let phonkTimer = null;
-    let audioCtx = null;
-
-    const HL_KEY = "fc_gazon_highlights_v5";
+    const HL_KEY = "fc_gazon_highlights_v6";
     const ORACLE_KEY = "fc_gazon_oracle_v5";
+
+    function loadPhotoMap() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(PHOTO_MAP_KEY) || "{}");
+        return raw && typeof raw === "object" ? raw : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function getPlayerPhoto(p) {
+      const map = loadPhotoMap();
+      return map[p.id] || p.photo;
+    }
+
+    window.setPlayerPhoto = function(playerId, filename) {
+      const map = loadPhotoMap();
+      map[playerId] = filename;
+      try { localStorage.setItem(PHOTO_MAP_KEY, JSON.stringify(map)); } catch (e) {}
+      renderSquad();
+      const modalImg = document.getElementById("modalPlayerPhoto");
+      if (modalImg) modalImg.src = filename;
+    };
 
     function ovrClass(ovr) {
       return ovr >= 88 ? "ovr-green" : "ovr-yellow";
@@ -692,7 +719,8 @@
       if (!photoMode) {
         return `<div style="width:100%;height:100%;display:grid;place-items:center;font-size:32px;font-weight:900;color:#5eead4;background:#09261a;">${p.name[0]}</div>`;
       }
-      return `<img src="${p.photo}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallbackSvg(p.name)}';" />`;
+      const photo = getPlayerPhoto(p);
+      return `<img src="${photo}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallbackSvg(p.name)}';" />`;
     };
 
     function createCardHTML(p) {
@@ -755,13 +783,21 @@
     window.openModal = function(id) {
       const p = players.find(x => x.id === id);
       if (!p) return;
+      const currentPhoto = getPlayerPhoto(p);
       document.getElementById("modalTitle").textContent = `${p.name} — ${p.pos} (${p.ovr})`;
       const statsHtml = Object.entries(p.stats)
         .map(([k, v]) => `<div class="stat-pill"><div class="s-val" style="color:${v >= 88 ? '#22c55e' : '#eab308'}">${v}</div><div class="s-key">${k}</div></div>`)
         .join("");
+      const optionsHtml = REPO_PHOTOS
+        .map(file => `<option value="${file}" ${file === currentPhoto ? "selected" : ""}>${file}</option>`)
+        .join("");
       document.getElementById("modalBody").innerHTML = `
-        <img class="modal-photo" src="${p.photo}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallbackSvg(p.name)}';" />
+        <img id="modalPlayerPhoto" class="modal-photo" src="${currentPhoto}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallbackSvg(p.name)}';" />
         <div class="stat-grid">${statsHtml}</div>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;">
+          <label for="photoSelect" style="font-size:12px;color:#a7f3d0;font-weight:700;">Фото из репозитория (сохраняется автоматически):</label>
+          <select id="photoSelect" onchange="setPlayerPhoto('${p.id}', this.value)">${optionsHtml}</select>
+        </div>
       `;
       document.getElementById("playerModal").classList.add("open");
     };
