@@ -23,22 +23,22 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
+      height: auto !important;
+      min-height: 100%;
+      overflow-x: clip !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      touch-action: pan-y !important;
+      position: static !important;
       font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
       background:
         radial-gradient(circle at 12% 8%, rgba(52, 211, 153, 0.22), transparent 38%),
         radial-gradient(circle at 88% 18%, rgba(94, 234, 212, 0.16), transparent 40%),
         linear-gradient(160deg, #06150f 0%, #0b241a 50%, #081c14 100%);
       color: var(--text);
-      min-height: 100vh;
-      height: auto;
-      overflow-y: auto;
-      overflow-x: hidden;
-      -webkit-overflow-scrolling: touch;
     }
 
-    .container { max-width: 1120px; margin: 0 auto; padding: 14px 14px 56px; }
-
-    /* HERO */
+    .container { max-width: 1120px; margin: 0 auto; padding: 14px 14px 56px; position: static; }
     .hero {
       position: relative;
       border-radius: 22px;
@@ -95,7 +95,7 @@
     }
     .btn:active { transform: scale(0.97); }
     .btn-primary { background: linear-gradient(135deg, #5eead4, #22c55e); color: #052e16; }
-    .btn-ghost { background: rgba(255,255,255,0.1); color: var(--text); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(8px); }
+    .btn-ghost { background: rgba(255,255,255,0.12); color: var(--text); border: 1px solid rgba(255,255,255,0.22); }
     .btn-gold { background: linear-gradient(135deg, #facc15, #eab308); color: #1c1917; }
     .btn-danger { background: rgba(239,68,68,0.2); color: #fecaca; border: 1px solid rgba(239,68,68,0.4); padding: 6px 10px; font-size: 12px; }
 
@@ -248,15 +248,15 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.78);
       display: none;
+      pointer-events: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 1000;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open { display: flex; pointer-events: auto; }
     .modal {
       width: 100%;
       max-width: 440px;
@@ -678,6 +678,16 @@
 
     const HL_KEY = "fc_gazon_highlights_v5";
     const ORACLE_KEY = "fc_gazon_oracle_v5";
+
+    function ovrClass(ovr) {
+      return ovr >= 88 ? "ovr-green" : "ovr-yellow";
+    }
+
+    function fallbackSvg(name) {
+      const ch = (name || "?")[0].toUpperCase();
+      return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%2309261a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%235eead4' font-family='sans-serif' font-size='78' font-weight='900'%3E" + encodeURIComponent(ch) + "%3C/text%3E%3C/svg%3E";
+    }
+
     window.renderPlayerMedia = function(p) {
       if (!photoMode) {
         return `<div style="width:100%;height:100%;display:grid;place-items:center;font-size:32px;font-weight:900;color:#5eead4;background:#09261a;">${p.name[0]}</div>`;
