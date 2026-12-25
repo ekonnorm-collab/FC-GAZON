@@ -20,6 +20,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
+      position: static;
       height: auto;
       min-height: 100%;
       overflow-x: hidden;
@@ -203,7 +204,7 @@
     }
     .bench .card { width: 100%; }
 
-    /* Highlights (lazy poster, no eager video load) */
+    /* Highlights */
     .hl-form {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
@@ -214,7 +215,7 @@
       padding: 12px;
       margin-bottom: 14px;
     }
-    input {
+    input, select {
       background: #061811;
       border: 1px solid var(--border);
       color: var(--text);
@@ -358,7 +359,7 @@
       <div class="hero-content">
         <span class="pill">4-3-3 • Пирамида • ФК ГАЗОН</span>
         <h1>ФК ГАЗОН</h1>
-        <p>Быстрый сайт дворового клуба: схема 4-3-3, хайлайты с ленивой загрузкой видео, разбор комбинаций и предсказатель без повторов.</p>
+        <p>Официальный сайт клуба (ekonnorm-collab/FC-GAZON): схема 4-3-3, 15 видео-хайлайтов с ленивой загрузкой, разбор комбинаций и предсказатель без повторов.</p>
         <div class="hero-btns">
           <button class="btn btn-mint" onclick="switchTab('squad')">Состав</button>
           <button class="btn btn-dark" onclick="switchTab('highlights')">Хайлайты (15)</button>
@@ -491,11 +492,15 @@
 
   <script>
     const PHOTO_FILES = [
+      "image_f03e56.jpg",
+      "1000059509.jpg",
+      "1000059510.jpg",
       "1000058204.jpg",
       "1000058233.jpg",
       "1000058251.jpg",
-      "1000058317.jpg",
+      "1000059063_2.jpg",
       "1000059063.jpg",
+      "1000059083.jpg",
       "1000059121.jpg",
       "1000059221.jpg",
       "1000059222.jpg",
@@ -508,28 +513,28 @@
       "1000059505.jpg",
       "1000059506.jpg",
       "1000059508.jpg",
-      "1000059509.jpg",
-      "1000059510.jpg"
+      "1000058317.jpg"
     ];
 
+    // Зафиксированный порядок и привязка фотографий всех 17 игроков
     const players = [
-      { id: "ekon", name: "Екон", pos: "ФРВ", ovr: 92, group: "att-top", photo: "1000059221.jpg", stats: { СКР: 91, УДР: 93, ПАС: 88, ДРИ: 92, ЗАЩ: 89 } },
-      { id: "ereke", name: "Ереке", pos: "ПВ", ovr: 86, group: "att-bot", photo: "1000059223.jpg", stats: { СКР: 87, УДР: 85, ПАС: 83, ДРИ: 86, ЗАЩ: 64 } },
-      { id: "abu", name: "Абу", pos: "ЛВ", ovr: 89, group: "att-bot", photo: "1000059222.jpg", stats: { СКР: 89, УДР: 90, ПАС: 84, ДРИ: 85, ЗАЩ: 62 } },
-      { id: "arsen", name: "Арсен", pos: "ЦП", ovr: 87, group: "mid-top", photo: "1000059226.jpg", stats: { СКР: 85, УДР: 84, ПАС: 88, ДРИ: 87, ЗАЩ: 66 } },
-      { id: "tufli", name: "Туфли", pos: "ЦП", ovr: 83, group: "mid-bot", photo: "1000059233.jpg", stats: { СКР: 82, УДР: 80, ПАС: 84, ДРИ: 82, ЗАЩ: 76 } },
-      { id: "sundet", name: "Сундет", pos: "ЦП", ovr: 87, group: "mid-bot", photo: "1000059121.jpg", stats: { СКР: 85, УДР: 82, ПАС: 86, ДРИ: 89, ЗАЩ: 72 } },
-      { id: "azamat", name: "Азамат", pos: "ЦЗ", ovr: 89, group: "def-top", photo: "1000059234.jpg", stats: { СКР: 92, УДР: 74, ПАС: 82, ДРИ: 78, ЗАЩ: 89 } },
-      { id: "nureke", name: "Нуреке", pos: "ЦЗ", ovr: 86, group: "def-top", photo: "1000059503.jpg", stats: { СКР: 82, УДР: 72, ПАС: 80, ДРИ: 75, ЗАЩ: 88 } },
-      { id: "dzhinsy", name: "Джинсы", pos: "ЛЗ", ovr: 84, group: "def-bot", photo: "1000059504.jpg", stats: { СКР: 86, УДР: 74, ПАС: 81, ДРИ: 84, ЗАЩ: 83 } },
-      { id: "mayka", name: "Майка", pos: "ПЗ", ovr: 84, group: "def-bot", photo: "1000059505.jpg", stats: { СКР: 85, УДР: 73, ПАС: 80, ДРИ: 80, ЗАЩ: 85 } },
-      { id: "sosn", name: "Сосн", pos: "ВРТ", ovr: 85, group: "gk", photo: "1000059506.jpg", stats: { НЫР: 86, РЕФ: 88, РУК: 84, ВЫН: 83, ПОЗ: 85, СКР: 74 } },
-      { id: "serik", name: "Серик", pos: "ЗАП", ovr: 84, group: "bench", photo: "1000059508.jpg", stats: { СКР: 84, УДР: 80, ПАС: 82, ДРИ: 81, ЗАЩ: 78 } },
-      { id: "pashtet", name: "Паштет", pos: "ЗАП", ovr: 83, group: "bench", photo: "1000059509.jpg", stats: { СКР: 83, УДР: 79, ПАС: 81, ДРИ: 80, ЗАЩ: 76 } },
-      { id: "artem", name: "Артём", pos: "ЗАП", ovr: 88, group: "bench", photo: "1000059510.jpg", stats: { СКР: 88, УДР: 87, ПАС: 85, ДРИ: 86, ЗАЩ: 74 } },
-      { id: "amirkun", name: "Амиркун", pos: "ЗАП", ovr: 82, group: "bench", photo: "1000058233.jpg", stats: { СКР: 83, УДР: 78, ПАС: 80, ДРИ: 81, ЗАЩ: 74 } },
-      { id: "bomper", name: "Бомпер", pos: "ЗАП", ovr: 82, group: "bench", photo: "1000058204.jpg", stats: { СКР: 81, УДР: 79, ПАС: 79, ДРИ: 78, ЗАЩ: 79 } },
-      { id: "chernaya", name: "Чёрная", pos: "ЗАП", ovr: 84, group: "bench", photo: "1000058251.jpg", stats: { СКР: 85, УДР: 81, ПАС: 82, ДРИ: 83, ЗАЩ: 77 } }
+      { id: "azamat",   name: "Азамат",   pos: "ЦЗ",  ovr: 89, group: "def-top", photo: "1000059509.jpg", stats: { СКР: 92, УДР: 74, ПАС: 82, ДРИ: 78, ЗАЩ: 89 } },
+      { id: "ereke",    name: "Ереке",    pos: "ПВ",  ovr: 86, group: "att-bot", photo: "1000059510.jpg", stats: { СКР: 87, УДР: 85, ПАС: 83, ДРИ: 86, ЗАЩ: 64 } },
+      { id: "tufli",    name: "Туфли",    pos: "ЦП",  ovr: 83, group: "mid-bot", photo: "1000058204.jpg", stats: { СКР: 82, УДР: 80, ПАС: 84, ДРИ: 82, ЗАЩ: 76 } },
+      { id: "amirkun",  name: "Амиркун",  pos: "ЗАП", ovr: 82, group: "bench",   photo: "1000058233.jpg", stats: { СКР: 83, УДР: 78, ПАС: 80, ДРИ: 81, ЗАЩ: 74 } },
+      { id: "mayka",    name: "Майка",    pos: "ПЗ",  ovr: 84, group: "def-bot", photo: "1000058251.jpg", stats: { СКР: 85, УДР: 73, ПАС: 80, ДРИ: 80, ЗАЩ: 85 } },
+      { id: "dzhinsy",  name: "Джинсы",   pos: "ЛЗ",  ovr: 84, group: "def-bot", photo: "1000059063_2.jpg", stats: { СКР: 86, УДР: 74, ПАС: 81, ДРИ: 84, ЗАЩ: 83 } },
+      { id: "nureke",   name: "Нуреке",   pos: "ЦЗ",  ovr: 86, group: "def-top", photo: "1000059083.jpg", stats: { СКР: 82, УДР: 72, ПАС: 80, ДРИ: 75, ЗАЩ: 88 } },
+      { id: "sundet",   name: "Сундет",   pos: "ЦП",  ovr: 87, group: "mid-bot", photo: "1000059121.jpg", stats: { СКР: 85, УДР: 82, ПАС: 86, ДРИ: 89, ЗАЩ: 72 } },
+      { id: "artem",    name: "Артём",    pos: "ЗАП", ovr: 88, group: "bench",   photo: "1000059221.jpg", stats: { СКР: 88, УДР: 87, ПАС: 85, ДРИ: 86, ЗАЩ: 74 } },
+      { id: "chernaya", name: "Чёрная",   pos: "ЗАП", ovr: 84, group: "bench",   photo: "1000059222.jpg", stats: { СКР: 85, УДР: 81, ПАС: 82, ДРИ: 83, ЗАЩ: 77 } },
+      { id: "serik",    name: "Серик",    pos: "ЗАП", ovr: 84, group: "bench",   photo: "1000059234.jpg", stats: { СКР: 84, УДР: 80, ПАС: 82, ДРИ: 81, ЗАЩ: 78 } },
+      { id: "bomper",   name: "Бомпер",   pos: "ЗАП", ovr: 82, group: "bench",   photo: "1000059233.jpg", stats: { СКР: 81, УДР: 79, ПАС: 79, ДРИ: 78, ЗАЩ: 79 } },
+      { id: "pashtet",  name: "Паштет",   pos: "ЗАП", ovr: 83, group: "bench",   photo: "1000059223.jpg", stats: { СКР: 83, УДР: 79, ПАС: 81, ДРИ: 80, ЗАЩ: 76 } },
+      { id: "abu",      name: "Абу",      pos: "ЛВ",  ovr: 89, group: "att-bot", photo: "1000059504.jpg", stats: { СКР: 89, УДР: 90, ПАС: 84, ДРИ: 85, ЗАЩ: 62 } },
+      { id: "sosn",     name: "Сосн",     pos: "ВРТ", ovr: 85, group: "gk",      photo: "1000059505.jpg", stats: { НЫР: 86, РЕФ: 88, РУК: 84, ВЫН: 83, ПОЗ: 85, СКР: 74 } },
+      { id: "ekon",     name: "Екон",     pos: "ФРВ", ovr: 92, group: "att-top", photo: "image_f03e56.jpg", stats: { СКР: 91, УДР: 93, ПАС: 88, ДРИ: 92, ЗАЩ: 89 } },
+      { id: "arsen",    name: "Арсен",    pos: "ЦП",  ovr: 87, group: "mid-top", photo: "1000059226.jpg", stats: { СКР: 85, УДР: 84, ПАС: 88, ДРИ: 87, ЗАЩ: 66 } }
     ];
 
     const defaultHighlights = [
@@ -591,45 +596,18 @@
 
     const HL_KEY = "fc_gazon_highlights_v6";
     const ORACLE_KEY = "fc_gazon_oracle_v6";
-    const PHOTO_KEY = "fc_gazon_photos_v2";
-    const LEGACY_PHOTO_KEYS = ["fc_gazon_photos_v1"];
+    const PHOTO_KEY = "fc_gazon_photos_v3";
+    const LEGACY_PHOTO_KEYS = ["fc_gazon_photos_v1", "fc_gazon_photos_v2"];
+
     let photoMode = true;
     let audioCtx = null;
     let phonkTimer = null;
 
-    function clearLegacyPhotoOverrides() {
+    function migratePhotoStorage() {
       try {
         LEGACY_PHOTO_KEYS.forEach((key) => localStorage.removeItem(key));
       } catch (e) {}
     }
-
-    function applyPhotoChain(basePlayers) {
-      const byId = Object.fromEntries(basePlayers.map(p => [p.id, p.photo]));
-      const next = { ...byId };
-
-      // Сохраняем текущие фото Арсена, Туфли, Джинсы, Бомпера и Амиркуна
-      const preservedIds = ["arsen", "tufli", "dzhinsy", "bomper", "amirkun", "sundet"];
-      preservedIds.forEach((id) => {
-        if (byId[id]) next[id] = byId[id];
-      });
-
-      // Строгая замена по исходному снимку (snapshot) карточек до перезаписи
-      next.ekon = byId.sosn;       // Екону — исходное фото Сосна
-      next.ereke = byId.ekon;      // Ереке — исходное фото Екона
-      next.azamat = byId.ereke;    // Азамату — исходное фото Ереке
-      next.nureke = byId.artem;    // Нуреке — исходное фото Артёма
-      next.artem = byId.pashtet;   // Артёму — исходное фото Паштета
-      next.pashtet = byId.serik;   // Паштету — исходное фото Серика
-
-      // Чёрной — исходное фото Сосна (с гарантированным резервным файлом из репозитория)
-      const chernayaCandidates = [byId.sosn, "1000059063.jpg", "1000059506.jpg", "1000059505.jpg"];
-      next.chernaya = chernayaCandidates.find((f) => PHOTO_FILES.includes(f)) || "1000059063.jpg";
-
-      return basePlayers.map(p => ({ ...p, photo: next[p.id] || p.photo }));
-    }
-
-    clearLegacyPhotoOverrides();
-    const chainedPlayers = applyPhotoChain(players);
 
     function loadPhotoOverrides() {
       try {
@@ -655,23 +633,19 @@
       return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23071e15'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%235eead4' font-family='sans-serif' font-size='76' font-weight='900'%3E" + encodeURIComponent(ch) + "%3C/text%3E%3C/svg%3E";
     }
 
-    window.renderPlayerMedia = function(p) {
+    function renderPlayerMedia(p) {
       if (!photoMode) {
         return `<div style="width:100%;height:100%;display:grid;place-items:center;font-size:30px;font-weight:900;color:#5eead4;background:#071e15;">${p.name[0]}</div>`;
       }
       const src = getPlayerPhoto(p);
-      const backup = p.id === "chernaya" ? "1000059063.jpg" : "";
-      const onErr = backup
-        ? `this.onerror=function(){this.onerror=null;this.src='${fallbackSvg(p.name)}';};this.src='${backup}';`
-        : `this.onerror=null;this.src='${fallbackSvg(p.name)}';`;
-      return `<img src="${src}" alt="${p.name}" loading="lazy" decoding="async" onerror="${onErr}" />`;
-    };
+      return `<img src="${src}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallbackSvg(p.name)}';" />`;
+    }
 
     function cardHTML(p) {
       const ovrCls = p.ovr >= 88 ? "ovr-hi" : "ovr-mid";
       return `
         <div class="card" onclick="openModal('${p.id}')">
-          <div class="card-img">${window.renderPlayerMedia(p)}</div>
+          <div class="card-img">${renderPlayerMedia(p)}</div>
           <div class="card-body">
             <div class="card-top"><span class="ovr ${ovrCls}">${p.ovr}</span><span class="pos">${p.pos}</span></div>
             <div class="name">${p.name}</div>
@@ -682,7 +656,7 @@
     }
 
     function renderSquad() {
-      const g = (grp) => chainedPlayers.filter(p => p.group === grp).map(cardHTML).join("");
+      const g = (grp) => players.filter(p => p.group === grp).map(cardHTML).join("");
       document.getElementById("pitch").innerHTML = `
         <div class="p-group"><div class="line-title">Атака (3)</div><div class="p-row">${g("att-top")}</div><div class="p-row">${g("att-bot")}</div></div>
         <div class="p-group"><div class="line-title">Полузащита (3)</div><div class="p-row">${g("mid-top")}</div><div class="p-row">${g("mid-bot")}</div></div>
@@ -706,7 +680,7 @@
     };
 
     window.openModal = function(id) {
-      const p = chainedPlayers.find(x => x.id === id);
+      const p = players.find(x => x.id === id);
       if (!p) return;
       const currentPhoto = getPlayerPhoto(p);
       document.getElementById("modalTitle").textContent = `${p.name} • ${p.pos} (${p.ovr})`;
@@ -720,7 +694,7 @@
         <img class="modal-img" src="${currentPhoto}" alt="${p.name}" onerror="this.onerror=null;this.src='${fallbackSvg(p.name)}';" />
         <div class="stats-grid">${stats}</div>
         <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <select id="photoSelect" style="flex:1;min-width:180px;background:#061811;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 10px;font-size:12px" onchange="setPlayerPhoto('${p.id}', this.value)">${options}</select>
+          <select id="photoSelect" style="flex:1;min-width:180px" onchange="setPlayerPhoto('${p.id}', this.value)">${options}</select>
           <button class="btn btn-dark" style="padding:8px 12px;font-size:12px" onclick="resetPlayerPhoto('${p.id}')">Сбросить фото</button>
         </div>
       `;
@@ -807,7 +781,7 @@
       renderHighlights();
     };
 
-    // Phonk
+    // Phonk synthesizer
     window.togglePhonk = function() {
       const btn = document.getElementById("phonkBtn");
       if (phonkTimer) {
@@ -855,7 +829,7 @@
     window.run2 = () => runAnim([[340,355],[500,275],[540,120],[285,30]], "M 340 355 L 500 275 L 540 120 L 285 30", "2. Забегание флангом: Арсен → Ереке → прострел → ГОЛ.");
     window.run3 = () => runAnim([[340,355],[340,210],[390,30]], "M 340 355 L 340 210 L 390 30", "3. Разрез на Екона → выход 1 на 1 → ГОЛ.");
 
-    // Oracle
+    // Oracle (no repeats per deck)
     function shuffle(arr) {
       const a = [...arr];
       for (let i = a.length - 1; i > 0; i--) {
@@ -891,6 +865,7 @@
       setLeft(fresh.remaining.length);
     };
 
+    migratePhotoStorage();
     renderSquad();
     renderHighlights();
     setLeft(loadOracle().remaining.length);
