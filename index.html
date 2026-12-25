@@ -591,40 +591,44 @@
 
     const HL_KEY = "fc_gazon_highlights_v6";
     const ORACLE_KEY = "fc_gazon_oracle_v6";
-    const PHOTO_KEY = "fc_gazon_photos_v1";
+    const PHOTO_KEY = "fc_gazon_photos_v2";
+    const LEGACY_PHOTO_KEYS = ["fc_gazon_photos_v1"];
     let photoMode = true;
     let audioCtx = null;
     let phonkTimer = null;
+
+    function clearLegacyPhotoOverrides() {
+      try {
+        LEGACY_PHOTO_KEYS.forEach((key) => localStorage.removeItem(key));
+      } catch (e) {}
+    }
 
     function applyPhotoChain(basePlayers) {
       const byId = Object.fromEntries(basePlayers.map(p => [p.id, p.photo]));
       const next = { ...byId };
 
-      // Меняем местами фото Бомпера и Туфли
-      next.bomper = byId.tufli;
-      next.tufli = byId.bomper;
+      // Сохраняем текущие фото Арсена, Туфли, Джинсы, Бомпера и Амиркуна
+      const preservedIds = ["arsen", "tufli", "dzhinsy", "bomper", "amirkun", "sundet"];
+      preservedIds.forEach((id) => {
+        if (byId[id]) next[id] = byId[id];
+      });
 
-      // Цепочка обменов по запросу пользователя
-      next.chernaya = byId.mayka;
-      next.mayka = byId.sosn;
-      next.sosn = byId.nureke;
-      next.nureke = byId.ekon;
-      next.ekon = byId.artem;
-      next.artem = byId.ereke;
-      next.ereke = byId.pashtet;
-      next.pashtet = byId.azamat;
-      next.azamat = byId.serik;
-      next.serik = byId.arsen;
-      next.abu = byId.chernaya;
+      // Строгая замена по исходному снимку (snapshot) карточек до перезаписи
+      next.ekon = byId.sosn;       // Екону — исходное фото Сосна
+      next.ereke = byId.ekon;      // Ереке — исходное фото Екона
+      next.azamat = byId.ereke;    // Азамату — исходное фото Ереке
+      next.nureke = byId.artem;    // Нуреке — исходное фото Артёма
+      next.artem = byId.pashtet;   // Артёму — исходное фото Паштета
+      next.pashtet = byId.serik;   // Паштету — исходное фото Серика
 
-      // Фиксированные фото для Джинсы, Сундета и Амиркуна
-      next.dzhinsy = "1000059063.jpg";
-      next.sundet = "1000059121.jpg";
-      next.amirkun = "1000058233.jpg";
+      // Чёрной — исходное фото Сосна (с гарантированным резервным файлом из репозитория)
+      const chernayaCandidates = [byId.sosn, "1000059063.jpg", "1000059506.jpg", "1000059505.jpg"];
+      next.chernaya = chernayaCandidates.find((f) => PHOTO_FILES.includes(f)) || "1000059063.jpg";
 
       return basePlayers.map(p => ({ ...p, photo: next[p.id] || p.photo }));
     }
 
+    clearLegacyPhotoOverrides();
     const chainedPlayers = applyPhotoChain(players);
 
     function loadPhotoOverrides() {
@@ -656,7 +660,11 @@
         return `<div style="width:100%;height:100%;display:grid;place-items:center;font-size:30px;font-weight:900;color:#5eead4;background:#071e15;">${p.name[0]}</div>`;
       }
       const src = getPlayerPhoto(p);
-      return `<img src="${src}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallbackSvg(p.name)}';" />`;
+      const backup = p.id === "chernaya" ? "1000059063.jpg" : "";
+      const onErr = backup
+        ? `this.onerror=function(){this.onerror=null;this.src='${fallbackSvg(p.name)}';};this.src='${backup}';`
+        : `this.onerror=null;this.src='${fallbackSvg(p.name)}';`;
+      return `<img src="${src}" alt="${p.name}" loading="lazy" decoding="async" onerror="${onErr}" />`;
     };
 
     function cardHTML(p) {
