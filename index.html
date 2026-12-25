@@ -473,6 +473,28 @@
   </div>
 
   <script>
+    const PHOTO_FILES = [
+      "1000058204.jpg",
+      "1000058233.jpg",
+      "1000058251.jpg",
+      "1000058317.jpg",
+      "1000059063.jpg",
+      "1000059121.jpg",
+      "1000059221.jpg",
+      "1000059222.jpg",
+      "1000059223.jpg",
+      "1000059226.jpg",
+      "1000059233.jpg",
+      "1000059234.jpg",
+      "1000059503.jpg",
+      "1000059504.jpg",
+      "1000059505.jpg",
+      "1000059506.jpg",
+      "1000059508.jpg",
+      "1000059509.jpg",
+      "1000059510.jpg"
+    ];
+
     const players = [
       { id: "ekon", name: "Екон", pos: "ФРВ", ovr: 92, group: "att-top", photo: "1000059221.jpg", stats: { СКР: 91, УДР: 93, ПАС: 88, ДРИ: 92, ЗАЩ: 89 } },
       { id: "ereke", name: "Ереке", pos: "ПВ", ovr: 86, group: "att-bot", photo: "1000059223.jpg", stats: { СКР: 87, УДР: 85, ПАС: 83, ДРИ: 86, ЗАЩ: 64 } },
@@ -552,9 +574,29 @@
 
     const HL_KEY = "fc_gazon_highlights_v6";
     const ORACLE_KEY = "fc_gazon_oracle_v5";
+    const PHOTO_KEY = "fc_gazon_photos_v1";
     let photoMode = true;
     let audioCtx = null;
     let phonkTimer = null;
+
+    function loadPhotoOverrides() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(PHOTO_KEY) || "{}");
+        return raw && typeof raw === "object" ? raw : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function savePhotoOverrides(map) {
+      try { localStorage.setItem(PHOTO_KEY, JSON.stringify(map)); } catch (e) {}
+    }
+
+    function getPlayerPhoto(p) {
+      const overrides = loadPhotoOverrides();
+      const chosen = overrides[p.id];
+      return PHOTO_FILES.includes(chosen) ? chosen : p.photo;
+    }
 
     function fallbackSvg(name) {
       const ch = (name || "?")[0].toUpperCase();
@@ -565,7 +607,8 @@
       if (!photoMode) {
         return `<div style="width:100%;height:100%;display:grid;place-items:center;font-size:30px;font-weight:900;color:#5eead4;background:#071e15;">${p.name[0]}</div>`;
       }
-      return `<img src="${p.photo}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallbackSvg(p.name)}';" />`;
+      const src = getPlayerPhoto(p);
+      return `<img src="${src}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallbackSvg(p.name)}';" />`;
     };
 
     function cardHTML(p) {
@@ -609,15 +652,40 @@
     window.openModal = function(id) {
       const p = players.find(x => x.id === id);
       if (!p) return;
+      const currentPhoto = getPlayerPhoto(p);
       document.getElementById("modalTitle").textContent = `${p.name} • ${p.pos} (${p.ovr})`;
       const stats = Object.entries(p.stats)
         .map(([k, v]) => `<div class="st-cell"><div class="st-val" style="color:${v >= 88 ? '#22c55e' : '#eab308'}">${v}</div><div class="st-key">${k}</div></div>`)
         .join("");
+      const options = PHOTO_FILES
+        .map(f => `<option value="${f}"${f === currentPhoto ? " selected" : ""}>${f}${f === p.photo ? " (по умолч.)" : ""}</option>`)
+        .join("");
       document.getElementById("modalBody").innerHTML = `
-        <img class="modal-img" src="${p.photo}" alt="${p.name}" onerror="this.onerror=null;this.src='${fallbackSvg(p.name)}';" />
+        <img class="modal-img" src="${currentPhoto}" alt="${p.name}" onerror="this.onerror=null;this.src='${fallbackSvg(p.name)}';" />
         <div class="stats-grid">${stats}</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <select id="photoSelect" style="flex:1;min-width:180px;background:#061811;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 10px;font-size:12px" onchange="setPlayerPhoto('${p.id}', this.value)">${options}</select>
+          <button class="btn btn-dark" style="padding:8px 12px;font-size:12px" onclick="resetPlayerPhoto('${p.id}')">Сбросить фото</button>
+        </div>
       `;
       document.getElementById("modalBg").classList.add("open");
+    };
+
+    window.setPlayerPhoto = function(id, file) {
+      if (!PHOTO_FILES.includes(file)) return;
+      const overrides = loadPhotoOverrides();
+      overrides[id] = file;
+      savePhotoOverrides(overrides);
+      renderSquad();
+      openModal(id);
+    };
+
+    window.resetPlayerPhoto = function(id) {
+      const overrides = loadPhotoOverrides();
+      delete overrides[id];
+      savePhotoOverrides(overrides);
+      renderSquad();
+      openModal(id);
     };
 
     window.closeModal = function() {
