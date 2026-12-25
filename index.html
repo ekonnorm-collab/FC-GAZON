@@ -23,13 +23,13 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      height: auto !important;
+      height: auto;
       min-height: 100%;
-      overflow-x: clip !important;
-      overflow-y: auto !important;
-      -webkit-overflow-scrolling: touch !important;
-      touch-action: pan-y !important;
-      position: static !important;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      position: static;
       font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
       background:
         radial-gradient(circle at 12% 8%, rgba(52, 211, 153, 0.22), transparent 38%),
@@ -120,6 +120,7 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
+      overflow-y: visible;
       padding-bottom: 6px;
       margin-bottom: 16px;
       scrollbar-width: none;
@@ -169,6 +170,7 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      overflow: visible;
     }
     .line-label {
       text-align: center;
@@ -644,19 +646,19 @@
     const defaultHighlights = [
       { id: 1, title: "POV от Екона #1", player: "Екон", file: "1000059730.mp4", desc: "Взгляд из центра атаки" },
       { id: 2, title: "POV от Екона #2", player: "Екон", file: "1000059729.mp4", desc: "Точный проход и удар от первого лица" },
-      { id: 3, title: "Радуга Джинсы", player: "Джинсы", file: "raduga_dzhinsy.mp4", desc: "Фирменный финт через соперника" },
+      { id: 3, title: "Радуга Джинсы", player: "Джинсы", file: "1000059661.mp4", desc: "Фирменный финт через соперника" },
       { id: 4, title: "Сальто Нуреке (угарное)", player: "Нуреке", file: "1000059734 (1).mp4", desc: "Эпичный разбег и сальто на вечернем газоне" },
       { id: 5, title: "Туфли на скорости как Мбаппе", player: "Туфли", file: "1000059662 (1).mp4", desc: "Реактивный рывок по флангу в стиле Мбаппе" },
-      { id: 6, title: "Пушка в девятку от Абу", player: "Абу", file: "abu_goal.mp4", desc: "Мощнейший выстрел с левой" },
-      { id: 7, title: "Дриблинг Сундета", player: "Сундет", file: "sundet_dribble.mp4", desc: "Накрутил троих на ограниченном пространстве" },
-      { id: 8, title: "Сейв Сосна в углу", player: "Сосн", file: "sosn_save.mp4", desc: "Спасение в мёртвой девятке" },
-      { id: 9, title: "Проход Ереке по флангу", player: "Ереке", file: "ereke_run.mp4", desc: "Скоростной прорыв по правой бровке" },
-      { id: 10, title: "Передача Арсена в разрез", player: "Арсен", file: "arsen_pass.mp4", desc: "Идеальный пас между двумя защитниками" },
-      { id: 11, title: "Подкат Азамата", player: "Азамат", file: "azamat_tackle.mp4", desc: "Чистейший отбор на рывке" },
-      { id: 12, title: "Удар Туфли издали", player: "Туфли", file: "tufli_shot.mp4", desc: "Проверка вратаря с дальней дистанции" },
-      { id: 13, title: "Блок Нуреке", player: "Нуреке", file: "nureke_block.mp4", desc: "Жёсткий блок удара в штрафной" },
-      { id: 14, title: "Стенка на скорости", player: "ФК ГАЗОН", file: "gazon_combo.mp4", desc: "Быстрая комбинация в касание" },
-      { id: 15, title: "Победный гол Артёма", player: "Артём", file: "artem_winner.mp4", desc: "Решающий мяч на последних минутах" }
+      { id: 6, title: "Момент #6", player: "Абу", file: "1000059086.mp4", desc: "Лучший эпизод Абу" },
+      { id: 7, title: "Момент #7", player: "Сундет", file: "1000059096.mp4", desc: "Лучший эпизод Сундета" },
+      { id: 8, title: "Момент #8", player: "Джинсы", file: "1000059686.mp4", desc: "Проход и техника Джинсы" },
+      { id: 9, title: "Момент #9", player: "Ереке", file: "1000059687.mp4", desc: "Скоростной эпизод Ереке" },
+      { id: 10, title: "Момент #10", player: "Арсен", file: "1000059688.mp4", desc: "Передача и контроль Арсена" },
+      { id: 11, title: "Момент #11", player: "Азамат", file: "1000059689.mp4", desc: "Жёсткий отбор Азамата" },
+      { id: 12, title: "Момент #12", player: "Майка", file: "1000059690.mp4", desc: "Надёжная игра Майки на фланге" },
+      { id: 13, title: "Момент #13", player: "Артём", file: "1000059693.mp4", desc: "Момент Артёма" },
+      { id: 14, title: "Момент #14", player: "ФК ГАЗОН", file: "1000059698.mp4", desc: "Командный эпизод ФК ГАЗОН" },
+      { id: 15, title: "Момент #15", player: "ФК ГАЗОН", file: "1000059713.mp4", desc: "Командный эпизод ФК ГАЗОН" }
     ];
 
     const oraclePhrases = [
@@ -680,6 +682,30 @@
       "Арсен поймает ритм и будет дирижировать каждой атакой ФК ГАЗОН.",
       "Сундет накрутит троих подряд на квадратном метре и отдаст конфетку.",
       "Сундет сегодня покажет дриблинг на уровне 95+.",
+      "Туфли включит турбо-режим Мбаппе и убежит от всей обороны.",
+      "Азамат закроет центр на замок и выиграет каждый спринт.",
+      "Нуреке сделает сальто после гола — даже судья зааплодирует.",
+      "Джинсы исполнит радугу через соперника и начнёт голевую атаку.",
+      "Майка вычистит правый фланг и подключится в атаку без потери мяча.",
+      "Сосн потащит мёртвый мяч из девятки и оформит сухой отрезок.",
+      "Серик выйдет со скамейки и добавит свежести в прессинге.",
+      "Паштет найдёт свободный коридор и замкнёт прострел в касание.",
+      "Артём выйдет на замену и забьёт победный мяч на последних секундах.",
+      "Амиркун заберёт важный подбор и начнёт быструю контратаку.",
+      "Бомпер поставит жёсткий корпус и не пустит соперника к воротам.",
+      "Чёрная разберётся один в один и выдаст точный пас в штрафную.",
+      // Командные (6 штук)
+      "ФК ГАЗОН заберёт матч на классе и порадует весь двор.",
+      "Комбинация в одно касание разорвёт оборону соперника до перерыва.",
+      "Сегодня на газоне будет жарко: ждём минимум пять красивых голов.",
+      "Прессинг ФК ГАЗОН заставит соперника ошибаться с первых минут.",
+      "Стандарт у ворот соперника сегодня превратится в готовый гол.",
+      "Командный дух и скорость решат исход встречи в пользу ФК ГАЗОН."
+    ];
+
+    let photoMode = true;
+    let audioCtx = null;
+    let phonkTimer = null;
     const HL_KEY = "fc_gazon_highlights_v6";
     const ORACLE_KEY = "fc_gazon_oracle_v5";
 
@@ -971,7 +997,7 @@
     window.resetOracle = function() {
       const fresh = { remaining: shuffle(oraclePhrases) };
       try { localStorage.setItem(ORACLE_KEY, JSON.stringify(fresh)); } catch (e) {}
-      document.getElementById("oracleText").textContent = "Колода перемешана заново. Повторов не будет до 30/30!";
+      document.getElementById("oracleText").textContent = "Колода перемешана заново. Повторов не будет до 36/36!";
       updateOracleCounter(fresh.remaining.length);
     };
 
